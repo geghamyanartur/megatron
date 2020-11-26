@@ -1,0 +1,322 @@
+@import "./variables";
+@import "./home";
+@import "./general";
+@import "./partials/navbar";
+@import "./partials/footer";
+
+// Import Bootstrap and BootstrapVue source SCSS files
+@import "~bootstrap/scss/bootstrap";
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("Helvetica Neue"),
+  url(~assets/fonts/CooperHewitt-Bold.otf);
+}
+
+@font-face {
+  font-family: "Helvetica Neue Thin";
+  src: local("Helvetica Neue Thin"),
+  url(~assets/fonts/CooperHewitt-Thin.otf);
+}
+
+@font-face {
+  font-family: "Helvetica Neue Book";
+  src: local("Helvetica Neue Book"),
+  url(~assets/fonts/CooperHewitt-Book.otf);
+}
+
+@font-face {
+  font-family: "Mont Demo";
+  src: local("Mont Demo"),
+  url(~assets/fonts/Mont-ExtraLightDEMO.otf);
+}
+
+body {
+  background: #000217;
+  background-image:
+    url("~assets/images/stars.png"),
+    url("~assets/images/top-net.png"),
+    url("~assets/images/smoke-3.png"),
+    url("~assets/images/smoke-4.png"),
+    url("~assets/images/frame.png");
+
+  background-size: auto, auto, auto, cover, 42%;
+  background-position: 
+  center,  88% top, left 0px, left 400px, 20px -60px;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+.small {
+  font-size: 14px;
+  &er {
+    font-size: 12px;
+  }
+}
+
+.card {
+  background: #060718;
+  color: #9BA9BA;
+  border: 0;
+  border-radius: 10px;
+  &-header {
+    font-size: 18px;
+    padding: 20px 25px;
+    border-radius: 10px;
+    &:last-child {
+      border-radius: 0 10px 0 0;
+    }
+  }
+  .square-block {
+    margin-top: -60%;
+  }
+}
+
+.btn {
+  border-radius: 3px;
+  border: 0;
+  padding: 16px 24px;
+  font-size: 14px;
+
+  &-danger {
+    background: linear-gradient(136.67deg, rgba(251, 37, 70, .8) 8.34%, #601A31 95.26%);
+    box-shadow: 0px 0px 15.21px #B61D39;
+    &-second {
+      color: white;
+      background: linear-gradient(136.67deg, #da3238cc 8.34%, #ed7710cc 95.26%);
+      box-shadow: 0px 0px 15px #B61D39;
+    }
+  }
+
+
+  &-lg {
+    font-size: 18px;
+    line-height: 20px;
+    padding: 20px 52px;
+  }
+
+  &-sm {
+    padding: 12px 27px;
+    border-radius: 2px;
+    font-size: 12px;
+  }
+
+  &-primary {
+    border: 0;
+    color: #060718;
+    background: linear-gradient(185.92deg, #E6FAFF 15.02%, #D2E3FE 44.22%, #AAB1FD 98.3%);
+
+    &:hover {
+      background-position: 50% 0%;
+      transition: background-position 0.1s;
+    }
+  }
+
+  &-warning {
+    background: linear-gradient(179.8deg, #F8A323 23.54%, #E27034 104.97%);
+  }
+
+  &-info {
+    background: linear-gradient(180deg, #1B417B 8.97%, #2E3E8C 60.29%, #111716 110.55%);
+  }
+
+  &-slate {
+    color: #060718;
+    background: linear-gradient(180deg, #5E4499 0%, #9B99FF 48.44%, rgba(63, 70, 104, 0.96) 100%);
+  }
+}
+
+.rounded {
+  border-radius: 12px !important;
+}
+
+.list-group-item {
+  background: transparent;
+}
+
+.text-gradient {
+  &-danger {
+    background: linear-gradient(#FB2546 -70%, #601A31 95%);
+  }
+  
+  &-secondary {
+    background: linear-gradient(#E6FAFF 15.02%, #D2E3FE 44%, #AAB1FD 98%);
+  }
+  
+  &-warning {
+    background: linear-gradient(136.67deg, #DA3239 8.34%, #ED7810 95.26%);
+  }
+  
+  &-danger,
+  &-warning,
+  &-secondary {
+    display: inline-block;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.form-control {
+  background: rgba(230, 251, 255, 0.1);
+  border-radius: 2px;
+  border: 0;
+  height: auto;
+
+  &-secondary {
+    background: $dark;
+    border: 1px solid rgba(134, 141, 162, 0.4);
+    border-radius: 6px;
+    height: 52px;
+    width: 100%;
+    padding: 16px;
+  }
+}
+
+.shadow {
+  &-primary {
+    box-shadow: 0px 5px 42px #0E2437;
+    .planet-block-title,
+    .planet-block-percent {
+      background-color: #E6FAFF;
+    }
+    .planet-block-border-text {
+      color: #354564;
+    }
+  }
+
+  &-warning {
+    box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
+    .planet-block-title,
+    .planet-block-percent {
+      background-color: #F8A323;
+    }
+    .planet-block-border-text {
+      color: #5E5468;
+    }
+  }
+
+  &-slate {
+    box-shadow: 0px 5px 42px rgba(182, 179, 246, 0.26);
+    .planet-block-title,
+    .planet-block-percent {
+      background-color: #5E4499;
+    }
+    .planet-block-border-text {
+      color: #8D87BE;
+    }
+  }
+
+  &-danger {
+    box-shadow: 0px 5px 42px rgba(255, 203, 200, 0.26);
+    .planet-block-title,
+    .planet-block-percent {
+      background-color: #FB2546;
+    }
+    .planet-block-border-text {
+      color: #7C4D8F;
+    }
+  }
+
+  &-info {
+    box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
+    .planet-block-title,
+    .planet-block-percent {
+      background-color: #1B417B;
+    }
+    .planet-block-border-text {
+      color: #4C5FAF;
+    }
+  }
+}
+
+.dropdown {
+  &-toggle{
+    box-shadow: none !important;
+    &:after {
+      width: 5px;
+      height: 5px;
+      border: 0;
+      border-right: 1px solid $primary;
+      border-bottom: 1px solid $primary;
+      transform: rotate(45deg);
+    }
+  }
+
+  &-menu {
+    background-color: $dark;
+    left: auto;
+    right: 0;
+    text-align: right;
+  }
+
+  &-item {
+    color: $primary;
+    font-size: 14px;
+    padding-right: 32px;
+    &:hover {
+      background-color: #7d889f;
+    }
+  }
+
+  .btn {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 24px;
+    border-left: 1px solid $primary;
+  }
+}
+
+.accordion {
+  &-faq {
+    @media (min-width: 992px) {
+      margin-left: 78px;
+    }
+  }
+  &-question {
+    padding: 16px 0;
+    text-align: left;
+    color: #868CA1;
+    font-weight: bold;
+    line-height: 30px;
+    width: 100%;
+    box-shadow: none !important;
+  }
+  &-answer {
+    padding-bottom: 16px;
+    font-family: "Helvetica Neue Thin";
+    font-size: 16px;
+    line-height: 30px;
+    color: #868CA1;
+  }
+  &-item.active {
+    .float-right {
+      content: url("~assets/images/icon/close.svg");
+    }
+
+    .collapse {
+      display: block;
+    }
+  }
+}
+
+.table {
+  td {
+    border: 0;
+  }
+}
+
+.font {
+  &-helvetica {
+    font-family: "Helvetica Neue Thin";
+
+    &-bold {
+      font-family: "Helvetica Neue";
+    }
+
+    &-book {
+      font-family: "Helvetica Neue Book";
+    }
+  }
+
+  &-mont {
+    font-family: "Mont Demo";
+  }
+}

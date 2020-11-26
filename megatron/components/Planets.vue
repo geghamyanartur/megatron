@@ -1,0 +1,78 @@
+<template>
+  <!-- <div class="col-sm-10 m-auto"> -->
+  <div class="card" :class="shadow">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-lg-5 text-center mx-auto pl-lg-0 pr-lg-4">
+          <div class="col-5 col-sm-5 col-lg-7 p-0 m-auto">
+            <div class="square-block">
+              <img :src="img" alt="" class="square-img" />
+            </div>
+          </div>
+          <h5 class="planet-block-title">{{ title }}</h5>
+          <p class="planet-block-text">Daily ROI</p>
+          <h3 class="planet-block-percent">{{ percent }} %</h3>
+        </div>
+        <div class="col-lg-7 pr-lg-5">
+          <div class="planet-block-border">
+            <div class="d-flex justify-content-center">
+              <div class="text-center mr-5">
+                <p>Profit</p>
+                <p class="planet-block-border-text font-weight-bold">5 %/day</p>
+              </div>
+              <div class="text-center mr-5">
+                <p>Period</p>
+                <p class="planet-block-border-text font-weight-bold">
+                  100 Days
+                </p>
+              </div>
+              <div class="text-center">
+                <p>Total</p>
+                <p class="planet-block-border-text font-weight-bold">500%</p>
+              </div>
+            </div>
+            <p class="mt-5 small">Invest: 50001 TRX – 250000</p>
+            <div class="input-group mb-3">
+              <input
+                type="text"
+                class="form-control mr-3"
+                placeholder="0 TRX"
+              />
+              <div class="input-group-append">
+                <button
+                  class="btn btn-sm font-weight-bold shadow-none"
+                  :class="btnClass"
+                  type="button"
+                >
+                  INVEST
+                </button>
+              </div>
+            </div>
+            <p class="smaller">* 2% in TRX and 2% in MTRX></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- </div> -->
+</template>
+
+<script>
+export default {
+  props: [
+    'shadow',
+    'img',
+    'title',
+    'percent',
+    'btnClass',
+    'totalStaked',
+    'poolSupply',
+    'miningBlock',
+    'tokenBalance',
+    'rewards',
+    'isOverlayActive',
+    'btnName',
+  ],
+};
+</script>
+

@@ -1,0 +1,42 @@
+.navbar {
+  margin-bottom: 50px;
+  @media (min-width: 992px) {
+    margin-bottom: 127px;
+  }
+  
+  
+
+  &-brand-text,
+  &-nav .nav-link {
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 20px !important;
+    &.nav-icon {
+      padding: 0 !important;
+    }
+  }
+  
+  &-brand {
+    padding-top: 9px;
+    &-text {
+      display: inline-block;
+      vertical-align: bottom;
+      padding: 0;
+      margin: 0;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.mega-text {
+  font-weight: bold;
+  color: #fff;
+}
+
+.drop-toggle {
+  color: #6f6c99;
+}
+

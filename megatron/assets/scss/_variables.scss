@@ -1,0 +1,32 @@
+$font-family-sans-serif: 'Montserrat' !default;
+
+$dark: #000217;
+$primary: #757A8E;
+$danger: #FB2546;
+$orange: #a54011;
+$secondary: #fff;
+$btn-border-radius: 5px;
+$white: #f7fff7;
+$text-muted: #4B4F60;
+
+$body-bg: #0b2333;
+$body-color: #ADB6CC;
+
+$border-color: #16192B;
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+);
+
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1040px,
+  xxl: 1090px,
+);

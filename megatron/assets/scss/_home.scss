@@ -1,0 +1,415 @@
+.top-block {
+    text-align: center;
+    margin: 60px 0 100px;
+    background-image:
+        url("~assets/images/planet.png"),
+        radial-gradient(closest-side, #3f87a6, #000000a8, #f69d3c00);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    display: flex;
+    flex-direction: column;
+    @media (min-width: 992px) {
+        background-size: auto;
+        min-height: 900px;
+        margin-bottom: 0;
+    }
+    &-section {
+        background-image: url("~assets/images/net-horizontal.png");
+        background-repeat: no-repeat;
+        background-position: 93% 90%;
+    }
+
+    &-content {
+        font-family: 'Mont Demo';
+        @media (min-width: 992px) {
+            display: flex;
+            justify-content: space-between;
+        }
+        &:first-child {
+            @media (min-width: 992px) {
+                margin-bottom: 300px;
+            }
+        }
+    }
+    &-border {
+        padding: 20px 27px;
+        display: inline-block;
+        border: 1px solid #ADB6CC;
+        position: relative;
+        font-size: 24px;
+        line-height: 159.1%;
+        text-transform: uppercase;
+        text-align: center;
+        @media (min-width: 576px) {
+            min-width: 290px;
+            font-size: 36px;
+        }
+        &:after {
+            @media (min-width: 576px) {
+                position: absolute;
+                content: '';
+                top: -12px;
+                left: -12px;
+                width: 20px;
+                height: 20px;
+                border-top: 1px solid $orange;
+                border-left: 1px solid $orange;
+            }
+        }
+        &:before {
+            @media (min-width: 992px) {
+                position: absolute;
+                content: '';
+                top: 100%;
+            }
+        }
+        &.first {
+            &:before {
+                right: -20px;
+                width: 100px;
+                height: 80px;
+                background-image: 
+                    radial-gradient(
+                        30px circle at calc(100% - 15px) 65px,
+                        $orange 13%,
+                        black 17%,
+                        black 41%,
+                        $orange 38%,
+                        transparent 50.2%),
+                    linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
+                    linear-gradient($orange 56%, rgba(231, 230, 230, 0) -8%);
+                background-position: bottom right, 100% calc(100% - 15px), left;
+                background-size: auto, 24px 1px, 1px 26px;
+                background-repeat: no-repeat, repeat-x, repeat-y;
+            }
+        }
+        &.second {
+            padding: 0;
+            @media (min-width:576px) {
+                min-width: 335px;
+            }
+            &-body,
+            &-footer {
+                border: 0;
+                text-align-last: justify;
+                padding: 5px 27px;
+                font-size: 24px;
+                display: block;
+                @media (min-width: 576px) {
+                    font-size: 42px;
+                }
+                &:after,
+                &:before {
+                    content: none;
+                }
+            }
+            &-footer {
+                border-top: 1px solid #ADB6CC;
+                font-size: 14px;
+                line-height: 159.1%;
+                color: #8F1B36;
+            }
+            &:after {
+                top: auto;
+                bottom: -12px;
+                right: -12px;
+                left: auto;
+                transform: rotate(180deg);
+            }
+            &:before {
+                left: 13px;
+                width: 206px;
+                height: 296px;
+                background-image: 
+                radial-gradient(
+                    30px circle at 15px 280px,
+                    #ADB6CC 13%, 
+                    black 17%,
+                    black 41%, 
+                    #ADB6CC 47%, 
+                    transparent 50.2%
+                ),
+                linear-gradient(to right, #ADB6CC 50%, rgba(255,255,255,0) -8%), 
+                linear-gradient(#ADB6CC 50%, rgba(255,255,255,0) -8%)
+                ;
+                background-position: bottom left, 100% calc(100% - 15px), right;
+                background-size:  auto, 24px 1px, 1px 34px;
+                background-repeat: no-repeat, repeat-x, repeat-y;
+            }
+        }
+        &.third {
+            &:before {
+                left: 100%;
+                bottom: 50%;
+                top: auto;
+                width: 162px;
+                height: 145px;
+                background-image: 
+                radial-gradient(
+                    30px circle at calc(100% - 15px) 15px,
+                    #ADB6CC 13%, 
+                    black 17%,
+                    black 41%, 
+                    #ADB6CC 47%, 
+                    transparent 50.2%
+                ),
+                linear-gradient(to right, #ADB6CC 48%, rgba(255,255,255,0) -8%),
+                linear-gradient(#ADB6CC 72%, rgba(255,255,255,0) -8%);
+                background-position: top, bottom, calc(100% - 15px);
+                background-size: auto, 23px 1px, 1px 24px;
+                background-repeat: no-repeat, repeat-x, repeat-y;
+            }
+        }
+        &.fourth {
+            &:before {
+                right: 100%;
+                width: 100px;
+                height: 90px;
+                bottom: 50%;
+                top: auto;
+                background-image:
+                radial-gradient(
+                    30px circle at 15px 15px,
+                    $orange 13%, 
+                    black 17%,
+                    black 41%, 
+                    $orange 47%, 
+                    transparent 50.2%
+                ),
+                linear-gradient(to right, $orange 46%, rgba(255,255,255,0) -8%),
+                linear-gradient($orange 72%, rgba(255,255,255,0) -8%);
+                background-position: top, bottom, 15px;
+                background-size: auto, 25px 1px, 1px 24px;
+                background-repeat: no-repeat, repeat-x, repeat-y;
+            }
+        }
+
+        &-title {
+            font-size: 18px;
+            line-height: 23px;
+            letter-spacing: 0.12em;
+            margin-bottom: 26px;
+            font-family: "Mont Demo";
+            text-transform: uppercase;
+        }
+    }
+    
+    &-text {
+        line-height: 26px;
+        letter-spacing: 0.6px;
+        color: rgba(173, 182, 204, 0.7);
+        margin: 20px 0 50px;
+    }
+
+    &-title {
+        font-weight: 900;
+        font-size: 42px;
+        color: #9CA4BA;
+        margin-bottom: 20px;
+    }
+}
+.planet-block {
+    background-image:
+        url("~assets/images/frame.png"),
+        url("~assets/images/net-vertical.png");
+    background-repeat: no-repeat;
+    background-position: right center, 80px 90%;
+    &-title {
+        font-size: 20px;
+        font-family: "Mont Demo";
+        line-height: 26px;
+        margin-bottom: 9px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        background: linear-gradient(transparent, #0b23338a);
+        // background-color: #E6FAFF;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    &-text {
+        font-size: 14px;
+        line-height: 17px;
+        color: #DBEEFF;
+        padding-bottom: 20px;
+        display: inline-block;
+        border-bottom: 1px solid #cdddfe4d;
+        opacity: 0.7;
+    }
+
+    &-percent {
+        font-weight: 600;
+        font-size: 36px;
+        line-height: 44px;
+        letter-spacing: 0.02em;
+        background: linear-gradient(transparent, #0b23338a);
+        // background-color: #E6FAFF;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    &-border {
+        position: relative;
+        padding-top: 15px;
+        margin-top: 15px;
+        height: 100%;
+        font-size: 18px;
+        &:after {
+            content: "";
+            position: absolute;
+            background-color: #16192B;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 1px;
+            @media (min-width: 992px) {
+                bottom: 15px;
+                left: -60px;
+                right: auto;
+                height: auto;
+                width: 1px;
+            }
+        }
+    }
+
+    .card {
+        margin-top: 15%;
+    }
+}
+
+.hero-block {
+    padding-top: 300px;
+    margin-bottom: 80px;
+    font-family: "Helvetica Neue Book";
+    background-image:
+    url("~assets/images/my-hero.png"),
+    url("~assets/images/smoke-2.png"),
+    url("~assets/images/frame.png");
+    
+    background-size: auto;
+    background-position: 5% 200px, left top, calc(100% - 110px) 59%;
+    background-repeat: no-repeat, no-repeat, no-repeat;
+
+  &-title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 29px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 45px;
+    background: linear-gradient(185.92deg, #E6FAFF 15.02%, #D2E3FE 44.22%, #AAB1FD 98.3%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &-text-content {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    color: #ADB6CC;
+    font-family: "Mont Demo";
+  }
+}
+
+.circled-tron {
+    position: relative;
+    padding: 100px 0 300px;
+    &-img {
+        width: 36%;
+        margin-top: calc(-10% - 20px);
+        margin-bottom: 53px;
+    }
+    &:before {
+        @media (min-width: 1200px) {
+            content: "";
+            position: absolute;
+            bottom: 225px;
+            left: 90%;
+            width: 167px;
+            height: 100px;
+            background-image:
+                radial-gradient(
+                    15px circle at calc(100% - 15px) 92px,
+                    $orange 13%, 
+                    transparent 50.2%,
+                ),
+                linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
+                linear-gradient($orange 56%, rgba(255, 255, 255, 0) -8%);
+            background-position: bottom, top, calc(100% - 15px);
+            background-size: auto, 24px 1px, 1px 26px;
+            background-repeat: no-repeat, repeat-x, repeat-y;
+            transform: skew(45deg);
+        }
+    }
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: 83px;
+        left: 0;
+        right: 0; 
+        margin: auto;
+        width: 1px;
+        height: 15%;
+        background-color: #191B2E;;
+    }
+}
+.transformer {
+    padding: 80px 0 300px;
+    margin-bottom: 80px;
+    background-image:
+        url("~assets/images/net-horizontal.png"),
+        url("~assets/images/smoke-1.png"),
+        url("~assets/images/second-hero.png");
+
+    background-size: auto;
+    background-position: right bottom, right top, right top;
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    
+    &-card {
+        margin-left: 60px;
+        border: 1px solid #464A5A !important;
+        
+        .card-header {
+            border-color: #464A5A !important;
+        }
+
+        &-first {
+            position: relative;
+            &:before {
+                @media (min-width: 1200px) {
+                    content: "";
+                    position: absolute;
+                    top: calc(50% - 60px);
+                    right: 104%;
+                    width: 117px;
+                    height: 100px;
+                    background-image:
+                        radial-gradient(
+                            15px circle at 8px 15px,
+                            $orange 13%, 
+                            transparent 50.2%,
+                        ),
+                        linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
+                        linear-gradient($orange 56%, rgba(255, 255, 255, 0) -8%);
+                    background-position: top, bottom, 8px;
+                    background-size: auto, 34px 1px, 1px 26px;
+                    background-repeat: no-repeat, repeat-x, repeat-y;
+                    transform: skew(25deg);
+                }
+            }
+        }
+    }
+}
+
+.faq {
+    margin-top: -150px;
+    font-family: "Helvetica Neue";
+    
+    &-title {
+        margin-bottom: 35px;
+        font-size: 32px;
+        line-height: 39px;
+    }
+}
