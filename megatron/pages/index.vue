@@ -263,7 +263,7 @@
                     </tr>
                   </tbody>
                 </table>
-                <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between flex-sm-row flex-column">
                   <p>Total referral rewards payout:</p>
                   <p>000.0 TRX</p>
                 </div>

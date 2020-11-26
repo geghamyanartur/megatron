@@ -161,7 +161,8 @@ body {
   height: auto;
   &,
   &-secondary {
-    &, &::placeholder {
+    &, 
+    &::placeholder {
       font-family: "Montserrat";
       color: rgba(134, 141, 162, 0.4);
       font-weight: 300;
