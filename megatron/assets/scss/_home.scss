@@ -118,12 +118,12 @@
                 transform: rotate(180deg);
             }
             &:before {
-                left: 13px;
-                width: 206px;
-                height: 296px;
+                left: -115px;
+                width: 340px;
+                height: 303px;
                 background-image: 
                 radial-gradient(
-                    30px circle at 15px 280px,
+                    30px circle at 15px 287px,
                     #ADB6CC 13%, 
                     black 17%,
                     black 41%, 
@@ -163,25 +163,26 @@
         }
         &.fourth {
             &:before {
-                right: 100%;
-                width: 100px;
-                height: 90px;
-                bottom: 50%;
-                top: auto;
-                background-image:
-                radial-gradient(
-                    30px circle at 15px 15px,
-                    $orange 13%, 
-                    black 17%,
-                    black 41%, 
-                    $orange 47%, 
-                    transparent 50.2%
-                ),
-                linear-gradient(to right, $orange 46%, rgba(255,255,255,0) -8%),
-                linear-gradient($orange 72%, rgba(255,255,255,0) -8%);
-                background-position: top, bottom, 15px;
-                background-size: auto, 25px 1px, 1px 24px;
-                background-repeat: no-repeat, repeat-x, repeat-y;
+                content: none;
+                // right: 100%;
+                // width: 100px;
+                // height: 90px;
+                // bottom: 50%;
+                // top: auto;
+                // background-image:
+                // radial-gradient(
+                //     30px circle at 15px 15px,
+                //     $orange 13%, 
+                //     black 17%,
+                //     black 41%, 
+                //     $orange 47%, 
+                //     transparent 50.2%
+                // ),
+                // linear-gradient(to right, $orange 46%, rgba(255,255,255,0) -8%),
+                // linear-gradient($orange 72%, rgba(255,255,255,0) -8%);
+                // background-position: top, bottom, 15px;
+                // background-size: auto, 25px 1px, 1px 24px;
+                // background-repeat: no-repeat, repeat-x, repeat-y;
             }
         }
 
@@ -368,13 +369,14 @@
     background-repeat: no-repeat, no-repeat, no-repeat;
     
     &-card {
-        margin-left: 60px;
         border: 1px solid #464A5A !important;
         
         .card-header {
             border-color: #464A5A !important;
         }
-
+        @media (min-width: 992px) {
+            margin-left: 60px;
+        }
         &-first {
             position: relative;
             &:before {

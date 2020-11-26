@@ -288,10 +288,14 @@
               </h2>
             </div>
             <form action="" class="position-relative">
-              <input type="text" class="form-control-secondary pl-5 bg-dark" />
+              <input
+                type="text"
+                class="form-control-secondary bg-dark"
+                placeholder="Note"
+              />
               <div class="search-block">
                 <img src="~/assets/images/icon/search.svg" alt="search" />
-                <span>Note</span>
+                <!-- <span>Note</span> -->
               </div>
             </form>
             <img src="~/assets/images/megatron.png" alt="" class="w-100 mt-4" />
@@ -305,8 +309,11 @@
                 <div
                   v-for="(item, index) in accordion"
                   :key="index"
-                  class="accordion-item border-bottom"
-                  :class="{ active: item.isVisible }"
+                  class="accordion-item"
+                  :class="{
+                    active: item.isVisible,
+                    'border-bottom': index != Object.keys(accordion).length - 1,
+                  }"
                 >
                   <div id="headingOne" class="accordion-heading">
                     <button
@@ -805,9 +812,6 @@ export default {
     },
   },
   async mounted() {
-    // this.dropdown();
-    // this.accordion();
-
     this.referrer =
       this.player?.referrer ||
       (await this.$localForage.getItem('r')) ||
@@ -941,17 +945,6 @@ export default {
       /* Copy the text inside the text field */
       document.execCommand('copy');
     },
-    // accordions() {
-    //   document
-    //     .querySelectorAll('.accordion-item')
-    //     .forEach(function (item, index) {
-    //       item.addEventListener('click', function () {
-    //         item.classList.toggle('active');
-    //       });
-    //       // break;
-    //       console.log(item);
-    //     });
-    // },
   },
 };
 </script>
