@@ -24,7 +24,13 @@
   }
   
   &-brand {
-    padding-top: 9px;
+    padding: 0;
+    width: 150px;
+    @media (min-width: 576px) {
+      width: auto;
+      padding-top: 9px;
+  }
+
     &-text {
       display: inline-block;
       vertical-align: bottom;
@@ -62,10 +68,12 @@
   &-toggler {
     position: relative;
     outline: 0 !important;
-    width: 55px;
+    width: 25px;
+    padding: 0;
     &-icon {
       background: #757A8E;
-      height: 2px;
+      height: 1px;
+      width: 100%;
       margin: 6px 0;
       display: block;
       transition: 0.2s;
@@ -73,12 +81,12 @@
     &-active .navbar-toggler-icon{
       &:first-child {
         position: absolute;
-        top: -2px;
+        top: -7px;
         transform: rotate(45deg);
       }
       &:last-child {
         position: absolute;
-        top: -2px;
+        top: -7px;
         transform: rotate(-45deg);
       }
       &:nth-child(2) {

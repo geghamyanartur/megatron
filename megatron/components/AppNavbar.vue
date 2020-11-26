@@ -3,7 +3,7 @@
     <div class="navbar navbar-expand-lg">
       <div class="container">
         <nuxt-link class="navbar-brand" to="/">
-          <img src="~/assets/images/icon/logo-text.svg" />
+          <img class="w-100" src="~/assets/images/icon/logo-text.svg" />
           <!-- <p class="navbar-brand-text">
             <span class="mega-text">mega</span>
             tron
@@ -43,7 +43,7 @@
           <div class="dropdown">
             <button
               id="dropdownMenuButton"
-              class="btn text-primary dropdown-toggle"
+              class="btn text-primary dropdown-toggle ml-lg-4"
               type="button"
               data-toggle="dropdown"
               aria-haspopup="true"
