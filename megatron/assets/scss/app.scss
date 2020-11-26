@@ -1,3 +1,4 @@
+@import "~bootstrap/scss/bootstrap";
 @import "./variables";
 @import "./home";
 @import "./general";
@@ -5,7 +6,6 @@
 @import "./partials/footer";
 
 // Import Bootstrap and BootstrapVue source SCSS files
-@import "~bootstrap/scss/bootstrap";
 
 @font-face {
   font-family: "Helvetica Neue";
@@ -32,7 +32,6 @@
 }
 
 body {
-  background: #000217;
   background-image:
     url("~assets/images/stars.png"),
     url("~assets/images/top-net.png"),

@@ -3,8 +3,11 @@
   @media (min-width: 992px) {
     margin-bottom: 127px;
   }
-  
-  
+
+  &-nav {
+    text-align: center;
+    justify-content: center;
+  }
 
   &-brand-text,
   &-nav .nav-link {
@@ -13,8 +16,10 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     padding: 10px 20px !important;
+    &,
     &.nav-icon {
-      padding: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
     }
   }
   
@@ -27,6 +32,58 @@
       margin: 0;
       letter-spacing: 8px;
       text-transform: uppercase;
+    }
+  }
+
+  &-collapse { 
+    display: block !important;
+    position: fixed;
+    left: 110%;
+    right: 0;
+    top: 60px;
+    bottom: 0;
+    background: $dark;
+    z-index: 9999;
+    transition: 0.5s;
+    background-image:
+      url("~assets/images/smoke-4.png"),
+      url("~assets/images/stars.png");
+    background-size: cover;
+    @media (min-width: 992px) {
+      position: static;
+      background-image: none;
+    }
+
+    &.show {
+      left: 0;
+    }
+  }
+
+  &-toggler {
+    position: relative;
+    outline: 0 !important;
+    width: 55px;
+    &-icon {
+      background: #757A8E;
+      height: 2px;
+      margin: 6px 0;
+      display: block;
+      transition: 0.2s;
+    }
+    &-active .navbar-toggler-icon{
+      &:first-child {
+        position: absolute;
+        top: -2px;
+        transform: rotate(45deg);
+      }
+      &:last-child {
+        position: absolute;
+        top: -2px;
+        transform: rotate(-45deg);
+      }
+      &:nth-child(2) {
+        display: none;
+      }
     }
   }
 }
