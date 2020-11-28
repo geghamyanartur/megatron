@@ -2,7 +2,7 @@
   <header>
     <div class="navbar navbar-expand-lg">
       <div class="container">
-        <nuxt-link class="navbar-brand" to="/">
+        <nuxt-link class="navbar-brand animate__animated animate__fadeInLeft" to="/">
           <img class="w-100" src="~/assets/images/icon/logo-text.svg" />
           <!-- <p class="navbar-brand-text">
             <span class="mega-text">mega</span>
@@ -26,7 +26,7 @@
               <a class="nav-link navbar-text" href="#">Contract</a>
             </li>
           </ul>
-          <ul class="navbar-nav flex-row">
+          <ul class="navbar-nav flex-row animate__animated animate__fadeInRight">
             <li class="nav-item mr-2">
               <a class="nav-link nav-icon" href="#">
                 <img src="~/assets/images/icon/telegram.svg" alt="" />
@@ -39,7 +39,7 @@
             </li>
           </ul>
         </div>
-        <div class="d-flex align-items-center">
+        <div class="d-flex align-items-center animate__animated animate__fadeInRight">
           <div class="dropdown">
             <button
               id="dropdownMenuButton"

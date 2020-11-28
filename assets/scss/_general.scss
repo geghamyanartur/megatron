@@ -25,7 +25,19 @@
     left: 0;
     -o-object-fit: cover;
     object-fit: cover;
+    &.ovaled {
+      padding: 30px;
+    }
+	  // animation: rotateAnimation 1s linear infinite;
   }
+}
+@keyframes rotateAnimation {
+	0% {transform: rotateY(0deg); }
+  50% {transform: rotateY(45deg); }
+  50% {transform: rotateY(90deg); }
+	75% {transform: rotateY(45deg); }
+	100% {transform: rotateY(0deg); }
+  
 }
 
 .rectangle {

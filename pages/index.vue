@@ -3,10 +3,10 @@
     <section class="top-block-section">
       <div class="container">
         <div class="text-center">
-          <h1 class="top-block-title">
-            Get <span class="text-gradient-warning"> 5.7% - 9.7% </span>per day!
+          <h1 class="top-block-title animate__animated animate__fadeInUp">
+            Get <span class="text-gradient-warning"> 5.7% - 9.7% </span> per day!
           </h1>
-          <p class="top-block-text">
+          <p class="top-block-text animate__animated animate__fadeInUp">
             Decentralized & Secure Smart Contract Fund.
           </p>
           <button
@@ -17,11 +17,11 @@
         </div>
         <div class="top-block">
           <div class="top-block-content">
-            <div class="mt-5">
+            <div class="mt-5 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Total invested</p>
               <div class="top-block-border first">1 219 689 219 TRX</div>
             </div>
-            <div class="mt-lg-0 mt-5">
+            <div class="mt-lg-0 mt-5 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Until Reward Distribution</p>
               <div class="top-block-border second">
                 <div class="top-block-border second-body">23 : 6 : 42</div>
@@ -35,15 +35,16 @@
             </div>
           </div>
           <div class="top-block-content">
-            <div class="mt-lg-0 mt-5">
+            <div class="mt-lg-0 mt-5 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Total users</p>
               <div class="top-block-border third">2 389 289 382</div>
             </div>
-            <div class="mt-lg-4 mt-5">
+            <div class="mt-lg-4 mt-5 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Total WITHDRAWALS</p>
               <div class="top-block-border fourth">7 689 219 TRX</div>
             </div>
           </div>
+          <img src="~/assets/images/planet.png" class="top-block-background animate__animated animate__zoomIn" alt="">
         </div>
       </div>
     </section>
@@ -65,6 +66,7 @@
               :title="planet.title"
               :percent="planet.percent"
               :btn-class="planet.btnClass"
+              :planetClass="planet.planetClass"
               :total-staked="planet.totalStaked"
               :pool-supply="planet.poolSupply"
               :mining-block="planet.miningBlock"
@@ -621,8 +623,8 @@
 <script>
 import { mapGetters, mapActions } from 'vuex';
 import ICountUp from 'vue-countup-v2';
-import mars from '@/assets/images/mars1.png';
-import pluton from '@/assets/images/pluton1.png';
+import mars from '@/assets/images/mars.png';
+import pluton from '@/assets/images/pluton.png';
 import earth from '@/assets/images/earth.png';
 import venera from '@/assets/images/venera.png';
 import neptun from '@/assets/images/neptun.png';
@@ -690,6 +692,7 @@ export default {
           title: 'Cybertron',
           percent: '6.7',
           btnClass: 'btn-primary',
+          planetClass: 'ovaled',
           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
           poolSupply: (1 * this.toStake).toFixed(2),
           miningBlock: (1 * 10 * this.toStake).toFixed(0),
@@ -704,6 +707,7 @@ export default {
           title: 'SOLARIS',
           percent: '7.7',
           btnClass: 'btn-warning',
+          planetClass: '',
           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
           poolSupply: (1 * this.toStake).toFixed(2),
           miningBlock: (1 * 10 * this.toStake).toFixed(0),
@@ -718,6 +722,7 @@ export default {
           title: 'GALLIFREY',
           percent: '8.7',
           btnClass: 'btn-slate',
+          planetClass: 'ovaled',
           poolSupply: (1 * this.toStake).toFixed(2),
           miningBlock: (1 * 10 * this.toStake).toFixed(0),
           tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
@@ -731,6 +736,7 @@ export default {
           title: 'KRYPTON',
           percent: '7.7',
           btnClass: 'btn-danger',
+          planetClass: '',
           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
           poolSupply: (1 * this.toStake).toFixed(2),
           miningBlock: (1 * 10 * this.toStake).toFixed(0),
@@ -745,6 +751,7 @@ export default {
           title: 'TERRA PRIME',
           percent: '7.7',
           btnClass: 'btn-info',
+          planetClass: 'ovaled',
           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
           poolSupply: (1 * this.toStake).toFixed(2),
           miningBlock: (1 * 10 * this.toStake).toFixed(0),

@@ -1,4 +1,7 @@
 @import "~bootstrap/scss/bootstrap";
+@import "~animate.css/animate";
+@import "~animate.css/source/_base";
+
 @import "./variables";
 @import "./home";
 @import "./general";
@@ -29,6 +32,12 @@
   font-family: "Mont Demo";
   src: local("Mont Demo"),
   url(~assets/fonts/Mont-ExtraLightDEMO.otf);
+}
+
+@font-face {
+  font-family: "Mont Demo Heavy";
+  src: local("Mont Demo Hevay"),
+  url(~assets/fonts/Mont-HeavyDEMO.otf);
 }
 
 body {
