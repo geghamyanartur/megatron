@@ -44,7 +44,7 @@
               <div class="top-block-border fourth">7 689 219 TRX</div>
             </div>
           </div>
-          <img src="~/assets/images/planet.png" class="top-block-background animate__animated animate__zoomIn" alt="">
+          <img src="~/assets/images/planet.png" class="top-block-background animate__animated animate__zoomIn d-lg-block d-none" alt="">
         </div>
       </div>
     </section>
@@ -334,15 +334,16 @@
                       />
                     </button>
                   </div>
-
-                  <div
-                    id="collapseOne"
-                    class="collapse"
-                    aria-labelledby="headingOne"
-                    data-parent="#accordion"
-                  >
-                    <div class="accordion-answer" v-html="item.answer"></div>
-                  </div>
+                  <transition name="fade">
+                    <div
+                      v-if="item.isVisible"
+                      id="collapseOne"
+                      aria-labelledby="headingOne"
+                      data-parent="#accordion"
+                    >
+                      <div class="accordion-answer" v-html="item.answer"></div>
+                    </div>
+                  </transition>
                 </div>
               </div>
             </div>
@@ -956,6 +957,16 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.fade-enter-active, 
+.fade-leave-active {
+  transition: .5s;
+}
+
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1fr;

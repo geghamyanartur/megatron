@@ -1,7 +1,6 @@
 <template>
-  <div id="app">
+  <div id="app" :class="{'overflow-hidden': isNavbarOpen}">
     <app-navbar
-      :is-dropdown-active="isDropdownActive"
       :toggle="toggleDropdown"
     />
     <nuxt />
@@ -19,9 +18,11 @@ export default {
     AppNavbar,
     AppFooter,
   },
+  
   data() {
     return {
       interval: null,
+      isNavbarOpen: false,
       isDropdownActive: false,
     };
   },

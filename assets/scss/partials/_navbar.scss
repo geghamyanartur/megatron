@@ -1,5 +1,6 @@
 .navbar {
   margin-bottom: 50px;
+  padding-top: 28px;
   @media (min-width: 992px) {
     margin-bottom: 127px;
   }
@@ -28,7 +29,6 @@
     width: 150px;
     @media (min-width: 576px) {
       width: auto;
-      padding-top: 9px;
   }
 
     &-text {

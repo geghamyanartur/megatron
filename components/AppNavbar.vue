@@ -12,7 +12,7 @@
 
         <div
           id="collapsibleNavbar"
-          class="collapse navbar-collapse justify-content-end"
+          class="collapse navbar-collapse justify-content-end text-center"
           :class="{ show: isNavbarOpen }"
         >
           <ul class="navbar-nav m-auto">
@@ -26,18 +26,9 @@
               <a class="nav-link navbar-text" href="#">Contract</a>
             </li>
           </ul>
-          <ul class="navbar-nav flex-row animate__animated animate__fadeInRight">
-            <li class="nav-item mr-2">
-              <a class="nav-link nav-icon" href="#">
-                <img src="~/assets/images/icon/telegram.svg" alt="" />
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link nav-icon px-0" href="#">
-                <img src="~/assets/images/icon/facebook.svg" alt="" />
-              </a>
-            </li>
-          </ul>
+          <a class="btn btn-danger-second btn-rounded px-4 py-2 font-weight-bold mt-lg-0 mt-2 text-nowrap animate__animated animate__fadeInRight" href="#">
+            Unlock Wallet
+          </a>
         </div>
         <div class="d-flex align-items-center animate__animated animate__fadeInRight">
           <div class="dropdown">
@@ -48,7 +39,7 @@
               data-toggle="dropdown"
               aria-haspopup="true"
               aria-expanded="false"
-              @click="$nuxt.$emit('toggleDropdown')"
+              @click="isDropdownActive = !isDropdownActive"
             >
               EN
             </button>
@@ -101,11 +92,10 @@ import { mapGetters, mapActions } from 'vuex';
 
 export default {
   components: {},
-  props: ['isDropdownActive'],
+  props: ['isDropdownActive', 'isNavbarOpen'],
   data() {
     return {
       menuItems: [],
-      isNavbarOpen: false,
     };
   },
   computed: {

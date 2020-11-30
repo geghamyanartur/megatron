@@ -178,25 +178,6 @@
         &.fourth {
             &:before {
                 content: none;
-                // right: 100%;
-                // width: 100px;
-                // height: 90px;
-                // bottom: 50%;
-                // top: auto;
-                // background-image:
-                // radial-gradient(
-                //     30px circle at 15px 15px,
-                //     $orange 13%, 
-                //     black 17%,
-                //     black 41%, 
-                //     $orange 47%, 
-                //     transparent 50.2%
-                // ),
-                // linear-gradient(to right, $orange 46%, rgba(255,255,255,0) -8%),
-                // linear-gradient($orange 72%, rgba(255,255,255,0) -8%);
-                // background-position: top, bottom, 15px;
-                // background-size: auto, 25px 1px, 1px 24px;
-                // background-repeat: no-repeat, repeat-x, repeat-y;
             }
         }
 
@@ -290,7 +271,7 @@
     }
 
     .card {
-        margin-top: 15%;
+        margin-top: 25%;
     }
 }
 

@@ -83,6 +83,10 @@ body {
   border: 0;
   padding: 16px 24px;
   font-size: 14px;
+  
+  &-rounded {
+    border-radius: 24px;
+  }
 
   &-danger {
     background: linear-gradient(136.67deg, rgba(251, 37, 70, .8) 8.34%, #601A31 95.26%);
@@ -93,7 +97,6 @@ body {
       box-shadow: 0px 0px 15px #B61D39;
     }
   }
-
 
   &-lg {
     font-size: 18px;
