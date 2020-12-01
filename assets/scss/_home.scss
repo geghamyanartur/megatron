@@ -35,21 +35,21 @@
     }
 
     &-content {
-        font-family: 'Mont Demo';
+        font-family: "Mont Demo";
         @media (min-width: 992px) {
             display: flex;
             justify-content: space-between;
         }
         &:first-child {
             @media (min-width: 992px) {
-                margin-bottom: 300px;
+                margin-bottom: 335px;
             }
         }
     }
     &-border {
         padding: 20px 27px;
         display: inline-block;
-        border: 1px solid #ADB6CC;
+        border: 1px solid #adb6cc;
         position: relative;
         font-size: 24px;
         line-height: 159.1%;
@@ -62,7 +62,7 @@
         &:after {
             @media (min-width: 576px) {
                 position: absolute;
-                content: '';
+                content: "";
                 top: -12px;
                 left: -12px;
                 width: 20px;
@@ -74,7 +74,7 @@
         &:before {
             @media (min-width: 992px) {
                 position: absolute;
-                content: '';
+                content: "";
                 top: 100%;
             }
         }
@@ -83,14 +83,14 @@
                 right: -20px;
                 width: 100px;
                 height: 80px;
-                background-image: 
-                    radial-gradient(
+                background-image: radial-gradient(
                         30px circle at calc(100% - 15px) 65px,
                         $orange 13%,
                         black 17%,
                         black 41%,
                         $orange 38%,
-                        transparent 50.2%),
+                        transparent 50.2%
+                    ),
                     linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
                     linear-gradient($orange 56%, rgba(231, 230, 230, 0) -8%);
                 background-position: bottom right, 100% calc(100% - 15px), left;
@@ -100,7 +100,7 @@
         }
         &.second {
             padding: 0;
-            @media (min-width:576px) {
+            @media (min-width: 576px) {
                 min-width: 335px;
             }
             &-body,
@@ -119,10 +119,10 @@
                 }
             }
             &-footer {
-                border-top: 1px solid #ADB6CC;
+                border-top: 1px solid #adb6cc;
                 font-size: 14px;
                 line-height: 159.1%;
-                color: #8F1B36;
+                color: #8f1b36;
             }
             &:after {
                 top: auto;
@@ -135,20 +135,18 @@
                 left: -115px;
                 width: 340px;
                 height: 303px;
-                background-image: 
-                radial-gradient(
-                    30px circle at 15px 287px,
-                    #ADB6CC 13%, 
-                    black 17%,
-                    black 41%, 
-                    #ADB6CC 47%, 
-                    transparent 50.2%
-                ),
-                linear-gradient(to right, #ADB6CC 50%, rgba(255,255,255,0) -8%), 
-                linear-gradient(#ADB6CC 50%, rgba(255,255,255,0) -8%)
-                ;
+                background-image: radial-gradient(
+                        30px circle at 15px 287px,
+                        #adb6cc 13%,
+                        black 17%,
+                        black 41%,
+                        #adb6cc 47%,
+                        transparent 50.2%
+                    ),
+                    linear-gradient(to right, #adb6cc 50%, rgba(255, 255, 255, 0) -8%),
+                    linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
                 background-position: bottom left, 100% calc(100% - 15px), right;
-                background-size:  auto, 24px 1px, 1px 34px;
+                background-size: auto, 24px 1px, 1px 34px;
                 background-repeat: no-repeat, repeat-x, repeat-y;
             }
         }
@@ -159,17 +157,16 @@
                 top: auto;
                 width: 162px;
                 height: 145px;
-                background-image: 
-                radial-gradient(
-                    30px circle at calc(100% - 15px) 15px,
-                    #ADB6CC 13%, 
-                    black 17%,
-                    black 41%, 
-                    #ADB6CC 47%, 
-                    transparent 50.2%
-                ),
-                linear-gradient(to right, #ADB6CC 48%, rgba(255,255,255,0) -8%),
-                linear-gradient(#ADB6CC 72%, rgba(255,255,255,0) -8%);
+                background-image: radial-gradient(
+                        30px circle at calc(100% - 15px) 15px,
+                        #adb6cc 13%,
+                        black 17%,
+                        black 41%,
+                        #adb6cc 47%,
+                        transparent 50.2%
+                    ),
+                    linear-gradient(to right, #adb6cc 48%, rgba(255, 255, 255, 0) -8%),
+                    linear-gradient(#adb6cc 72%, rgba(255, 255, 255, 0) -8%);
                 background-position: top, bottom, calc(100% - 15px);
                 background-size: auto, 23px 1px, 1px 24px;
                 background-repeat: no-repeat, repeat-x, repeat-y;
@@ -177,7 +174,24 @@
         }
         &.fourth {
             &:before {
-                content: none;
+                right: 102%;
+                width: 202px;
+                height: 106px;
+                bottom: 20%;
+                top: auto;
+                background-image: radial-gradient(
+                        30px circle at 15px 15px,
+                        $orange 13%,
+                        black 17%,
+                        black 41%,
+                        $orange 47%,
+                        transparent 50.2%
+                    ),
+                    linear-gradient(to right, $orange 46%, rgba(255, 255, 255, 0) -8%),
+                    linear-gradient($orange 72%, rgba(255, 255, 255, 0) -8%);
+                background-position: top, bottom, 15px;
+                background-size: auto, 25px 1px, 1px 24px;
+                background-repeat: no-repeat, repeat-x, repeat-y;
             }
         }
 
@@ -190,7 +204,7 @@
             text-transform: uppercase;
         }
     }
-    
+
     &-text {
         line-height: 26px;
         letter-spacing: 0.6px;
@@ -201,14 +215,12 @@
     &-title {
         font-weight: 900;
         font-size: 42px;
-        color: #9CA4BA;
+        color: #9ca4ba;
         margin-bottom: 20px;
     }
 }
 .planet-block {
-    background-image:
-        url("~assets/images/frame.png"),
-        url("~assets/images/net-vertical.png");
+    background-image: url("~assets/images/frame.png"), url("~assets/images/net-vertical.png");
     background-repeat: no-repeat;
     background-position: right center, 80px 90%;
     &-title {
@@ -227,7 +239,7 @@
     &-text {
         font-size: 14px;
         line-height: 17px;
-        color: #DBEEFF;
+        color: #dbeeff;
         padding-bottom: 20px;
         display: inline-block;
         border-bottom: 1px solid #cdddfe4d;
@@ -254,7 +266,7 @@
         &:after {
             content: "";
             position: absolute;
-            background-color: #16192B;
+            background-color: #16192b;
             top: 0;
             left: 0;
             right: 0;
@@ -279,36 +291,34 @@
     padding-top: 80px;
     margin-bottom: 80px;
     font-family: "Helvetica Neue Book";
-    background-image:
-    url("~assets/images/my-hero.png"),
-    url("~assets/images/smoke-2.png"),
-    url("~assets/images/frame.png");
-    
+    background-image: url("~assets/images/my-hero.png"), url("~assets/images/smoke-2.png"),
+        url("~assets/images/frame.png");
+
     background-size: auto;
     background-position: 5% 200px, left top, calc(100% - 110px) 59%;
     background-repeat: no-repeat, no-repeat, no-repeat;
     @media (min-width: 992px) {
-        padding-top: 300px;
+        padding-top: 320px;
     }
-  &-title {
-    font-weight: 600;
-    font-size: 24px;
-    line-height: 29px;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    margin-bottom: 45px;
-    background: linear-gradient(185.92deg, #E6FAFF 15.02%, #D2E3FE 44.22%, #AAB1FD 98.3%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+    &-title {
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 29px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        margin-bottom: 45px;
+        background: linear-gradient(185.92deg, #e6faff 15.02%, #d2e3fe 44.22%, #aab1fd 98.3%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 
-  &-text-content {
-    display: flex;
-    justify-content: space-between;
-    font-size: 18px;
-    color: #ADB6CC;
-    font-family: "Mont Demo";
-  }
+    &-text-content {
+        display: flex;
+        justify-content: space-between;
+        font-size: 18px;
+        color: #adb6cc;
+        font-family: "Mont Demo";
+    }
 }
 
 .circled-tron {
@@ -327,8 +337,7 @@
             left: 90%;
             width: 167px;
             height: 100px;
-            background-image:
-                radial-gradient(11px circle at calc(100% - 15px) 94px, #a54011 40%, transparent 50.2%),
+            background-image: radial-gradient(11px circle at calc(100% - 15px) 94px, #a54011 40%, transparent 50.2%),
                 linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
                 linear-gradient($orange 56%, rgba(255, 255, 255, 0) -8%);
             background-position: bottom, top, calc(100% - 15px);
@@ -342,30 +351,28 @@
         position: absolute;
         bottom: 83px;
         left: 0;
-        right: 0; 
+        right: 0;
         margin: auto;
         width: 1px;
         height: 15%;
-        background-color: #191B2E;;
+        background-color: #191b2e;
     }
 }
 .transformer {
     padding: 80px 0 300px;
     margin-bottom: 80px;
-    background-image:
-        url("~assets/images/net-horizontal.png"),
-        url("~assets/images/smoke-1.png"),
+    background-image: url("~assets/images/net-horizontal.png"), url("~assets/images/smoke-1.png"),
         url("~assets/images/second-hero.png");
 
     background-size: auto;
     background-position: right bottom, right top, right top;
     background-repeat: no-repeat, no-repeat, no-repeat;
-    
+
     &-card {
-        border: 1px solid #464A5A !important;
-        
+        border: 1px solid #464a5a !important;
+
         .card-header {
-            border-color: #464A5A !important;
+            border-color: #464a5a !important;
         }
         @media (min-width: 992px) {
             margin-left: 60px;
@@ -380,12 +387,7 @@
                     right: 104%;
                     width: 117px;
                     height: 100px;
-                    background-image:
-                        radial-gradient(
-                            12px circle at 8px 15px,
-                            $orange 40%, 
-                            transparent 50.2%,
-                        ),
+                    background-image: radial-gradient(12px circle at 8px 15px, $orange 40%, transparent 50.2%),
                         linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
                         linear-gradient($orange 56%, rgba(255, 255, 255, 0) -8%);
                     background-position: top, bottom, 8px;
@@ -401,7 +403,7 @@
 .faq {
     margin-top: -150px;
     font-family: "Helvetica Neue";
-    
+
     &-title {
         margin-bottom: 35px;
         font-size: 32px;

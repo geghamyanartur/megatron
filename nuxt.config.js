@@ -41,7 +41,7 @@ module.exports = {
       {
         rel: 'shortcut icon',
         type: 'image/x-icon',
-        href: `/favicon.ico?v=${pkg.version}`,
+        href: `/megatron.svg?v=${pkg.version}`,
       },
       {
         rel: 'icon',

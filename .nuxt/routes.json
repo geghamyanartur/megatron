@@ -3,54 +3,63 @@
     "name": "adminio",
     "path": "/adminio",
     "component": "/home/seda/Projects/megatron/pages/adminio/index.vue",
-    "chunkName": "pages/adminio/index"
+    "chunkName": "pages/adminio/index",
+    "_name": "_1906de1e"
   },
   {
     "name": "coming-soon",
     "path": "/coming-soon",
     "component": "/home/seda/Projects/megatron/pages/coming-soon.vue",
-    "chunkName": "pages/coming-soon"
+    "chunkName": "pages/coming-soon",
+    "_name": "_559e9100"
   },
   {
     "name": "dashboard",
     "path": "/dashboard",
     "component": "/home/seda/Projects/megatron/pages/dashboard/index.vue",
-    "chunkName": "pages/dashboard/index"
+    "chunkName": "pages/dashboard/index",
+    "_name": "_19c5b860"
   },
   {
     "name": "marketing",
     "path": "/marketing",
     "component": "/home/seda/Projects/megatron/pages/marketing/index.vue",
-    "chunkName": "pages/marketing/index"
+    "chunkName": "pages/marketing/index",
+    "_name": "_0d0d34e2"
   },
   {
     "name": "dashboard-partners",
     "path": "/dashboard/partners",
     "component": "/home/seda/Projects/megatron/pages/dashboard/partners.vue",
-    "chunkName": "pages/dashboard/partners"
+    "chunkName": "pages/dashboard/partners",
+    "_name": "_65f3de9d"
   },
   {
     "name": "dashboard-rewards",
     "path": "/dashboard/rewards",
     "component": "/home/seda/Projects/megatron/pages/dashboard/rewards.vue",
-    "chunkName": "pages/dashboard/rewards"
+    "chunkName": "pages/dashboard/rewards",
+    "_name": "_744350bc"
   },
   {
     "name": "dashboard-stats",
     "path": "/dashboard/stats",
     "component": "/home/seda/Projects/megatron/pages/dashboard/stats.vue",
-    "chunkName": "pages/dashboard/stats"
+    "chunkName": "pages/dashboard/stats",
+    "_name": "_b09fddc6"
   },
   {
     "name": "r-id",
     "path": "/r/:id?",
     "component": "/home/seda/Projects/megatron/pages/r/_id.vue",
-    "chunkName": "pages/r/_id"
+    "chunkName": "pages/r/_id",
+    "_name": "_6a07b9d4"
   },
   {
     "name": "index",
     "path": "/",
     "component": "/home/seda/Projects/megatron/pages/index.vue",
-    "chunkName": "pages/index"
+    "chunkName": "pages/index",
+    "_name": "_27c3e2cb"
   }
 ]
