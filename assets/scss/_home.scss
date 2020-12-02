@@ -106,7 +106,6 @@
             &-body,
             &-footer {
                 border: 0;
-                text-align-last: justify;
                 padding: 5px 27px;
                 font-size: 24px;
                 display: block;
@@ -119,6 +118,7 @@
                 }
             }
             &-footer {
+                text-align-last: justify;
                 border-top: 1px solid #adb6cc;
                 font-size: 14px;
                 line-height: 159.1%;

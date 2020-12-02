@@ -26,7 +26,10 @@
               <a class="nav-link navbar-text" href="#">Contract</a>
             </li>
           </ul>
-          <a class="btn btn-danger-second btn-rounded px-4 py-2 font-weight-bold mt-lg-0 mt-2 text-nowrap animate__animated animate__fadeInRight" href="#">
+          <a class="btn btn-danger-second btn-rounded px-4 py-2 font-weight-bold mt-lg-0 mt-2 text-nowrap animate__animated animate__fadeInRight" 
+              href="#"
+              @click="$nuxt.$emit('handleWithdrawSubmit')"
+              >
             Unlock Wallet
           </a>
         </div>
@@ -92,7 +95,7 @@ import { mapGetters, mapActions } from 'vuex';
 
 export default {
   components: {},
-  props: ['isDropdownActive', 'isNavbarOpen'],
+  props: ['isDropdownActive', 'isNavbarOpen', 'isModalOpen'],
   data() {
     return {
       menuItems: [],
