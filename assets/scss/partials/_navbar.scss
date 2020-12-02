@@ -1,6 +1,7 @@
 .navbar {
   margin-bottom: 50px;
   padding-top: 28px;
+  z-index: 999;
   @media (min-width: 992px) {
     margin-bottom: 127px;
   }

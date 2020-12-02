@@ -9,8 +9,7 @@
           <p class="top-block-text animate__animated animate__fadeInUp">
             Decentralized & Secure Smart Contract Fund.
           </p>
-          <button class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
-            @click="handleWithdrawSubmit()">
+          <button class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book">
             Invest Now!
           </button>
         </div>
@@ -48,7 +47,7 @@
             </div>
           </div>
           <img src="~/assets/images/planet.png"
-            class="top-block-background animate__animated animate__zoomIn d-lg-block d-none" alt="">
+            class="top-block-background animate__animated animate__fadeIn d-lg-block d-none" alt="">
         </div>
       </div>
     </section>
@@ -868,8 +867,9 @@
 
   .fade-enter,
   .fade-leave-to {
-    opacity: 0;
+    min-height: 0;
   }
+
   .time-item {
     display: inline-block;
     width: calc(20% - 11px);
