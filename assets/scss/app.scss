@@ -83,19 +83,9 @@ body {
   border: 0;
   padding: 16px 24px;
   font-size: 14px;
-  
+
   &-rounded {
     border-radius: 24px;
-  }
-
-  &-danger {
-    background: linear-gradient(136.67deg, rgba(251, 37, 70, .8) 8.34%, #601A31 95.26%);
-    box-shadow: 0px 0px 15.21px #B61D39;
-    &-second {
-      color: white;
-      background: linear-gradient(136.67deg, #da3238cc 8.34%, #ed7710cc 95.26%);
-      box-shadow: 0px 0px 15px #B61D39;
-    }
   }
 
   &-lg {
@@ -110,28 +100,59 @@ body {
     font-size: 12px;
   }
 
+  &-danger {
+    background: linear-gradient(136.67deg, rgba(251, 37, 70, .8) 8.34%, #601A31 95.26%);
+    box-shadow: 0px 0px 15.21px #B61D39;
+    &-second {
+      color: white;
+      background: linear-gradient(136.67deg, #da3238cc 8.34%, #ed7710cc 95.26%);
+      box-shadow: 0px 0px 15px #B61D39;
+      &:hover {
+        color: white;
+        background: linear-gradient(136.67deg,#ed7710cc 8.34%, #da3238cc 95.26%);
+      }
+    }
+    &:hover {
+      background: linear-gradient(136.67deg, #601A31 8.34%, rgba(251, 37, 70, .8) 95.26%);
+    }
+  }
+
+
   &-primary {
     border: 0;
     color: #060718;
     background: linear-gradient(185.92deg, #E6FAFF 15.02%, #D2E3FE 44.22%, #AAB1FD 98.3%);
 
     &:hover {
+      color: #060718;
       background-position: 50% 0%;
       transition: background-position 0.1s;
+      background: linear-gradient(185.92deg, #AAB1FD 15.02%, #D2E3FE 44.22%, #E6FAFF 98.3%);
+
     }
   }
 
   &-warning {
     background: linear-gradient(179.8deg, #F8A323 23.54%, #E27034 104.97%);
+    &:hover {
+      background: linear-gradient(179.8deg, #E27034 23.54%, #F8A323 104.97%);
+    }
   }
 
   &-info {
     background: linear-gradient(180deg, #1B417B 8.97%, #2E3E8C 60.29%, #111716 110.55%);
+    &:hover {
+      background: linear-gradient(180deg, #111716 8.97%, #2E3E8C 60.29%, #1B417B 110.55%);
+    }
   }
 
   &-slate {
     color: #060718;
     background: linear-gradient(180deg, #5E4499 0%, #9B99FF 48.44%, rgba(63, 70, 104, 0.96) 100%);
+    &:hover {
+      color: #060718;
+      background: linear-gradient(180deg, rgba(63, 70, 104, 0.96) 0%, #9B99FF 48.44%, #5E4499 100%);
+    }
   }
 }
 

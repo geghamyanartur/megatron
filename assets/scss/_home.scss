@@ -337,13 +337,14 @@
             left: 90%;
             width: 167px;
             height: 100px;
-            background-image: radial-gradient(11px circle at calc(100% - 15px) 94px, #a54011 40%, transparent 50.2%),
-                linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
-                linear-gradient($orange 56%, rgba(255, 255, 255, 0) -8%);
-            background-position: bottom, top, calc(100% - 15px);
+            background-image:
+                radial-gradient(11px circle at calc(100% - 15px) 94px, #a54011d9 40%, transparent 50.2%), 
+                linear-gradient(to right, #a540117d 72%, rgba(255, 255, 255, 0) -8%), 
+                linear-gradient(#a54011a6 56%, #ffffff00 -8%);
+            background-position: bottom, top, calc(100% - 11px);
             background-size: auto, 24px 1px, 1px 26px;
             background-repeat: no-repeat, repeat-x, repeat-y;
-            transform: skew(45deg);
+            transform: skew(35deg);
         }
     }
     &::after {
