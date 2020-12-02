@@ -874,6 +874,7 @@
     display: inline-block;
     width: calc(20% - 11px);
     text-align: center;
+    margin-bottom: 0;
   }
   .modal {
     display: block;
