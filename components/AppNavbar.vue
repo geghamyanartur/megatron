@@ -2,7 +2,10 @@
   <header>
     <div class="navbar navbar-expand-lg">
       <div class="container">
-        <nuxt-link class="navbar-brand animate__animated animate__fadeInLeft" to="/">
+        <nuxt-link
+          class="navbar-brand animate__animated animate__fadeInLeft"
+          to="/"
+        >
           <img class="w-100" src="~/assets/images/icon/logo-text.svg" />
           <!-- <p class="navbar-brand-text">
             <span class="mega-text">mega</span>
@@ -26,14 +29,28 @@
               <a class="nav-link navbar-text" href="#">Contract</a>
             </li>
           </ul>
-          <a class="btn btn-danger-second btn-rounded px-4 py-2 font-weight-bold mt-lg-0 mt-2 text-nowrap animate__animated animate__fadeInRight" 
-              href="#"
-              @click="$nuxt.$emit('handleWithdrawSubmit')"
-              >
-            Unlock Wallet
-          </a>
+          <div class="animate__animated animate__fadeInRight">
+            <p v-if="address" class="text-gradient-warning-border mb-0">
+              <small>
+                  {{ address.slice(0, 6) }}....{{
+                    address.slice(-4, address.length)
+                  }}
+              </small>
+            </p>
+            <a
+              v-else
+              class="btn btn-danger-second btn-rounded px-4 py-2 font-weight-bold mt-lg-0 mt-2 text-nowrap"
+              href="https://www.tronlink.org/"
+              target="_blank"
+            >
+              Unlock Wallet
+            </a>
+
+          </div>
         </div>
-        <div class="d-flex align-items-center animate__animated animate__fadeInRight">
+        <div
+          class="d-flex align-items-center animate__animated animate__fadeInRight"
+        >
           <div class="dropdown">
             <button
               id="dropdownMenuButton"
@@ -57,7 +74,7 @@
           </div>
           <button
             class="navbar-toggler"
-            :class="{'navbar-toggler-active': isNavbarOpen}"
+            :class="{ 'navbar-toggler-active': isNavbarOpen }"
             type="button"
             data-toggle="collapse"
             data-target="#collapsibleNavbar"
@@ -91,11 +108,11 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from 'vuex';
+import { mapGetters, mapActions } from "vuex";
 
 export default {
   components: {},
-  props: ['isDropdownActive', 'isNavbarOpen', 'isModalOpen'],
+  props: ["isDropdownActive", "isNavbarOpen", "isModalOpen"],
   data() {
     return {
       menuItems: [],
@@ -103,12 +120,12 @@ export default {
   },
   computed: {
     ...mapGetters({
-      address: 'auth/address',
+      address: "auth/address",
     }),
   },
   methods: {
     ...mapActions({
-      login: 'auth/login',
+      login: "auth/login",
     }),
   },
 };

@@ -117,7 +117,7 @@
       }
     }
     &.second {
-        padding: 0px 27px;
+      padding: 0px 27px;
       @media (min-width: 576px) {
         padding: 0;
       }
@@ -132,7 +132,136 @@
         }
         &:after,
         &:before {
-          content: none;
+          @media (min-width: 992px) {
+            position: absolute;
+            content: "";
+            top: 100%;
+          }
+        }
+        &.first {
+          &:before {
+            right: -20px;
+            width: 100px;
+            height: 80px;
+            background-image: radial-gradient(
+                30px circle at calc(100% - 15px) 65px,
+                $orange 13%,
+                black 17%,
+                black 41%,
+                $orange 38%,
+                transparent 50.2%
+              ),
+              linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
+              linear-gradient($orange 56%, rgba(231, 230, 230, 0) -8%);
+            background-position: bottom right, 100% calc(100% - 15px), left;
+            background-size: auto, 24px 1px, 1px 26px;
+            background-repeat: no-repeat, repeat-x, repeat-y;
+          }
+        }
+        &.second {
+          padding: 0;
+          @media (min-width: 576px) {
+            min-width: 335px;
+          }
+          &-body,
+          &-footer {
+            border: 0;
+            padding: 5px 27px;
+            font-size: 24px;
+            display: block;
+            @media (min-width: 576px) {
+              font-size: 42px;
+            }
+            &:after,
+            &:before {
+              content: none;
+            }
+          }
+          &-footer {
+            text-align-last: justify;
+            border-top: 1px solid #adb6cc;
+            font-size: 14px;
+            line-height: 159.1%;
+            color: #8f1b36;
+          }
+          &:after {
+            top: auto;
+            bottom: -12px;
+            right: -12px;
+            left: auto;
+            transform: rotate(180deg);
+          }
+          &:before {
+            left: -115px;
+            width: 340px;
+            height: 303px;
+            background-image: radial-gradient(
+                30px circle at 15px 287px,
+                #adb6cc 13%,
+                black 17%,
+                black 41%,
+                #adb6cc 47%,
+                transparent 50.2%
+              ),
+              linear-gradient(to right, #adb6cc 50%, rgba(255, 255, 255, 0) -8%),
+              linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
+            background-position: bottom left, 100% calc(100% - 15px), right;
+            background-size: auto, 24px 1px, 1px 34px;
+            background-repeat: no-repeat, repeat-x, repeat-y;
+          }
+        }
+        &.third {
+          &:before {
+            left: 100%;
+            bottom: 50%;
+            top: auto;
+            width: 115px;
+            height: 145px;
+            background-image: radial-gradient(
+                30px circle at calc(100% - 15px) 15px,
+                #adb6cc 13%,
+                black 17%,
+                black 41%,
+                #adb6cc 47%,
+                transparent 50.2%
+              ),
+              linear-gradient(to right, #adb6cc 48%, rgba(255, 255, 255, 0) -8%),
+              linear-gradient(#adb6cc 72%, rgba(255, 255, 255, 0) -8%);
+            background-position: top, bottom, calc(100% - 15px);
+            background-size: auto, 23px 1px, 1px 24px;
+            background-repeat: no-repeat, repeat-x, repeat-y;
+          }
+        }
+        &.fourth {
+          &:before {
+            right: 102%;
+            width: 202px;
+            height: 106px;
+            bottom: 20%;
+            top: auto;
+            background-image: radial-gradient(
+                30px circle at 15px 15px,
+                $orange 13%,
+                black 17%,
+                black 41%,
+                $orange 47%,
+                transparent 50.2%
+              ),
+              linear-gradient(to right, $orange 46%, rgba(255, 255, 255, 0) -8%),
+              linear-gradient($orange 72%, rgba(255, 255, 255, 0) -8%);
+            background-position: top, bottom, 15px;
+            background-size: auto, 25px 1px, 1px 24px;
+            background-repeat: no-repeat, repeat-x, repeat-y;
+          }
+        }
+
+        &-title {
+          font-size: 18px;
+          line-height: 23px;
+          letter-spacing: 0.12em;
+          margin-bottom: 26px;
+          font-family: "Mont Demo";
+          text-transform: uppercase;
         }
       }
       &-footer {
@@ -321,11 +450,11 @@
         width: 1px;
       }
     }
-    }
-    &-group {
-        display: flex;
-        justify-content: space-around;
-    }
+  }
+  &-group {
+    display: flex;
+    justify-content: space-around;
+  }
 
   .card {
     margin-top: 25%;
