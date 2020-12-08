@@ -6,7 +6,7 @@
         <div class="col-lg-5 text-center mx-auto pl-lg-0 pr-lg-4">
           <div class="col-5 col-sm-5 col-lg-7 p-0 m-auto">
             <div class="square-block">
-              <img :src="img" alt="" class="square-img" :class="planetClass"/>
+              <img :src="img" alt="" class="square-img" :class="planetClass" />
             </div>
           </div>
           <h5 class="planet-block-title">{{ title }}</h5>
@@ -15,7 +15,9 @@
         </div>
         <div class="col-lg-7 pr-lg-5">
           <div class="planet-block-border">
-            <div class="d-sm-flex justify-content-center">
+            <div
+              class="planet-block-group"
+            >
               <div class="text-center mr-sm-5">
                 <p>Profit</p>
                 <p class="planet-block-border-text font-weight-bold">5 %/day</p>
@@ -60,20 +62,19 @@
 <script>
 export default {
   props: [
-    'shadow',
-    'img',
-    'title',
-    'percent',
-    'btnClass',
-    'planetClass',
-    'totalStaked',
-    'poolSupply',
-    'miningBlock',
-    'tokenBalance',
-    'rewards',
-    'isOverlayActive',
-    'btnName',
+    "shadow",
+    "img",
+    "title",
+    "percent",
+    "btnClass",
+    "planetClass",
+    "totalStaked",
+    "poolSupply",
+    "miningBlock",
+    "tokenBalance",
+    "rewards",
+    "isOverlayActive",
+    "btnName",
   ],
 };
 </script>
-

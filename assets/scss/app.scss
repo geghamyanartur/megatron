@@ -12,45 +12,36 @@
 
 @font-face {
   font-family: "Helvetica Neue";
-  src: local("Helvetica Neue"),
-  url(~assets/fonts/CooperHewitt-Bold.otf);
+  src: local("Helvetica Neue"), url(~assets/fonts/CooperHewitt-Bold.otf);
 }
 
 @font-face {
   font-family: "Helvetica Neue Thin";
-  src: local("Helvetica Neue Thin"),
-  url(~assets/fonts/CooperHewitt-Thin.otf);
+  src: local("Helvetica Neue Thin"), url(~assets/fonts/CooperHewitt-Thin.otf);
 }
 
 @font-face {
   font-family: "Helvetica Neue Book";
-  src: local("Helvetica Neue Book"),
-  url(~assets/fonts/CooperHewitt-Book.otf);
+  src: local("Helvetica Neue Book"), url(~assets/fonts/CooperHewitt-Book.otf);
 }
 
 @font-face {
   font-family: "Mont Demo";
-  src: local("Mont Demo"),
-  url(~assets/fonts/Mont-ExtraLightDEMO.otf);
+  src: local("Mont Demo"), url(~assets/fonts/Mont-ExtraLightDEMO.otf);
 }
 
 @font-face {
   font-family: "Mont Demo Heavy";
-  src: local("Mont Demo Hevay"),
-  url(~assets/fonts/Mont-HeavyDEMO.otf);
+  src: local("Mont Demo Hevay"), url(~assets/fonts/Mont-HeavyDEMO.otf);
 }
 
 body {
-  background-image:
-    url("~assets/images/stars.png"),
-    url("~assets/images/top-net.png"),
-    url("~assets/images/smoke-3.png"),
-    url("~assets/images/smoke-4.png"),
-    url("~assets/images/frame.png");
+  background-image: url("~assets/images/stars.png"),
+    url("~assets/images/top-net.png"), url("~assets/images/smoke-3.png"),
+    url("~assets/images/smoke-4.png"), url("~assets/images/frame.png");
 
   background-size: auto, auto, auto, cover, 42%;
-  background-position: 
-  center,  88% top, left 0px, left 400px, 20px -60px;
+  background-position: center, 88% top, left 0px, left 400px, 20px -60px;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
 }
 .small {
@@ -62,7 +53,7 @@ body {
 
 .card {
   background: #060718;
-  color: #9BA9BA;
+  color: #9ba9ba;
   border: 0;
   border-radius: 10px;
   &-header {
@@ -74,7 +65,11 @@ body {
     }
   }
   .square-block {
+    margin-bottom: 20px;
     margin-top: -60%;
+    @media (min-width: 576px) {
+      margin-top: -60%;
+    }
   }
 }
 
@@ -101,57 +96,97 @@ body {
   }
 
   &-danger {
-    background: linear-gradient(136.67deg, rgba(251, 37, 70, .8) 8.34%, #601A31 95.26%);
-    box-shadow: 0px 0px 15.21px #B61D39;
+    background: linear-gradient(
+      136.67deg,
+      rgba(251, 37, 70, 0.8) 8.34%,
+      #601a31 95.26%
+    );
+    box-shadow: 0px 0px 15.21px #b61d39;
     &-second {
       color: white;
       background: linear-gradient(136.67deg, #da3238cc 8.34%, #ed7710cc 95.26%);
-      box-shadow: 0px 0px 15px #B61D39;
+      box-shadow: 0px 0px 15px #b61d39;
       &:hover {
         color: white;
-        background: linear-gradient(136.67deg,#ed7710cc 8.34%, #da3238cc 95.26%);
+        background: linear-gradient(
+          136.67deg,
+          #ed7710cc 8.34%,
+          #da3238cc 95.26%
+        );
       }
     }
     &:hover {
-      background: linear-gradient(136.67deg, #601A31 8.34%, rgba(251, 37, 70, .8) 95.26%);
+      background: linear-gradient(
+        136.67deg,
+        #601a31 8.34%,
+        rgba(251, 37, 70, 0.8) 95.26%
+      );
     }
   }
-
 
   &-primary {
     border: 0;
     color: #060718;
-    background: linear-gradient(185.92deg, #E6FAFF 15.02%, #D2E3FE 44.22%, #AAB1FD 98.3%);
+    background: linear-gradient(
+      185.92deg,
+      #e6faff 15.02%,
+      #d2e3fe 44.22%,
+      #aab1fd 98.3%
+    );
 
     &:hover {
       color: #060718;
       background-position: 50% 0%;
       transition: background-position 0.1s;
-      background: linear-gradient(185.92deg, #AAB1FD 15.02%, #D2E3FE 44.22%, #E6FAFF 98.3%);
-
+      background: linear-gradient(
+        185.92deg,
+        #aab1fd 15.02%,
+        #d2e3fe 44.22%,
+        #e6faff 98.3%
+      );
     }
   }
 
   &-warning {
-    background: linear-gradient(179.8deg, #F8A323 23.54%, #E27034 104.97%);
+    background: linear-gradient(179.8deg, #f8a323 23.54%, #e27034 104.97%);
     &:hover {
-      background: linear-gradient(179.8deg, #E27034 23.54%, #F8A323 104.97%);
+      background: linear-gradient(179.8deg, #e27034 23.54%, #f8a323 104.97%);
     }
   }
 
   &-info {
-    background: linear-gradient(180deg, #1B417B 8.97%, #2E3E8C 60.29%, #111716 110.55%);
+    background: linear-gradient(
+      180deg,
+      #1b417b 8.97%,
+      #2e3e8c 60.29%,
+      #111716 110.55%
+    );
     &:hover {
-      background: linear-gradient(180deg, #111716 8.97%, #2E3E8C 60.29%, #1B417B 110.55%);
+      background: linear-gradient(
+        180deg,
+        #111716 8.97%,
+        #2e3e8c 60.29%,
+        #1b417b 110.55%
+      );
     }
   }
 
   &-slate {
     color: #060718;
-    background: linear-gradient(180deg, #5E4499 0%, #9B99FF 48.44%, rgba(63, 70, 104, 0.96) 100%);
+    background: linear-gradient(
+      180deg,
+      #5e4499 0%,
+      #9b99ff 48.44%,
+      rgba(63, 70, 104, 0.96) 100%
+    );
     &:hover {
       color: #060718;
-      background: linear-gradient(180deg, rgba(63, 70, 104, 0.96) 0%, #9B99FF 48.44%, #5E4499 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(63, 70, 104, 0.96) 0%,
+        #9b99ff 48.44%,
+        #5e4499 100%
+      );
     }
   }
 }
@@ -166,17 +201,17 @@ body {
 
 .text-gradient {
   &-danger {
-    background: linear-gradient(#FB2546 -70%, #601A31 95%);
+    background: linear-gradient(#fb2546 -70%, #601a31 95%);
   }
-  
+
   &-secondary {
-    background: linear-gradient(#E6FAFF 15.02%, #D2E3FE 44%, #AAB1FD 98%);
+    background: linear-gradient(#e6faff 15.02%, #d2e3fe 44%, #aab1fd 98%);
   }
-  
+
   &-warning {
-    background: linear-gradient(136.67deg, #DA3239 8.34%, #ED7810 95.26%);
+    background: linear-gradient(136.67deg, #da3239 8.34%, #ed7810 95.26%);
   }
-  
+
   &-danger,
   &-warning,
   &-secondary {
@@ -193,7 +228,7 @@ body {
   height: auto;
   &,
   &-secondary {
-    &, 
+    &,
     &::placeholder {
       font-family: "Montserrat";
       color: rgba(134, 141, 162, 0.4);
@@ -214,10 +249,10 @@ body {
 
 .shadow {
   &-primary {
-    box-shadow: 0px 5px 42px #0E2437;
+    box-shadow: 0px 5px 42px #0e2437;
     .planet-block-title,
     .planet-block-percent {
-      background-color: #E6FAFF;
+      background-color: #e6faff;
     }
     .planet-block-border-text {
       color: #354564;
@@ -228,10 +263,10 @@ body {
     box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
     .planet-block-title,
     .planet-block-percent {
-      background-color: #F8A323;
+      background-color: #f8a323;
     }
     .planet-block-border-text {
-      color: #5E5468;
+      color: #5e5468;
     }
   }
 
@@ -239,10 +274,10 @@ body {
     box-shadow: 0px 5px 42px rgba(182, 179, 246, 0.26);
     .planet-block-title,
     .planet-block-percent {
-      background-color: #5E4499;
+      background-color: #5e4499;
     }
     .planet-block-border-text {
-      color: #8D87BE;
+      color: #8d87be;
     }
   }
 
@@ -250,10 +285,10 @@ body {
     box-shadow: 0px 5px 42px rgba(255, 203, 200, 0.26);
     .planet-block-title,
     .planet-block-percent {
-      background-color: #FB2546;
+      background-color: #fb2546;
     }
     .planet-block-border-text {
-      color: #7C4D8F;
+      color: #7c4d8f;
     }
   }
 
@@ -261,17 +296,16 @@ body {
     box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
     .planet-block-title,
     .planet-block-percent {
-      background-color: #1B417B;
+      background-color: #1b417b;
     }
     .planet-block-border-text {
-      color: #4C5FAF;
+      color: #4c5faf;
     }
   }
 }
 
 .dropdown {
-  &-toggle{
-    box-shadow: none !important;
+  &-toggle {
     &:after {
       width: 5px;
       height: 5px;
@@ -280,6 +314,7 @@ body {
       border-bottom: 1px solid $primary;
       transform: rotate(45deg);
     }
+   
   }
 
   &-menu {
@@ -302,6 +337,10 @@ body {
     padding-top: 0;
     padding-bottom: 0;
     border-left: 1px solid $primary;
+    @media (max-width: 992px) {
+    
+    display: none;
+    }
   }
 }
 
@@ -314,7 +353,7 @@ body {
   &-question {
     padding: 16px 0;
     text-align: left;
-    color: #868CA1;
+    color: #868ca1;
     font-weight: bold;
     line-height: 30px;
     width: 100%;
@@ -325,7 +364,7 @@ body {
     font-family: "Helvetica Neue Thin";
     font-size: 16px;
     line-height: 30px;
-    color: #868CA1;
+    color: #868ca1;
   }
   &-item.active {
     .float-right {

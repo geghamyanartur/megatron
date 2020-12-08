@@ -26,7 +26,10 @@
     -o-object-fit: cover;
     object-fit: cover;
     &.ovaled {
-      padding: 30px;
+      margin-bottom: 13px;
+      @media (min-width: 576px) {
+        padding: 30px;
+    }
     }
 	  // animation: rotateAnimation 1s linear infinite;
   }

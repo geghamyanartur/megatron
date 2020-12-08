@@ -3,15 +3,15 @@ import Router from 'vue-router'
 import { interopDefault } from './utils'
 import scrollBehavior from './router.scrollBehavior.js'
 
-const _1906de1e = () => interopDefault(import('../pages/adminio/index.vue' /* webpackChunkName: "pages/adminio/index" */))
-const _559e9100 = () => interopDefault(import('../pages/coming-soon.vue' /* webpackChunkName: "pages/coming-soon" */))
-const _19c5b860 = () => interopDefault(import('../pages/dashboard/index.vue' /* webpackChunkName: "pages/dashboard/index" */))
-const _0d0d34e2 = () => interopDefault(import('../pages/marketing/index.vue' /* webpackChunkName: "pages/marketing/index" */))
-const _65f3de9d = () => interopDefault(import('../pages/dashboard/partners.vue' /* webpackChunkName: "pages/dashboard/partners" */))
-const _744350bc = () => interopDefault(import('../pages/dashboard/rewards.vue' /* webpackChunkName: "pages/dashboard/rewards" */))
-const _b09fddc6 = () => interopDefault(import('../pages/dashboard/stats.vue' /* webpackChunkName: "pages/dashboard/stats" */))
-const _6a07b9d4 = () => interopDefault(import('../pages/r/_id.vue' /* webpackChunkName: "pages/r/_id" */))
-const _27c3e2cb = () => interopDefault(import('../pages/index.vue' /* webpackChunkName: "pages/index" */))
+const _b0ded928 = () => interopDefault(import('../pages/adminio/index.vue' /* webpackChunkName: "pages/adminio/index" */))
+const _4dc91cbb = () => interopDefault(import('../pages/coming-soon.vue' /* webpackChunkName: "pages/coming-soon" */))
+const _1b8b18ea = () => interopDefault(import('../pages/dashboard/index.vue' /* webpackChunkName: "pages/dashboard/index" */))
+const _0c2a849d = () => interopDefault(import('../pages/marketing/index.vue' /* webpackChunkName: "pages/marketing/index" */))
+const _59f53102 = () => interopDefault(import('../pages/dashboard/partners.vue' /* webpackChunkName: "pages/dashboard/partners" */))
+const _72e6a49d = () => interopDefault(import('../pages/dashboard/rewards.vue' /* webpackChunkName: "pages/dashboard/rewards" */))
+const _b2653e50 = () => interopDefault(import('../pages/dashboard/stats.vue' /* webpackChunkName: "pages/dashboard/stats" */))
+const _bba85ede = () => interopDefault(import('../pages/r/_id.vue' /* webpackChunkName: "pages/r/_id" */))
+const _0218df74 = () => interopDefault(import('../pages/index.vue' /* webpackChunkName: "pages/index" */))
 
 // TODO: remove in Nuxt 3
 const emptyFn = () => {}
@@ -24,46 +24,46 @@ Vue.use(Router)
 
 export const routerOptions = {
   mode: 'history',
-  base: decodeURI('/'),
+  base: '/',
   linkActiveClass: 'nuxt-link-active',
   linkExactActiveClass: 'nuxt-link-exact-active',
   scrollBehavior,
 
   routes: [{
     path: "/adminio",
-    component: _1906de1e,
+    component: _b0ded928,
     name: "adminio"
   }, {
     path: "/coming-soon",
-    component: _559e9100,
+    component: _4dc91cbb,
     name: "coming-soon"
   }, {
     path: "/dashboard",
-    component: _19c5b860,
+    component: _1b8b18ea,
     name: "dashboard"
   }, {
     path: "/marketing",
-    component: _0d0d34e2,
+    component: _0c2a849d,
     name: "marketing"
   }, {
     path: "/dashboard/partners",
-    component: _65f3de9d,
+    component: _59f53102,
     name: "dashboard-partners"
   }, {
     path: "/dashboard/rewards",
-    component: _744350bc,
+    component: _72e6a49d,
     name: "dashboard-rewards"
   }, {
     path: "/dashboard/stats",
-    component: _b09fddc6,
+    component: _b2653e50,
     name: "dashboard-stats"
   }, {
     path: "/r/:id?",
-    component: _6a07b9d4,
+    component: _bba85ede,
     name: "r-id"
   }, {
     path: "/",
-    component: _27c3e2cb,
+    component: _0218df74,
     name: "index"
   }],
 
@@ -71,5 +71,16 @@ export const routerOptions = {
 }
 
 export function createRouter () {
-  return new Router(routerOptions)
+  const router = new Router(routerOptions)
+  const resolve = router.resolve.bind(router)
+
+  // encodeURI(decodeURI()) ~> support both encoded and non-encoded urls
+  router.resolve = (to, current, append) => {
+    if (typeof to === 'string') {
+      to = encodeURI(decodeURI(to))
+    }
+    return resolve(to, current, append)
+  }
+
+  return router
 }

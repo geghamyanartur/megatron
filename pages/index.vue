@@ -15,11 +15,11 @@
         </div>
         <div class="top-block">
           <div class="top-block-content">
-            <div class="mt-5 animate__animated animate__fadeInUp">
+            <div class="mt-5 order-lg-1 order-sm-2 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Total invested</p>
               <div class="top-block-border first">1 219 689 219 TRX</div>
             </div>
-            <div class="mt-lg-0 mt-5 animate__animated animate__fadeInUp">
+            <div class="mt-lg-0 order-lg-1 order-sm-4 mt-5 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Until Reward Distribution</p>
               <div class="top-block-border second">
                 <div class="top-block-border second-body">
@@ -37,17 +37,17 @@
             </div>
           </div>
           <div class="top-block-content">
-            <div class="mt-lg-0 mt-5 animate__animated animate__fadeInUp">
+            <div class="mt-lg-0 order-lg-3 order-sm-2 mt-5 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Total users</p>
               <div class="top-block-border third">2 389 289 382</div>
             </div>
-            <div class="mt-lg-4 mt-5 animate__animated animate__fadeInUp">
+            <div class="mt-lg-4 mt-5 order-lg-4 order-sm-3 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Total WITHDRAWALS</p>
               <div class="top-block-border fourth">7 689 219 TRX</div>
             </div>
           </div>
           <img src="~/assets/images/planet.png"
-            class="top-block-background animate__animated animate__fadeIn d-lg-block d-none" alt="">
+            class="top-block-background animate__animated animate__fadeIn d-lg-block" alt="">
         </div>
       </div>
     </section>

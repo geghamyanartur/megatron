@@ -1,0 +1,65 @@
+[
+  {
+    "name": "adminio",
+    "path": "/adminio",
+    "component": "/home/andranik/Projects/megatron/pages/adminio/index.vue",
+    "chunkName": "pages/adminio/index",
+    "_name": "_b0ded928"
+  },
+  {
+    "name": "coming-soon",
+    "path": "/coming-soon",
+    "component": "/home/andranik/Projects/megatron/pages/coming-soon.vue",
+    "chunkName": "pages/coming-soon",
+    "_name": "_4dc91cbb"
+  },
+  {
+    "name": "dashboard",
+    "path": "/dashboard",
+    "component": "/home/andranik/Projects/megatron/pages/dashboard/index.vue",
+    "chunkName": "pages/dashboard/index",
+    "_name": "_1b8b18ea"
+  },
+  {
+    "name": "marketing",
+    "path": "/marketing",
+    "component": "/home/andranik/Projects/megatron/pages/marketing/index.vue",
+    "chunkName": "pages/marketing/index",
+    "_name": "_0c2a849d"
+  },
+  {
+    "name": "dashboard-partners",
+    "path": "/dashboard/partners",
+    "component": "/home/andranik/Projects/megatron/pages/dashboard/partners.vue",
+    "chunkName": "pages/dashboard/partners",
+    "_name": "_59f53102"
+  },
+  {
+    "name": "dashboard-rewards",
+    "path": "/dashboard/rewards",
+    "component": "/home/andranik/Projects/megatron/pages/dashboard/rewards.vue",
+    "chunkName": "pages/dashboard/rewards",
+    "_name": "_72e6a49d"
+  },
+  {
+    "name": "dashboard-stats",
+    "path": "/dashboard/stats",
+    "component": "/home/andranik/Projects/megatron/pages/dashboard/stats.vue",
+    "chunkName": "pages/dashboard/stats",
+    "_name": "_b2653e50"
+  },
+  {
+    "name": "r-id",
+    "path": "/r/:id?",
+    "component": "/home/andranik/Projects/megatron/pages/r/_id.vue",
+    "chunkName": "pages/r/_id",
+    "_name": "_bba85ede"
+  },
+  {
+    "name": "index",
+    "path": "/",
+    "component": "/home/andranik/Projects/megatron/pages/index.vue",
+    "chunkName": "pages/index",
+    "_name": "_0218df74"
+  }
+]
