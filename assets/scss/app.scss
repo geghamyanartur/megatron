@@ -174,11 +174,17 @@ body {
   }
   
   &-warning {
-    background: linear-gradient(136.67deg, #DA3239 8.34%, #ED7810 95.26%);
+    &, &-border{
+      background: linear-gradient(136.67deg, #DA3239 8.34%, #ED7810 95.26%);
+    }
+    &-border {
+      border-bottom: 1px solid $orange;
+    }
   }
   
   &-danger,
   &-warning,
+  &-warning-border,
   &-secondary {
     display: inline-block;
     -webkit-background-clip: text;
