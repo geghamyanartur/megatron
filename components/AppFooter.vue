@@ -4,7 +4,7 @@
       <div class="row justify-content-between align-items-center">
         <div class="col-lg-4 text-lg-left text-center">
           <nuxt-link class="navbar-brand mr-0" to="/">
-            <img src="~/assets/images/icon/logo-text.svg" />
+            <img class="w-100" src="~/assets/images/icon/logo-text.svg" />
             <!-- <p class="navbar-brand-text">
               <span class="mega-text">mega</span>
               tron
