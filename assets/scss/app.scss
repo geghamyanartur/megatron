@@ -399,8 +399,43 @@ body {
 }
 
 .table {
-  td {
-    border: 0;
+  &-statistics {
+    thead {
+      background-color: rgba(255, 255, 255, 0.1);
+      th, td {
+        text-transform: uppercase;
+      }
+    }
+    tr {
+      td {
+        font-size: 14px;
+        &:first-child {
+          font-weight: 700;
+        }
+      }
+    }
+  }
+
+  &-noborder {
+    td {
+      border: 0;
+    }
+  }
+  td , th {
+    padding-left: 32px;
+    padding-right: 32px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  tr {
+    td {
+      &:last-child {
+        text-align: right;
+      }
+      &:first-child {
+        text-align: left;
+      }
+    }
   }
 }
 
