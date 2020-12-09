@@ -1,4 +1,4 @@
-.navbar {
+header .navbar {
   margin-bottom: 50px;
   padding-top: 28px;
   z-index: 999;
@@ -6,19 +6,19 @@
     margin-bottom: 127px;
   }
 
-  &-nav {
+  &-nav  {
     text-align: center;
     justify-content: center;
-    margin: 63px auto;
+    margin-bottom: 63px;
     @media (min-width: 992px) {
       margin: auto;
     }
   }
-  
   &-brand-text,
   &-nav .nav-link {
     margin: 20px;
     font-size: 18px;
+    text-transform: uppercase;
     @media (min-width: 992px) {
       margin: auto;
       font-size: 16px;

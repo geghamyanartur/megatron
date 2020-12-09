@@ -266,7 +266,7 @@
                     </tr>
                     <tr>
                       <td>
-                        1 Referral
+                        2 Referral
                         <span class="smaller text-muted ml-2"
                           >5% Referral rewards</span
                         >
@@ -275,7 +275,7 @@
                     </tr>
                     <tr>
                       <td>
-                        1 Referral
+                        3 Referral
                         <span class="smaller text-muted ml-2"
                           >5% Referral rewards</span
                         >

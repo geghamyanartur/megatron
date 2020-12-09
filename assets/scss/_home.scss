@@ -26,21 +26,19 @@
     justify-content: space-between;
   }
 
-  // &-margin {
-  //   @media (min-width: 992px) {
-  //     margin-bottom: 335px;
-  //   }
-  // }
 
   &-background {
-    // position: relative;
-    // bottom: 29%;
-    // left: -165px;
-    // z-index: -1;
-    // animation-delay: 0.3s;
-    // animation-duration: 1.5s;
-    display: none;
-    @media (min-width: 992px) {
+    position: absolute;
+    top: -230px;
+    left: 0;
+    right: 0;
+    width: 225%;
+    margin: auto;
+    margin-left: -51%;
+    z-index: -1;
+    animation-delay: 0.3s;
+    animation-duration: 1.5s;
+    @media (min-width: 576px) {
       position: absolute;
       top: 0;
       bottom: 0;
@@ -55,9 +53,12 @@
   }
 
   &-section {
-    background-image: url("~assets/images/net-horizontal.png");
-    background-repeat: no-repeat;
-    background-position: 93% 90%;
+    overflow: hidden;
+    @media (min-width: 992px) {
+      background-image: url("~assets/images/net-horizontal.png");
+      background-repeat: no-repeat;
+      background-position: 93% 90%;
+    }
   }
 
   &-content {
@@ -83,7 +84,8 @@
     text-transform: uppercase;
     text-align: center;
     background: #08071a;
-    @media (min-width: 576px) {
+
+    @media (min-width: 992px) {
       min-width: 290px;
       font-size: 36px;
     }
@@ -130,7 +132,7 @@
       padding: 0px;
       @media (min-width: 576px) {
         padding: 0;
-        margin-bottom: 335px;
+      
       }
       &-body,
       &-footer {
@@ -392,6 +394,7 @@
   }
   @media (min-width: 992px) {
     padding-top: 320px;
+    
   }
   &-title {
     font-size: 18px;
