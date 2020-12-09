@@ -26,7 +26,7 @@
     -o-object-fit: cover;
     object-fit: cover;
     &.ovaled {
-      padding: 15%;
+      padding: 11%;
     }
 	  // animation: rotateAnimation 1s linear infinite;
   }
@@ -70,4 +70,7 @@
 
 .main {
   min-height: calc(100vh - 380px);
+  @media (min-width: 992px) {
+    margin-bottom: 500px;
+  }
 }
