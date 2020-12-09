@@ -84,7 +84,7 @@
               <table class="table table-statistics text-align-center">
                 <thead>
                   <tr>
-                    <td class="w-25"></td>
+                    <td style="width: 25px"></td>
                     <th scope="col">Package</th>
                     <th scope="col">%</th>
                     <th scope="col">Investment</th>
@@ -95,21 +95,27 @@
                 </thead>
                 <tbody>
                   <tr v-for="(planet, index) of planets" :key="index" class="text-align-center">
-                    <td class="w-25"></td>
+                    <td style="width: 25px"></td>
                     <td>
                       <div class="square-block  mt-0">
                         <img :src="require(`~/assets/images/${planet.img}.png`)" alt="" class="square-img" :class="planet.planetClass"/>
                       </div>
                     </td>
-                    <td class="font-weight-bold">{{ planet.percent }}</td>
+                    <td class="font-weight-bold">
+                      {{ planet.percent }}
+                    </td>
                     <td class="text-uppercase">
-                      {{planet.title}}
+                      {{ planet.investment }}
                     </td>
                     <td>
-                      28/10/2020
+                      {{ planet.firstDate }}
                     </td>
-                    <td> 0 TRX</td>
-                    <td>28/10/2020</td>
+                    <td>
+                      {{ planet.withdrawal }}
+                    </td>
+                    <td>
+                      {{ planet.lastDate }}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -135,23 +141,32 @@ export default {
     return {
       planets: [
           {
-            img: 'neptun',
-            title: 'GALLIFREY',
+            img: 'mars',
+            investment: '20 TRX',
             percent: '8.7',
-            planetClass: 'ovaled',
-          },
-          {
-            img: 'pluton',
-            title: 'KRYPTON',
-            percent: '7.7',
+            firstDate : '28/10/2020',
+            withdrawal: '0 TRX',
+            lastDate : '02/12/2020',
             planetClass: '',
           },
+            {
+              img: 'earth',
+              investment: '20 TRX',
+              percent: '7.7',
+              firstDate : '28/10/2020',
+              withdrawal: '0 TRX',
+              lastDate : '02/12/2020',
+              planetClass: 'ovaled',
+            },
           {
-            img: 'earth',
-            title: 'TERRA PRIME',
+            img: 'pluton',
+            investment: '20 TRX',
             percent: '7.7',
-            planetClass: 'ovaled',
-          }
+            firstDate : '28/10/2020',
+            withdrawal: '0 TRX',
+            lastDate : '02/12/2020',
+            planetClass: '',
+          },
         ],
     };
   },
