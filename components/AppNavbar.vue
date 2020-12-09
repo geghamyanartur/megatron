@@ -18,7 +18,7 @@
           class="collapse navbar-collapse justify-content-end text-center"
           :class="{ show: isNavbarOpen }"
         >
-          <ul class="navbar-nav m-auto">
+          <ul class="navbar-nav">
             <li class="nav-item">
               <a class="nav-link navbar-text" href="#">Home</a>
             </li>
@@ -32,20 +32,19 @@
           <div class="animate__animated animate__fadeInRight">
             <p v-if="address" class="text-gradient-warning-border mb-0">
               <small>
-                  {{ address.slice(0, 6) }}....{{
-                    address.slice(-4, address.length)
-                  }}
+                {{ address.slice(0, 6) }}....{{
+                  address.slice(-4, address.length)
+                }}
               </small>
             </p>
             <a
               v-else
-              class="btn btn-danger-second btn-rounded px-4 py-2 font-weight-bold mt-lg-0 mt-2 text-nowrap"
+              class="btn btn-danger-second px-4 py-2 rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
               href="https://www.tronlink.org/"
               target="_blank"
             >
               Unlock Wallet
             </a>
-
           </div>
         </div>
         <div
@@ -130,7 +129,4 @@ export default {
   },
 };
 </script>
-<style scoped>
-
-
-</style>
+<style scoped></style>

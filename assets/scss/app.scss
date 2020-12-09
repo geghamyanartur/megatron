@@ -50,7 +50,22 @@ body {
     font-size: 12px;
   }
 }
-
+// .navbar {
+//   &-nav {
+//     margin: 63px auto;
+//     @media (min-width: 992px) {
+//       margin: auto;
+//     }
+//   }
+//   &-text {
+//     margin: 20px;
+//     font-size: 18px;
+//     @media (min-width: 992px) {
+//       margin: auto;
+//       font-size: 16px;
+//     }
+//   }
+// }
 .card {
   background: #060718;
   color: #9ba9ba;
@@ -102,6 +117,7 @@ body {
       #601a31 95.26%
     );
     box-shadow: 0px 0px 15.21px #b61d39;
+   
     &-second {
       color: white;
       background: linear-gradient(136.67deg, #da3238cc 8.34%, #ed7710cc 95.26%);
@@ -209,8 +225,9 @@ body {
   }
 
   &-warning {
-    &, &-border{
-      background: linear-gradient(136.67deg, #DA3239 8.34%, #ED7810 95.26%);
+    &,
+    &-border {
+      background: linear-gradient(136.67deg, #da3239 8.34%, #ed7810 95.26%);
     }
     &-border {
       border-bottom: 1px solid $orange;
@@ -320,7 +337,6 @@ body {
       border-bottom: 1px solid $primary;
       transform: rotate(45deg);
     }
-   
   }
 
   &-menu {
@@ -344,8 +360,7 @@ body {
     padding-bottom: 0;
     border-left: 1px solid $primary;
     @media (max-width: 992px) {
-    
-    display: none;
+      display: none;
     }
   }
 }

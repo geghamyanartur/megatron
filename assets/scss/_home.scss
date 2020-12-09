@@ -13,15 +13,24 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100%;
+  position: relative;
   display: flex;
   flex-direction: column;
-  position: relative;
   @media (min-width: 992px) {
     background-size: contain;
     background-size: auto;
     min-height: 900px;
     margin-bottom: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
   }
+
+  // &-margin {
+  //   @media (min-width: 992px) {
+  //     margin-bottom: 335px;
+  //   }
+  // }
 
   &-background {
     // position: relative;
@@ -53,17 +62,18 @@
 
   &-content {
     font-family: "Mont Demo";
+    display: flex;
+    flex-direction: column;
     @media (min-width: 992px) {
-      display: flex;
-      justify-content: space-between;
     }
-    &:first-child {
-      @media (min-width: 992px) {
-        margin-bottom: 335px;
-      }
-    }
+    // &:first-child {
+    //   @media (min-width: 992px) {
+    //     margin-bottom: 335px;
+    //   }
+    // }
   }
   &-border {
+    min-width: 290px;
     padding: 20px 27px;
     display: inline-block;
     border: 1px solid #adb6cc;
@@ -78,16 +88,16 @@
       font-size: 36px;
     }
     &:after {
-      @media (min-width: 576px) {
-        position: absolute;
-        content: "";
-        top: -12px;
-        left: -12px;
-        width: 20px;
-        height: 20px;
-        border-top: 1px solid $orange;
-        border-left: 1px solid $orange;
-      }
+      // @media (min-width: 576px) {
+      position: absolute;
+      content: "";
+      top: -12px;
+      left: -12px;
+      width: 20px;
+      height: 20px;
+      border-top: 1px solid $orange;
+      border-left: 1px solid $orange;
+      // }
     }
     &:before {
       @media (min-width: 992px) {
@@ -117,9 +127,10 @@
       }
     }
     &.second {
-      padding: 0px 27px;
+      padding: 0px;
       @media (min-width: 576px) {
         padding: 0;
+        margin-bottom: 335px;
       }
       &-body,
       &-footer {
@@ -132,127 +143,9 @@
         }
         &:after,
         &:before {
-          @media (min-width: 992px) {
-            position: absolute;
-            content: "";
-            top: 100%;
-          }
-        }
-        &.first {
-          &:before {
-            right: -20px;
-            width: 100px;
-            height: 80px;
-            background-image: radial-gradient(
-                30px circle at calc(100% - 15px) 65px,
-                $orange 13%,
-                black 17%,
-                black 41%,
-                $orange 38%,
-                transparent 50.2%
-              ),
-              linear-gradient(to right, $orange 72%, rgba(255, 255, 255, 0) -8%),
-              linear-gradient($orange 56%, rgba(231, 230, 230, 0) -8%);
-            background-position: bottom right, 100% calc(100% - 15px), left;
-            background-size: auto, 24px 1px, 1px 26px;
-            background-repeat: no-repeat, repeat-x, repeat-y;
-          }
-        }
-        &.second {
-          padding: 0;
-          @media (min-width: 576px) {
-            min-width: 335px;
-          }
-          &-body,
-          &-footer {
-            border: 0;
-            padding: 5px 27px;
-            font-size: 24px;
-            display: block;
-            @media (min-width: 576px) {
-              font-size: 42px;
-            }
-            &:after,
-            &:before {
-              content: none;
-            }
-          }
-          &-footer {
-            text-align-last: justify;
-            border-top: 1px solid #adb6cc;
-            font-size: 14px;
-            line-height: 159.1%;
-            color: #8f1b36;
-          }
-          &:after {
-            top: auto;
-            bottom: -12px;
-            right: -12px;
-            left: auto;
-            transform: rotate(180deg);
-          }
-          &:before {
-            left: -115px;
-            width: 340px;
-            height: 303px;
-            background-image: radial-gradient(
-                30px circle at 15px 287px,
-                #adb6cc 13%,
-                black 17%,
-                black 41%,
-                #adb6cc 47%,
-                transparent 50.2%
-              ),
-              linear-gradient(to right, #adb6cc 50%, rgba(255, 255, 255, 0) -8%),
-              linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
-            background-position: bottom left, 100% calc(100% - 15px), right;
-            background-size: auto, 24px 1px, 1px 34px;
-            background-repeat: no-repeat, repeat-x, repeat-y;
-          }
-        }
-        &.third {
-          &:before {
-            left: 100%;
-            bottom: 50%;
-            top: auto;
-            width: 115px;
-            height: 145px;
-            background-image: radial-gradient(
-                30px circle at calc(100% - 15px) 15px,
-                #adb6cc 13%,
-                black 17%,
-                black 41%,
-                #adb6cc 47%,
-                transparent 50.2%
-              ),
-              linear-gradient(to right, #adb6cc 48%, rgba(255, 255, 255, 0) -8%),
-              linear-gradient(#adb6cc 72%, rgba(255, 255, 255, 0) -8%);
-            background-position: top, bottom, calc(100% - 15px);
-            background-size: auto, 23px 1px, 1px 24px;
-            background-repeat: no-repeat, repeat-x, repeat-y;
-          }
-        }
-        &.fourth {
-          &:before {
-            right: 102%;
-            width: 202px;
-            height: 106px;
-            bottom: 20%;
-            top: auto;
-            background-image: radial-gradient(
-                30px circle at 15px 15px,
-                $orange 13%,
-                black 17%,
-                black 41%,
-                $orange 47%,
-                transparent 50.2%
-              ),
-              linear-gradient(to right, $orange 46%, rgba(255, 255, 255, 0) -8%),
-              linear-gradient($orange 72%, rgba(255, 255, 255, 0) -8%);
-            background-position: top, bottom, 15px;
-            background-size: auto, 25px 1px, 1px 24px;
-            background-repeat: no-repeat, repeat-x, repeat-y;
-          }
+          // @media (min-width: 992px) {
+          content: none;
+          // }
         }
 
         &-title {
@@ -279,7 +172,7 @@
         transform: rotate(180deg);
       }
       &:before {
-        left: -115px;
+        left: -133px;
         width: 340px;
         height: 303px;
         background-image: radial-gradient(
@@ -297,12 +190,18 @@
         background-repeat: no-repeat, repeat-x, repeat-y;
       }
     }
+    &.first,
+    &.second {
+      @media (min-width: 992px) {
+        margin-bottom: 385px;
+      }
+    }
     &.third {
       &:before {
         left: 100%;
         bottom: 50%;
         top: auto;
-        width: 162px;
+        width: 115px;
         height: 145px;
         background-image: radial-gradient(
             30px circle at calc(100% - 15px) 15px,
@@ -322,8 +221,8 @@
     &.fourth {
       &:before {
         right: 102%;
-        width: 202px;
-        height: 106px;
+        width: 178px;
+        height: 120px;
         bottom: 20%;
         top: auto;
         background-image: radial-gradient(
@@ -495,28 +394,44 @@
     padding-top: 320px;
   }
   &-title {
-    font-weight: 600;
-    font-size: 24px;
-    line-height: 29px;
+    font-size: 18px;
+    line-height: 22px;
     letter-spacing: 0.02em;
-    text-transform: uppercase;
     margin-bottom: 45px;
-    background: linear-gradient(
-      185.92deg,
-      #e6faff 15.02%,
-      #d2e3fe 44.22%,
-      #aab1fd 98.3%
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+
+    @media (min-width: 992px) {
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 29px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 45px;
+      background: linear-gradient(
+        185.92deg,
+        #e6faff 15.02%,
+        #d2e3fe 44.22%,
+        #aab1fd 98.3%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   &-text-content {
+    font-size: 16px;
+    line-height: 30px;
     display: flex;
     justify-content: space-between;
-    font-size: 18px;
-    color: #adb6cc;
     font-family: "Mont Demo";
+    color: #adb6cc;
+    @media (min-width: 992px) {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      color: #adb6cc;
+      line-height: 30px;
+      font-family: "Mont Demo";
+    }
   }
 }
 

@@ -33,7 +33,7 @@
                 <p class="planet-block-border-text font-weight-bold">500%</p>
               </div>
             </div>
-            <p class="mt-5 small">Invest: 50001 TRX – 250000</p>
+            <p class="mt-5 small text-white">Invest: 50001 TRX – 250000</p>
             <div class="input-group mb-3">
               <input
                 type="text"
@@ -50,7 +50,7 @@
                 </button>
               </div>
             </div>
-            <p class="smaller">* 2% in TRX and 2% in MTRX></p>
+            <p class="smaller text-white">* 2% in TRX and 2% in MTRX></p>
           </div>
         </div>
       </div>
