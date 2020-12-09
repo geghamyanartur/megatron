@@ -13,8 +13,8 @@ import { createStore } from './store.js'
 
 /* Plugins */
 
-import nuxt_plugin_axios_94555ad0 from 'nuxt_plugin_axios_94555ad0' // Source: ./axios.js (mode: 'all')
-import nuxt_plugin_localforage_b04c69a6 from 'nuxt_plugin_localforage_b04c69a6' // Source: ./localforage.js (mode: 'client')
+import nuxt_plugin_axios_381e1604 from 'nuxt_plugin_axios_381e1604' // Source: ./axios.js (mode: 'all')
+import nuxt_plugin_localforage_04654d99 from 'nuxt_plugin_localforage_04654d99' // Source: ./localforage.js (mode: 'client')
 import nuxt_plugin_identicon_74f6cfb3 from 'nuxt_plugin_identicon_74f6cfb3' // Source: ../plugins/identicon (mode: 'all')
 import nuxt_plugin_tronweb_b00afdbe from 'nuxt_plugin_tronweb_b00afdbe' // Source: ../plugins/tronweb (mode: 'all')
 import nuxt_plugin_numbers_6f91c214 from 'nuxt_plugin_numbers_6f91c214' // Source: ../plugins/numbers (mode: 'all')
@@ -203,12 +203,12 @@ async function createApp(ssrContext, config = {}) {
   }
   // Plugin execution
 
-  if (typeof nuxt_plugin_axios_94555ad0 === 'function') {
-    await nuxt_plugin_axios_94555ad0(app.context, inject)
+  if (typeof nuxt_plugin_axios_381e1604 === 'function') {
+    await nuxt_plugin_axios_381e1604(app.context, inject)
   }
 
-  if (process.client && typeof nuxt_plugin_localforage_b04c69a6 === 'function') {
-    await nuxt_plugin_localforage_b04c69a6(app.context, inject)
+  if (process.client && typeof nuxt_plugin_localforage_04654d99 === 'function') {
+    await nuxt_plugin_localforage_04654d99(app.context, inject)
   }
 
   if (typeof nuxt_plugin_identicon_74f6cfb3 === 'function') {
