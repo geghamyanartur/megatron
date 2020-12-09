@@ -1,0 +1,122 @@
+<template>
+  <section class="main">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <statistics icon="add-user" title="Your referral">
+            <div class="text-center p-4 small">                
+              0x85E7734537284fA610xfa3b...A8K96C504E1Ed6468Ce
+            </div>
+          </statistics>
+       
+          <statistics icon="ticket" title="Your referral link">
+             <div class="d-flex align-items-center p-4">
+               <span class="pr-2 small">0x85E77345372844b2886C504E1Ed</span>
+              <button class="btn btn-outline-danger ml-auto px-4 py-1 text-uppercase smaller">copy</button>
+             </div>
+          </statistics>
+          <statistics icon="users" title="direct partners">
+            <table class="table p-2">
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="pl-3">
+                      #1
+                    </span>
+                  </td>
+                  <td>
+                    <span class="text-uppercase text-gradient-warning-border">
+                      address
+                    </span>
+                  </td>
+                  <td class="text-uppercase font-weight-bold">
+                    invested
+                  </td>
+                  <td class="text-uppercase small">
+                    <span class="pr-3">
+                      28/10/2020, 14:78
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </statistics>
+        </div>
+        <div class="col-lg-6">
+          <statistics icon="users" title="Team Partners">
+            <div class="table-responsive">
+              <table class="table table-statistics text-align-center">
+                <thead>
+                  <tr>
+                    <th scope="col">Level</th>
+                    <th scope="col">count</th>
+                    <th scope="col">amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(n, index) in 14" :key="index" class="text-align-center">
+                    <td class="font-weight-bold text-center">
+                      #{{ n }}
+                    </td>
+                    <td class="text-uppercase font-weight-bold text-center">
+                      0 trx
+                    </td>
+                    <td class="text-uppercase text-center">
+                      0trx
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </statistics>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+<script>
+import { mapGetters, mapActions } from "vuex";
+import Statistics from "~/components/Statistics";
+  import pluton from '@/assets/images/pluton.png';
+  import earth from '@/assets/images/earth.png';
+  import neptun from '@/assets/images/neptun.png';
+
+export default {
+  components: {
+    Statistics,
+  },
+  data() {
+    return {
+      planets: [
+          {
+            img: 'mars',
+            investment: '20 TRX',
+            percent: '8.7',
+            firstDate : '28/10/2020',
+            withdrawal: '0 TRX',
+            lastDate : '02/12/2020',
+            planetClass: '',
+          },
+            {
+              img: 'earth',
+              investment: '20 TRX',
+              percent: '7.7',
+              firstDate : '28/10/2020',
+              withdrawal: '0 TRX',
+              lastDate : '02/12/2020',
+              planetClass: 'ovaled',
+            },
+          {
+            img: 'pluton',
+            investment: '20 TRX',
+            percent: '7.7',
+            firstDate : '28/10/2020',
+            withdrawal: '0 TRX',
+            lastDate : '02/12/2020',
+            planetClass: '',
+          },
+        ],
+    };
+  },
+};
+</script>

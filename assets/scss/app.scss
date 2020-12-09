@@ -45,9 +45,9 @@ body {
   background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
 }
 .small {
-  font-size: 14px;
+  font-size: 14px !important;
   &er {
-    font-size: 12px;
+    font-size: 12px !important;
   }
 }
 // .navbar {
@@ -91,11 +91,10 @@ body {
 
 .btn {
   border-radius: 3px;
-  border: 0;
+  // border: 0;
   font-size: 16px;
   @media (min-width: 576px) {
     border-radius: 3px;
-    border: 0;
     padding: 16px 24px;
     font-size: 14px;  }
 
@@ -404,6 +403,7 @@ body {
 }
 
 .table {
+  font-size: 14px;
   &-statistics {
     thead {
       background-color: rgba(255, 255, 255, 0.1);
@@ -419,6 +419,11 @@ body {
         }
       }
     }
+    th, td {
+      text-transform: uppercase;
+      padding-left: 32px;
+      padding-right: 32px;
+    }
   }
 
   &-noborder {
@@ -427,8 +432,6 @@ body {
     }
   }
   td , th {
-    padding-left: 32px;
-    padding-right: 32px;
     text-align: center;
     vertical-align: middle;
   }
