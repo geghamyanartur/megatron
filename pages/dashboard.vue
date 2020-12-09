@@ -84,7 +84,6 @@
               <table class="table table-statistics text-align-center">
                 <thead>
                   <tr>
-                    <td class="w-25"></td>
                     <th scope="col">Package</th>
                     <th scope="col">%</th>
                     <th scope="col">Investment</th>
@@ -95,7 +94,6 @@
                 </thead>
                 <tbody>
                   <tr v-for="(planet, index) of planets" :key="index" class="text-align-center">
-                    <td class="w-25"></td>
                     <td>
                       <div class="square-block  mt-0">
                         <img :src="require(`~/assets/images/${planet.img}.png`)" alt="" class="square-img" :class="planet.planetClass"/>
