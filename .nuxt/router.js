@@ -5,11 +5,12 @@ import scrollBehavior from './router.scrollBehavior.js'
 
 const _366ee980 = () => interopDefault(import('../pages/adminio/index.vue' /* webpackChunkName: "pages/adminio/index" */))
 const _faa43062 = () => interopDefault(import('../pages/coming-soon.vue' /* webpackChunkName: "pages/coming-soon" */))
+const _328ad31c = () => interopDefault(import('../pages/dashboard.vue' /* webpackChunkName: "pages/dashboard" */))
 const _42db949f = () => interopDefault(import('../pages/dashboard/index.vue' /* webpackChunkName: "pages/dashboard/index" */))
-const _5ccba5b1 = () => interopDefault(import('../pages/marketing/index.vue' /* webpackChunkName: "pages/marketing/index" */))
 const _48bd876e = () => interopDefault(import('../pages/dashboard/partners.vue' /* webpackChunkName: "pages/dashboard/partners" */))
 const _1fc3d0b1 = () => interopDefault(import('../pages/dashboard/rewards.vue' /* webpackChunkName: "pages/dashboard/rewards" */))
 const _1122fc28 = () => interopDefault(import('../pages/dashboard/stats.vue' /* webpackChunkName: "pages/dashboard/stats" */))
+const _5ccba5b1 = () => interopDefault(import('../pages/marketing/index.vue' /* webpackChunkName: "pages/marketing/index" */))
 const _68fb7aa5 = () => interopDefault(import('../pages/r/_id.vue' /* webpackChunkName: "pages/r/_id" */))
 const _74798b4c = () => interopDefault(import('../pages/index.vue' /* webpackChunkName: "pages/index" */))
 
@@ -39,24 +40,28 @@ export const routerOptions = {
     name: "coming-soon"
   }, {
     path: "/dashboard",
-    component: _42db949f,
-    name: "dashboard"
+    component: _328ad31c,
+    children: [{
+      path: "",
+      component: _42db949f,
+      name: "dashboard"
+    }, {
+      path: "partners",
+      component: _48bd876e,
+      name: "dashboard-partners"
+    }, {
+      path: "rewards",
+      component: _1fc3d0b1,
+      name: "dashboard-rewards"
+    }, {
+      path: "stats",
+      component: _1122fc28,
+      name: "dashboard-stats"
+    }]
   }, {
     path: "/marketing",
     component: _5ccba5b1,
     name: "marketing"
-  }, {
-    path: "/dashboard/partners",
-    component: _48bd876e,
-    name: "dashboard-partners"
-  }, {
-    path: "/dashboard/rewards",
-    component: _1fc3d0b1,
-    name: "dashboard-rewards"
-  }, {
-    path: "/dashboard/stats",
-    component: _1122fc28,
-    name: "dashboard-stats"
   }, {
     path: "/r/:id?",
     component: _68fb7aa5,

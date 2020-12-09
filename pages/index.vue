@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <section class="main">
     <section class="top-block-section">
       <div class="container">
         <div class="text-center">
@@ -488,7 +488,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 <script>
   import { mapGetters, mapActions } from 'vuex';
