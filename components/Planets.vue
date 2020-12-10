@@ -42,7 +42,7 @@
               <input
                 type="text"
                 class="form-control mr-3"
-                placeholder="0 TRX"
+                placeholder="0 MTR"
               />
               <div class="input-group-button order-lg-2 order-3">
                 <button

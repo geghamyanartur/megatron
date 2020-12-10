@@ -18,9 +18,7 @@
         </div>
         <div class="top-block">
           <div class="top-block-content">
-            <div
-              class="mt-5 order-1 animate__animated animate__fadeInUp"
-            >
+            <div class="mt-5 order-1 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Total invested</p>
               <div class="top-block-border first">1 219 689 219 TRX</div>
             </div>
@@ -579,8 +577,8 @@ export default {
           mtrPercent: 1,
           invest: 10,
           balance: 25000,
-          fromMtr: "TRX –",
-          toMtr: "TRX",
+          fromMtr: "MTR –",
+          toMtr: "MTR",
         },
         {
           shadow: "shadow-primary",
@@ -603,8 +601,8 @@ export default {
           mtrPercent: 1.25,
           invest: 50000,
           balance: 250000,
-          fromMtr: "TRX –",
-          toMtr: "TRX",
+          fromMtr: "MTR –",
+          toMtr: "MTR",
         },
         {
           shadow: "shadow-slate",
@@ -626,8 +624,8 @@ export default {
           mtrPercent: 1.5,
           invest: 500000,
           balance: 1000000,
-          fromMtr: "TRX –",
-          toMtr: "TRX",
+          fromMtr: "MTR –",
+          toMtr: "MTR",
         },
         {
           shadow: "shadow-danger",
@@ -650,8 +648,8 @@ export default {
           mtrPercent: 1.75,
           invest: 1500000,
           balance: 3000000,
-          fromMtr: "TRX –",
-          toMtr: "TRX",
+          fromMtr: "MTR –",
+          toMtr: "MTR",
         },
         {
           shadow: "shadow-info",
@@ -674,8 +672,8 @@ export default {
           mtrPercent: 2,
           invest: 5000000,
           balance: "",
-          fromMtr: "TRX",
-          toMtr: "plus above TRX",
+          fromMtr: "MTR",
+          toMtr: "plus above MTR",
         },
       ],
       amount: 2000,
