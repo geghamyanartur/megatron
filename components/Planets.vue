@@ -37,7 +37,7 @@
             <div class="input-group mb-3">
               <input
                 type="text"
-                class="form-control mr-3"
+                class="form-control mr-3 w-50"
                 placeholder="0 TRX"
               />
               <div class="input-group-append">
@@ -49,8 +49,10 @@
                   INVEST
                 </button>
               </div>
+              <div>
+                <p class="smaller text-white mt-3">* 2% in TRX and 2% in MTRX></p>
+              </div>
             </div>
-            <p class="smaller text-white">* 2% in TRX and 2% in MTRX></p>
           </div>
         </div>
       </div>

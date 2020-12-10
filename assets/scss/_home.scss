@@ -363,16 +363,19 @@
 }
 
 .hero-block {
-  padding-top: 80px;
+  padding-top: 100px;
   margin-bottom: 80px;
   position: relative;
-  font-family: "Helvetica Neue Book";
   background-image: url("~assets/images/my-hero.png"),
     url("~assets/images/smoke-2.png"), url("~assets/images/frame.png");
-
-  background-size: auto, auto, 570px;
-  background-position: 5% 200px, left top, calc(100% - 35px) 61%;
+  background-size: 57%, auto, 570px;
+  background-position: -35px 0, left top, calc(100% - 35px) 61%;
   background-repeat: no-repeat, no-repeat, no-repeat;
+  @media (min-width: 992px) {
+    background-size: auto, auto, 570px;
+    background-position: 5% 200px, left top, calc(100% - 35px) 61%;
+  }
+
   &:before {
     content: "";
     position: absolute;
@@ -441,7 +444,7 @@
 
 .circled-tron {
   position: relative;
-  padding: 100px 0 300px;
+  padding: 14px 0 161px;
   &-img {
     width: 36%;
     margin-top: calc(-10% - 20px);
@@ -461,15 +464,17 @@
   }
 }
 .transformer {
-  padding: 80px 0 300px;
+  padding: 0px 0 560px;
   margin-bottom: 80px;
   background-image: url("~assets/images/net-horizontal.png"),
     url("~assets/images/smoke-1.png"), url("~assets/images/second-hero.png");
-
-  background-size: auto;
-  background-position: right bottom, right top, right top;
+  background-size: 65%;
+  background-position: 0px, 16px 79%, right 100%;
   background-repeat: no-repeat, no-repeat, no-repeat;
-
+  @media (min-width: 992px) {
+    background-size: auto;
+    background-position: right bottom, right top, right top;
+  }
   &-card {
     border: 1px solid #464a5a !important;
 
@@ -511,11 +516,10 @@
   font-family: "Montserrat";
 
   &-title {
-   
-      font-size: 24px;
-      line-height: 39px;
-      font-family: "Montserrat";
-      font-weight: bold;
+    font-size: 24px;
+    line-height: 39px;
+    font-family: "Montserrat";
+    font-weight: bold;
     @media (min-width: 992px) {
       margin-bottom: 35px;
       font-size: 32px;
