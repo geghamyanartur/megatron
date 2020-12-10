@@ -103,6 +103,7 @@ export default {
 }
 
 .modal-content {
+  top: 70px;
   background: transparent;
   max-width: 343px;
   margin: 0 auto;
