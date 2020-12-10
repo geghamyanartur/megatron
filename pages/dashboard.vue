@@ -11,7 +11,9 @@
                     <td class="text-uppercase">Address</td>
                     <td>
                       <span class="text-gradient-warning-border">
-                        TPWsdW....Pw7o
+                        {{ address.slice(0, 6) }}....{{
+                          address.slice(-4, address.length)
+                        }}
                       </span>
                     </td>
                   </tr>
@@ -45,7 +47,9 @@
                     <td class="text-uppercase">reffer</td>
                     <td>
                       <span class="text-gradient-warning-border">
-                        TPWsdW....Pw7o
+                        {{ address.slice(0, 6) }}....{{
+                          address.slice(-4, address.length)
+                        }}
                       </span>
                     </td>
                   </tr>
@@ -133,6 +137,11 @@ import neptun from "@/assets/images/neptun.png";
 export default {
   components: {
     Statistics,
+  },
+  computed: {
+    ...mapGetters({
+      address: "auth/address",
+    }),
   },
   data() {
     return {
