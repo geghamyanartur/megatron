@@ -19,7 +19,7 @@
         <div class="top-block">
           <div class="top-block-content">
             <div
-              class="mt-5 order-1 top-block-margin animate__animated animate__fadeInUp"
+              class="mt-5 order-1 animate__animated animate__fadeInUp"
             >
               <p class="top-block-border-title">Total invested</p>
               <div class="top-block-border first">1 219 689 219 TRX</div>
@@ -33,7 +33,7 @@
           </div>
           <div class="top-block-content">
             <div
-              class="mt-lg-0 col order-lg-1 order-2 top-block-margin mt-5 animate__animated animate__fadeInUp"
+              class="mt-lg-0 col order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
             >
               <p class="top-block-border-title">Until Reward Distribution</p>
               <div class="top-block-border second">

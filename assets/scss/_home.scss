@@ -529,3 +529,15 @@
     }
   }
 }
+.input-group {
+  @media (max-width: 992px) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  &-button {
+    @media (max-width: 992px) {
+     margin-top: 32px;
+    }
+  }
+}

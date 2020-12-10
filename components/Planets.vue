@@ -33,14 +33,14 @@
                 <p class="planet-block-border-text font-weight-bold">500%</p>
               </div>
             </div>
-            <p class="mt-5 small text-white">Invest: 50001 TRX – 250000</p>
+            <p class="mt-5 pl-3 small text-white">Invest: 50001 TRX – 250000</p>
             <div class="input-group mb-3">
-              <input
-                type="text"
-                class="form-control mr-3 w-50"
-                placeholder="0 TRX"
-              />
-              <div class="input-group-append">
+                <input
+                  type="text"
+                  class="form-control mr-3"
+                  placeholder="0 TRX"
+                />
+              <div class="input-group-button  order-lg-2 order-3">
                 <button
                   class="btn btn-sm font-weight-bold shadow-none"
                   :class="btnClass"
@@ -49,8 +49,8 @@
                   INVEST
                 </button>
               </div>
-              <div>
-                <p class="smaller text-white mt-3">* 2% in TRX and 2% in MTRX></p>
+              <div class="mr-auto pl-3 order-lg-3 order-2">
+                <p class="smaller text-white mt-3">* 2% in TRX and 2% in MTRX</p>
               </div>
             </div>
           </div>
