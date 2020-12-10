@@ -42,7 +42,7 @@
                 />
               <div class="input-group-button  order-lg-2 order-3">
                 <button
-                  class="btn btn-sm font-weight-bold shadow-none"
+                  class="btn btn-sm font-weight-bold shadow-none border-0"
                   :class="btnClass"
                   type="button"
                 >
