@@ -3,17 +3,17 @@ import Router from 'vue-router'
 import { interopDefault } from './utils'
 import scrollBehavior from './router.scrollBehavior.js'
 
-const _b0ded928 = () => interopDefault(import('../pages/adminio/index.vue' /* webpackChunkName: "pages/adminio/index" */))
-const _4dc91cbb = () => interopDefault(import('../pages/coming-soon.vue' /* webpackChunkName: "pages/coming-soon" */))
-const _0e865308 = () => interopDefault(import('../pages/dashboard.vue' /* webpackChunkName: "pages/dashboard" */))
-const _1b8b18ea = () => interopDefault(import('../pages/dashboard/index.vue' /* webpackChunkName: "pages/dashboard/index" */))
-const _59f53102 = () => interopDefault(import('../pages/dashboard/partners.vue' /* webpackChunkName: "pages/dashboard/partners" */))
-const _72e6a49d = () => interopDefault(import('../pages/dashboard/rewards.vue' /* webpackChunkName: "pages/dashboard/rewards" */))
-const _b2653e50 = () => interopDefault(import('../pages/dashboard/stats.vue' /* webpackChunkName: "pages/dashboard/stats" */))
-const _0c2a849d = () => interopDefault(import('../pages/marketing/index.vue' /* webpackChunkName: "pages/marketing/index" */))
-const _18a8d332 = () => interopDefault(import('../pages/partners.vue' /* webpackChunkName: "pages/partners" */))
-const _bba85ede = () => interopDefault(import('../pages/r/_id.vue' /* webpackChunkName: "pages/r/_id" */))
-const _0218df74 = () => interopDefault(import('../pages/index.vue' /* webpackChunkName: "pages/index" */))
+const _3d07ce51 = () => interopDefault(import('../pages/adminio/index.vue' /* webpackChunkName: "pages/adminio/index" */))
+const _312bcce0 = () => interopDefault(import('../pages/coming-soon.vue' /* webpackChunkName: "pages/coming-soon" */))
+const _52b0c86d = () => interopDefault(import('../pages/dashboard.vue' /* webpackChunkName: "pages/dashboard" */))
+const _06ce8930 = () => interopDefault(import('../pages/dashboard/index.vue' /* webpackChunkName: "pages/dashboard/index" */))
+const _16b7fd3d = () => interopDefault(import('../pages/dashboard/partners.vue' /* webpackChunkName: "pages/dashboard/partners" */))
+const _9a6835fc = () => interopDefault(import('../pages/dashboard/rewards.vue' /* webpackChunkName: "pages/dashboard/rewards" */))
+const _893d1306 = () => interopDefault(import('../pages/dashboard/stats.vue' /* webpackChunkName: "pages/dashboard/stats" */))
+const _20be9a42 = () => interopDefault(import('../pages/marketing/index.vue' /* webpackChunkName: "pages/marketing/index" */))
+const _354b3f3c = () => interopDefault(import('../pages/partners.vue' /* webpackChunkName: "pages/partners" */))
+const _30cac076 = () => interopDefault(import('../pages/r/_id.vue' /* webpackChunkName: "pages/r/_id" */))
+const _e4daffaa = () => interopDefault(import('../pages/index.vue' /* webpackChunkName: "pages/index" */))
 
 // TODO: remove in Nuxt 3
 const emptyFn = () => {}
@@ -33,47 +33,47 @@ export const routerOptions = {
 
   routes: [{
     path: "/adminio",
-    component: _b0ded928,
+    component: _3d07ce51,
     name: "adminio"
   }, {
     path: "/coming-soon",
-    component: _4dc91cbb,
+    component: _312bcce0,
     name: "coming-soon"
   }, {
     path: "/dashboard",
-    component: _0e865308,
+    component: _52b0c86d,
     children: [{
       path: "",
-      component: _1b8b18ea,
+      component: _06ce8930,
       name: "dashboard"
     }, {
       path: "partners",
-      component: _59f53102,
+      component: _16b7fd3d,
       name: "dashboard-partners"
     }, {
       path: "rewards",
-      component: _72e6a49d,
+      component: _9a6835fc,
       name: "dashboard-rewards"
     }, {
       path: "stats",
-      component: _b2653e50,
+      component: _893d1306,
       name: "dashboard-stats"
     }]
   }, {
     path: "/marketing",
-    component: _0c2a849d,
+    component: _20be9a42,
     name: "marketing"
   }, {
     path: "/partners",
-    component: _18a8d332,
+    component: _354b3f3c,
     name: "partners"
   }, {
     path: "/r/:id?",
-    component: _bba85ede,
+    component: _30cac076,
     name: "r-id"
   }, {
     path: "/",
-    component: _0218df74,
+    component: _e4daffaa,
     name: "index"
   }],
 

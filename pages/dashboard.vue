@@ -15,12 +15,8 @@
                   </td>
                 </tr>
                 <tr>
-                  <td class="text-uppercase">
-                    invested
-                  </td>
-                  <td>
-                      1900 TRX
-                  </td>
+                  <td class="text-uppercase">invested</td>
+                  <td>1900 TRX</td>
                 </tr>
                 <tr>
                   <td class="text-uppercase">Passive income</td>
@@ -40,12 +36,10 @@
         </div>
         <div class="col-lg-6">
           <statistics icon="messenger" title="Partner statistics">
-             <table class="table table-statistics">
+            <table class="table table-statistics">
               <tbody>
                 <tr>
-                  <td class="text-uppercase">
-                    reffer
-                  </td>
+                  <td class="text-uppercase">reffer</td>
                   <td>
                     <span class="text-gradient-warning-border">
                       TPWsdW....Pw7o
@@ -53,25 +47,15 @@
                   </td>
                 </tr>
                 <tr>
-                  <td class="text-uppercase">
-                    direct partners
-                  </td>
-                  <td>
-                      3
-                  </td>
+                  <td class="text-uppercase">direct partners</td>
+                  <td>3</td>
                 </tr>
                 <tr>
-                  <td class="text-uppercase">
-                    Total team
-                  </td>
-                  <td>
-                    4
-                  </td>
+                  <td class="text-uppercase">Total team</td>
+                  <td>4</td>
                 </tr>
                 <tr>
-                  <td class="text-uppercase">
-                    volume of directs
-                  </td>
+                  <td class="text-uppercase">volume of directs</td>
                   <td>300 TRX</td>
                 </tr>
               </tbody>
@@ -94,11 +78,20 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="(planet, index) of planets" :key="index" class="text-align-center">
+                  <tr
+                    v-for="(planet, index) of planets"
+                    :key="index"
+                    class="text-align-center"
+                  >
                     <td style="width: 25px"></td>
                     <td>
-                      <div class="square-block  mt-0">
-                        <img :src="require(`~/assets/images/${planet.img}.png`)" alt="" class="square-img" :class="planet.planetClass"/>
+                      <div class="square-block mt-0">
+                        <img
+                          :src="require(`~/assets/images/${planet.img}.png`)"
+                          alt=""
+                          class="square-img"
+                          :class="planet.planetClass"
+                        />
                       </div>
                     </td>
                     <td class="font-weight-bold">
@@ -129,9 +122,9 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import Statistics from "~/components/Statistics";
-  import pluton from '@/assets/images/pluton.png';
-  import earth from '@/assets/images/earth.png';
-  import neptun from '@/assets/images/neptun.png';
+import pluton from "@/assets/images/pluton.png";
+import earth from "@/assets/images/earth.png";
+import neptun from "@/assets/images/neptun.png";
 
 export default {
   components: {
@@ -140,34 +133,34 @@ export default {
   data() {
     return {
       planets: [
-          {
-            img: 'mars',
-            investment: '20 TRX',
-            percent: '8.7',
-            firstDate : '28/10/2020',
-            withdrawal: '0 TRX',
-            lastDate : '02/12/2020',
-            planetClass: '',
-          },
-            {
-              img: 'earth',
-              investment: '20 TRX',
-              percent: '7.7',
-              firstDate : '28/10/2020',
-              withdrawal: '0 TRX',
-              lastDate : '02/12/2020',
-              planetClass: 'ovaled',
-            },
-          {
-            img: 'pluton',
-            investment: '20 TRX',
-            percent: '7.7',
-            firstDate : '28/10/2020',
-            withdrawal: '0 TRX',
-            lastDate : '02/12/2020',
-            planetClass: '',
-          },
-        ],
+        {
+          img: "mars",
+          investment: "20 TRX",
+          percent: "8.7",
+          firstDate: "28/10/2020",
+          withdrawal: "0 TRX",
+          lastDate: "02/12/2020",
+          planetClass: "",
+        },
+        {
+          img: "earth",
+          investment: "20 TRX",
+          percent: "7.7",
+          firstDate: "28/10/2020",
+          withdrawal: "0 TRX",
+          lastDate: "02/12/2020",
+          planetClass: "ovaled",
+        },
+        {
+          img: "pluton",
+          investment: "20 TRX",
+          percent: "7.7",
+          firstDate: "28/10/2020",
+          withdrawal: "0 TRX",
+          lastDate: "02/12/2020",
+          planetClass: "",
+        },
+      ],
     };
   },
 };
