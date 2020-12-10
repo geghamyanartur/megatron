@@ -2,72 +2,79 @@
   {
     "name": "adminio",
     "path": "/adminio",
-    "component": "/home/andranik/Projects/megatron/pages/adminio/index.vue",
+    "component": "/home/exiotech/Projects/megatron/pages/adminio/index.vue",
     "chunkName": "pages/adminio/index",
-    "_name": "_b0ded928"
+    "_name": "_3d07ce51"
   },
   {
     "name": "coming-soon",
     "path": "/coming-soon",
-    "component": "/home/andranik/Projects/megatron/pages/coming-soon.vue",
+    "component": "/home/exiotech/Projects/megatron/pages/coming-soon.vue",
     "chunkName": "pages/coming-soon",
-    "_name": "_4dc91cbb"
+    "_name": "_312bcce0"
   },
   {
     "path": "/dashboard",
-    "component": "/home/andranik/Projects/megatron/pages/dashboard.vue",
+    "component": "/home/exiotech/Projects/megatron/pages/dashboard.vue",
     "chunkName": "pages/dashboard",
     "children": [
       {
         "name": "dashboard",
         "path": "",
-        "component": "/home/andranik/Projects/megatron/pages/dashboard/index.vue",
+        "component": "/home/exiotech/Projects/megatron/pages/dashboard/index.vue",
         "chunkName": "pages/dashboard/index",
-        "_name": "_1b8b18ea"
+        "_name": "_06ce8930"
       },
       {
         "name": "dashboard-partners",
         "path": "partners",
-        "component": "/home/andranik/Projects/megatron/pages/dashboard/partners.vue",
+        "component": "/home/exiotech/Projects/megatron/pages/dashboard/partners.vue",
         "chunkName": "pages/dashboard/partners",
-        "_name": "_59f53102"
+        "_name": "_16b7fd3d"
       },
       {
         "name": "dashboard-rewards",
         "path": "rewards",
-        "component": "/home/andranik/Projects/megatron/pages/dashboard/rewards.vue",
+        "component": "/home/exiotech/Projects/megatron/pages/dashboard/rewards.vue",
         "chunkName": "pages/dashboard/rewards",
-        "_name": "_72e6a49d"
+        "_name": "_9a6835fc"
       },
       {
         "name": "dashboard-stats",
         "path": "stats",
-        "component": "/home/andranik/Projects/megatron/pages/dashboard/stats.vue",
+        "component": "/home/exiotech/Projects/megatron/pages/dashboard/stats.vue",
         "chunkName": "pages/dashboard/stats",
-        "_name": "_b2653e50"
+        "_name": "_893d1306"
       }
     ],
-    "_name": "_0e865308"
+    "_name": "_52b0c86d"
   },
   {
     "name": "marketing",
     "path": "/marketing",
-    "component": "/home/andranik/Projects/megatron/pages/marketing/index.vue",
+    "component": "/home/exiotech/Projects/megatron/pages/marketing/index.vue",
     "chunkName": "pages/marketing/index",
-    "_name": "_0c2a849d"
+    "_name": "_20be9a42"
+  },
+  {
+    "name": "partners",
+    "path": "/partners",
+    "component": "/home/exiotech/Projects/megatron/pages/partners.vue",
+    "chunkName": "pages/partners",
+    "_name": "_354b3f3c"
   },
   {
     "name": "r-id",
     "path": "/r/:id?",
-    "component": "/home/andranik/Projects/megatron/pages/r/_id.vue",
+    "component": "/home/exiotech/Projects/megatron/pages/r/_id.vue",
     "chunkName": "pages/r/_id",
-    "_name": "_bba85ede"
+    "_name": "_30cac076"
   },
   {
     "name": "index",
     "path": "/",
-    "component": "/home/andranik/Projects/megatron/pages/index.vue",
+    "component": "/home/exiotech/Projects/megatron/pages/index.vue",
     "chunkName": "pages/index",
-    "_name": "_0218df74"
+    "_name": "_e4daffaa"
   }
 ]
