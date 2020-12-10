@@ -145,7 +145,7 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title font-helvetica-book">
+                    <h5 class="title">
                       Safe and reliable project
                     </h5>
                     <p class="small">
@@ -164,7 +164,7 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title font-helvetica-book">
+                    <h5 class="title">
                       Dividend distribute
                     </h5>
                     <p class="small">
@@ -186,7 +186,7 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title font-helvetica-book">Referral program</h5>
+                    <h5 class="title">Referral program</h5>
                     <p class="small">
                       MegaTron smart contract set 3 tiers of referral rewards,
                       which are 5%, 2%, and 0.5% respectively. Moreover, the
@@ -229,12 +229,12 @@
                   <span>0.000000 TRX</span>
                 </div>
                 <p class="text-muted smaller">Referral rewards included</p>
-                <div class="d-flex align-items-center mt-5">
+                <div class="d-lg-flex align-items-center text-center mt-5">
                   <span class="text-muted smaller pr-2"
                     >You should have 1-2 TRX for the transaction fee</span
                   >
                   <button
-                    class="btn btn-danger-second text-uppercase btn-sm ml-auto"
+                    class="btn btn-danger-second text-uppercase mt-4 mb-sm-4 btn-sm ml-auto"
                   >
                     Withdraw
                   </button>
@@ -294,9 +294,7 @@
                     </tr>
                   </tbody>
                 </table>
-                <div
-                  class="d-flex justify-content-between flex-sm-row flex-column"
-                >
+                <div class="d-flex justify-content-between flex-sm-row total-ref">
                   <p>Total referral rewards payout:</p>
                   <p>000.0 TRX</p>
                 </div>
@@ -331,7 +329,11 @@
                 <!-- <span>Note</span> -->
               </div>
             </form>
-            <img src="~/assets/images/megatron.png" alt="" class="w-100 mt-4" />
+            <img
+              src="~/assets/images/megatron.png"
+              alt=""
+              class="w-100 mt-4 mb-5"
+            />
           </div>
           <div class="col-lg-6">
             <div class="accordion-faq">
