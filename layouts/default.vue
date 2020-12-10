@@ -1,35 +1,39 @@
 <template>
-  <div id="app" :class="{'overflow-hidden': isNavbarOpen}">
-    <app-navbar
-      :toggle="toggleDropdown"
-    />
+  <div id="app" :class="{ 'overflow-hidden': isNavbarOpen }">
+    <app-navbar :toggle="toggleDropdown" />
     <nuxt />
     <app-footer />
+
+    <unlock-wallet v-model="isPopupOpen" :open="openPopup" />
   </div>
 </template>
 
 <script>
-import { mapGetters, mapActions } from 'vuex';
-import AppNavbar from '~/components/AppNavbar';
-import AppFooter from '~/components/AppFooter';
+import { mapGetters, mapActions } from "vuex";
+import AppNavbar from "~/components/AppNavbar";
+import AppFooter from "~/components/AppFooter";
+import UnlockWallet from "~/components/UnlockWallet";
 
 export default {
   components: {
     AppNavbar,
     AppFooter,
+    UnlockWallet,
   },
-  
+
   data() {
     return {
       interval: null,
       isNavbarOpen: false,
       isDropdownActive: false,
+      isPopupOpen: false,
     };
   },
+
   computed: {
     ...mapGetters({
-      address: 'auth/address',
-      isConnected: 'auth/isConnected',
+      address: "auth/address",
+      isConnected: "auth/isConnected",
     }),
   },
 
@@ -42,10 +46,10 @@ export default {
         }
         try {
           if (!window.tronWeb) {
-            throw new Error('No tronweb!');
+            throw new Error("No tronweb!");
           }
           if (!window.tronWeb.ready) {
-            throw new Error('No tronweb!');
+            throw new Error("No tronweb!");
           }
           this.$tronWeb().setFullNode(
             window.tronWeb.fullNode.host || window.tronWeb.fullNode
@@ -66,22 +70,29 @@ export default {
   },
 
   created() {
-    this.$nuxt.$on('toggleDropdown', () => {
+    this.$nuxt.$on("toggleDropdown", () => {
       this.isDropdownActive = !this.isDropdownActive;
+    });
+    this.$nuxt.$on("openPopup", () => {
+      this.isPopupOpen = !this.isPopupOpen;
     });
   },
   beforeDestroy() {
     if (this.interval) {
       clearInterval(this.interval);
     }
+    this.$nuxt.$off("openPopup");
   },
 
   methods: {
     ...mapActions({
-      login: 'auth/login',
+      login: "auth/login",
     }),
     toggleDropdown() {
       this.isDropdownActive = !this.isDropdownActive;
+    },
+    openPopup() {
+      this.isPopupOpen = true;
     },
   },
 };

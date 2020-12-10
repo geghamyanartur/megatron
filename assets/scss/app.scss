@@ -35,6 +35,19 @@
   src: local("Mont Demo Hevay"), url(~assets/fonts/Mont-HeavyDEMO.otf);
 }
 
+html,
+body {
+  overflow-y: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+#__nuxt {
+  height: 100%;
+  width: 100%;
+  overflow-y: scroll;
+}
+
 body {
   background-image: url("~assets/images/stars.png"),
     url("~assets/images/top-net.png"), url("~assets/images/smoke-3.png"),
@@ -46,8 +59,10 @@ body {
 }
 .small {
   font-size: 14px !important;
+  font-family: "Montserrat";
   &er {
     font-size: 12px !important;
+    font-family: "Montserrat";
   }
 }
 // .navbar {
@@ -111,16 +126,22 @@ body {
   @media (min-width: 576px) {
     border-radius: 3px;
     padding: 16px 24px;
-    font-size: 14px;  }
+    font-size: 14px;
+  }
 
   &-rounded {
     border-radius: 24px;
   }
 
   &-lg {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 20px;
     padding: 20px 52px;
+    @media (min-width: 576px) {
+      font-size: 18px;
+      line-height: 20px;
+      padding: 20px 52px;
+    }
   }
 
   &-sm {
@@ -136,7 +157,7 @@ body {
       #601a31 95.26%
     );
     box-shadow: 0px 0px 15.21px #b61d39;
-   
+
     &-second {
       color: white;
       background: linear-gradient(136.67deg, #da3238cc 8.34%, #ed7710cc 95.26%);
@@ -422,8 +443,10 @@ body {
   &-statistics {
     thead {
       background-color: rgba(255, 255, 255, 0.1);
-      th, td {
+      th,
+      td {
         text-transform: uppercase;
+        
       }
     }
     tr {
@@ -434,10 +457,12 @@ body {
         }
       }
     }
-    th, td {
+    th,
+    td {
       text-transform: uppercase;
       padding-left: 32px;
       padding-right: 32px;
+     
     }
   }
 
@@ -446,11 +471,10 @@ body {
       border: 0;
     }
   }
-  td , th {
+  td,
+  th {
     text-align: center;
     vertical-align: middle;
-    // border-width: 1px !important;
-    // border-color: #adb6cc66 !important;
     border-top: 0;
   }
   tr {

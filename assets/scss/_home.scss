@@ -26,7 +26,6 @@
     justify-content: space-between;
   }
 
-
   &-background {
     position: absolute;
     top: -230px;
@@ -81,7 +80,6 @@
     position: relative;
     font-size: 30px;
     line-height: 159.1%;
-    text-transform: uppercase;
     text-align: center;
     background: #08071a;
 
@@ -132,9 +130,8 @@
       padding: 0px;
       @media (min-width: 576px) {
         padding: 0;
-      
       }
-      
+
       &-body,
       &-footer {
         border: 0;
@@ -291,10 +288,14 @@
   }
 }
 .planet-block {
-  background-image: url("~assets/images/frame.png"),
-    url("~assets/images/net-vertical.png");
-  background-repeat: no-repeat;
-  background-position: right center, 80px 90%;
+  background: none;
+  @media (min-width: 992px) {
+    background-image: url("~assets/images/frame.png"),
+      url("~assets/images/net-vertical.png");
+    background-repeat: no-repeat;
+    background-position: right center, 80px 90%;
+  }
+
   &-title {
     font-size: 20px;
     font-family: "Mont Demo";
@@ -302,7 +303,6 @@
     margin-bottom: 9px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    background: linear-gradient(transparent, #0b23338a);
     // background-color: #E6FAFF;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -323,7 +323,6 @@
     font-size: 36px;
     line-height: 44px;
     letter-spacing: 0.02em;
-    background: linear-gradient(transparent, #0b23338a);
     // background-color: #E6FAFF;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -395,18 +394,19 @@
   }
   @media (min-width: 992px) {
     padding-top: 320px;
-    
   }
   &-title {
     font-size: 18px;
     line-height: 22px;
     letter-spacing: 0.02em;
     margin-bottom: 45px;
-
+    font-family: "Montserrat";
+    font-weight: bold;
     @media (min-width: 992px) {
       font-weight: 700;
       font-size: 24px;
       line-height: 29px;
+      font-family: "Montserrat";
       letter-spacing: 0.02em;
       text-transform: uppercase;
       margin-bottom: 45px;
@@ -426,7 +426,7 @@
     line-height: 30px;
     display: flex;
     justify-content: space-between;
-    font-family: "Mont Demo";
+    font-family: "Montserrat";
     color: #adb6cc;
     @media (min-width: 992px) {
       display: flex;
@@ -434,7 +434,7 @@
       font-size: 18px;
       color: #adb6cc;
       line-height: 30px;
-      font-family: "Mont Demo";
+      font-family: "Montserrat";
     }
   }
 }
@@ -508,11 +508,20 @@
 
 .faq {
   margin-top: -150px;
-  font-family: "Helvetica Neue";
+  font-family: "Montserrat";
 
   &-title {
-    margin-bottom: 35px;
-    font-size: 32px;
-    line-height: 39px;
+   
+      font-size: 24px;
+      line-height: 39px;
+      font-family: "Montserrat";
+      font-weight: bold;
+    @media (min-width: 992px) {
+      margin-bottom: 35px;
+      font-size: 32px;
+      line-height: 39px;
+      font-family: "Montserrat";
+      font-weight: bold;
+    }
   }
 }
