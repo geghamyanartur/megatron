@@ -12,40 +12,44 @@
           </statistics>
        
           <statistics icon="ticket" title="Your referral link">
-             <div class="d-flex align-items-center p-4">
-               <span class="pr-2 small">
+             <div class="d-sm-flex text-center align-items-center p-4">
+               <p class="mb-sm-0 pr-2 small">
                  <u>
                   0x85E77345372844b2886C504E1Ed
                  </u>
-                </span>
-              <button class="btn btn-outline-danger ml-auto px-4 py-1 text-uppercase smaller">copy</button>
+                </p>
+              <button class="btn btn-outline-danger ml-auto px-4 py-1 text-uppercase smaller font-weight-bold">
+                copy
+              </button>
              </div>
           </statistics>
           <statistics icon="users" title="direct partners">
-            <table class="table p-2">
-              <tbody>
-                <tr>
-                  <td>
-                    <span class="pl-3">
-                      #1
-                    </span>
-                  </td>
-                  <td>
-                    <span class="text-uppercase text-gradient-warning-border">
-                      address
-                    </span>
-                  </td>
-                  <td class="text-uppercase font-weight-bold">
-                    invested
-                  </td>
-                  <td class="text-uppercase small">
-                    <span class="pr-3">
-                      28/10/2020, 14:78
-                    </span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="table-responsive">
+              <table class="table p-2">
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="pl-3">
+                        #1
+                      </span>
+                    </td>
+                    <td>
+                      <span class="text-uppercase text-gradient-warning-border">
+                        address
+                      </span>
+                    </td>
+                    <td class="text-uppercase font-weight-bold">
+                      invested
+                    </td>
+                    <td class="text-uppercase small">
+                      <span class="pr-3">
+                        28/10/2020, 14:78
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </statistics>
         </div>
         <div class="col-lg-6">
