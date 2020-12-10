@@ -202,20 +202,12 @@
       <div class="container">
         <div class="row">
           <div class="col-lg-7 mb-4">
-            <div class="card transformer-card transformer-card-first">
-              <div class="d-flex">
-                <div class="card-header border">
-                  <img
-                    src="~/assets/images/icon/bookmark.svg"
-                    class="image-content-img"
-                    alt=""
-                  />
-                </div>
-                <div class="card-header border text-uppercase w-100">
-                  Dividents
-                </div>
-              </div>
-              <div class="card-body">
+            <statistics
+              icon="bookmark"
+              title="dividends"
+              class="transformer-card transformer-card-first"
+            >
+              <div class="p-4">
                 <div class="mb-4 d-flex justify-content-between">
                   <span>Referral rewards:</span>
                   <span>000.0 TRX</span>
@@ -236,22 +228,15 @@
                   </button>
                 </div>
               </div>
-            </div>
+            </statistics>
           </div>
+
           <div class="col-lg-7">
-            <div class="card transformer-card">
-              <div class="d-flex">
-                <div class="card-header border">
-                  <img
-                    src="~/assets/images/icon/user.svg"
-                    class="image-content-img"
-                    alt=""
-                  />
-                </div>
-                <div class="card-header border text-uppercase w-100">
-                  Referral program
-                </div>
-              </div>
+            <statistics
+              icon="user"
+              title="referral program"
+              class="transformer-card"
+            >
               <div
                 class="card-header rounded-0 border-bottom d-flex justify-content-between"
               >
@@ -297,7 +282,7 @@
                   <p>000.0 TRX</p>
                 </div>
               </div>
-            </div>
+            </statistics>
           </div>
         </div>
       </div>
@@ -587,6 +572,8 @@ import GlobalStats from "~/components/GlobalStats";
 import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
 
+import Statistics from "~/components/Statistics";
+
 import FaqSection from "@/components/FaqSection";
 
 const MINUTE = 60;
@@ -644,6 +631,8 @@ export default {
     ICountUp,
     Planets,
     FaqSection,
+
+    Statistics,
   },
   data() {
     return {
