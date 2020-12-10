@@ -1,5 +1,5 @@
 <template>
-  <section class="main">
+  <section>
     <section class="top-block-section">
       <div class="container">
         <div class="text-center">
@@ -1086,5 +1086,9 @@ export default {
 
 .visible {
   display: block;
+}
+
+.total-ref {
+  font-size: 14px;
 }
 </style>
