@@ -285,10 +285,18 @@ body {
 }
 
 .form-control {
+  width: 100% !important;
   background: rgba(230, 251, 255, 0.1);
   border-radius: 2px;
   border: 0;
   height: auto;
+  @media (min-width: 992px) {
+    background: rgba(230, 251, 255, 0.1);
+    border-radius: 2px;
+    border: 0;
+    height: auto;
+    width: 50% !important;
+   }
   &,
   &-secondary {
     &,

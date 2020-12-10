@@ -5,22 +5,35 @@
         <div class="col-lg-6">
           <statistics icon="add-user" title="Your referral">
             <div class="text-center p-4 small">       
-              <u>
-                0x85E7734537284fA610xfa3b...A8K96C504E1Ed6468Ce
+              <u v-if="address">
+                {{ address.slice(0, 20) }}....{{
+                  address.slice(-115, address.length)
+                }}
               </u>         
+              <button
+                v-else
+                class="btn btn-danger-second px-4 py-2 rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
+                type="button"
+                @click="$nuxt.$emit('openPopup')"
+              >
+                Unlock Wallet
+              </button>
             </div>
           </statistics>
        
-          <statistics icon="ticket" title="Your referral link">
+          <statistics v-if="address" icon="ticket" title="Your referral link">
              <div class="d-sm-flex text-center align-items-center p-4">
                <p class="mb-sm-0 pr-2 small">
                  <u>
-                  0x85E77345372844b2886C504E1Ed
+                  {{ address.slice(0, 30) }}
                  </u>
                 </p>
-              <button class="btn btn-outline-danger ml-auto px-4 py-1 text-uppercase smaller font-weight-bold">
-                copy
-              </button>
+                <button 
+                  class="btn btn-outline-danger ml-auto px-4 py-1 text-uppercase smaller font-weight-bold"
+                  @click="copyLink"
+                  >
+                  copy
+                </button>
              </div>
           </statistics>
           <statistics icon="users" title="direct partners">
@@ -94,6 +107,17 @@ import Statistics from "~/components/Statistics";
 export default {
   components: {
     Statistics,
+  },
+  computed: {
+    ...mapGetters({
+      address: "auth/address",
+    }),
+  },
+  methods : {
+    
+    copyLink() {
+      alert('Coming soon')
+    }
   },
   data() {
     return {
