@@ -91,7 +91,7 @@ body {
     font-weight: 600;
     padding: 20px 25px;
     border-radius: 10px;
-    border-color:#adb6cc66 !important;
+    border-color: #adb6cc66 !important;
 
     &:last-child {
       border-radius: 0 10px 0 0;
@@ -105,7 +105,7 @@ body {
       &-bottom,
       &-right,
       &-left {
-        border-color:#adb6cc66 !important;
+        border-color: #adb6cc66 !important;
       }
     }
   }
@@ -454,7 +454,6 @@ body {
       th,
       td {
         text-transform: uppercase;
-        
       }
     }
     tr {
@@ -470,13 +469,12 @@ body {
       text-transform: uppercase;
       padding-left: 32px;
       padding-right: 32px;
-     
     }
   }
 
   &-noborder {
     td {
-      border: 0;
+      border: 0 !important;
     }
   }
   td,
@@ -488,7 +486,7 @@ body {
   tr {
     th,
     &:not(:last-child) td {
-      border-bottom: 1px solid #adb6cc66 !important;
+      border-bottom: 1px solid #adb6cc66;
     }
     td {
       &:last-child {
