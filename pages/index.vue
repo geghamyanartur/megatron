@@ -103,7 +103,7 @@
             @click="isAllVisible = true"
             :class="{ 'd-none': isAllVisible }"
           >
-            View All
+            VIEW ALL
           </button>
         </div>
       </div>
