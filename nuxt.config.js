@@ -1,106 +1,111 @@
-const pkg = require('./package');
-require('dotenv').config();
+const pkg = require("./package");
+require("dotenv").config();
 
 module.exports = {
-  mode: 'spa',
+  mode: "spa",
   /*
    ** Headers of the page
    */
+  server: {
+    host: "0", // default: localhost
+  },
+
   head: {
     title: process.env.APP_NAME || pkg.name,
     meta: [
-      { charset: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { charset: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        hid: 'description',
-        name: 'description',
+        hid: "description",
+        name: "description",
         content: process.env.APP_DESC || pkg.description,
       },
       {
-        property: 'og:title',
+        property: "og:title",
         content: process.env.APP_NAME || pkg.name,
       },
       {
-        property: 'og:description',
+        property: "og:description",
         content: process.env.APP_DESC || pkg.description,
       },
       {
-        property: 'og:image',
-        content: 'https://cybertron.live/android-chrome-512x512.png',
+        property: "og:image",
+        content: "https://cybertron.live/android-chrome-512x512.png",
       },
       {
-        property: 'og:url',
-        content: process.env.APP_URL || 'https://cybertron.live/',
+        property: "og:url",
+        content: process.env.APP_URL || "https://cybertron.live/",
       },
       {
-        property: 'og:type',
-        content: 'website',
+        property: "og:type",
+        content: "website",
       },
     ],
     link: [
       {
-        rel: 'shortcut icon',
-        type: 'image/x-icon',
+        rel: "shortcut icon",
+        type: "image/x-icon",
         href: `/megatron.svg?v=${pkg.version}`,
       },
       {
-        rel: 'icon',
-        type: 'image/png',
-        sizes: '16x16',
+        rel: "icon",
+        type: "image/png",
+        sizes: "16x16",
         href: `/megatron.svg?v=${pkg.version}`,
       },
       {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap',
+        rel: "stylesheet",
+        href:
+          "https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap",
       },
     ],
   },
   /*
    ** Customize the progress-bar color
    */
-  loading: { color: '#fff' },
+  loading: { color: "#fff" },
   /*
    ** Global CSS
    */
-  css: ['@/assets/scss/app.scss'],
+  css: ["@/assets/scss/app.scss"],
   styleResources: {
     scss: [
-      '@/node_modules/bootstrap/scss/_functions.scss',
-      '@/node_modules/bootstrap/scss/_mixins.scss',
-      '@/assets/scss/_variables.scss',
+      "@/node_modules/bootstrap/scss/_functions.scss",
+      "@/node_modules/bootstrap/scss/_mixins.scss",
+      "@/assets/scss/_variables.scss",
     ],
   },
   /*
    ** Plugins to load before mounting the App
    */
   plugins: [
-    '~/plugins/identicon',
-    '~/plugins/tronweb',
+    "~/plugins/identicon",
+    "~/plugins/tronweb",
     // '~/plugins/ipfs',
-    '~/plugins/numbers',
+    "~/plugins/numbers",
   ],
   /*
    ** Nuxt.js dev-modules
    */
   buildModules: [
-    '@nuxtjs/eslint-module',
-    '@nuxtjs/svg',
-    '@nuxtjs/style-resources',
-    '@nuxtjs/localforage',
-    '@nuxtjs/axios',
+    "@nuxtjs/eslint-module",
+    "@nuxtjs/svg",
+    "@nuxtjs/style-resources",
+    "@nuxtjs/localforage",
+    "@nuxtjs/axios",
     // 'nuxt-purgecss',
   ],
   purgeCSS: {
-    whitelist: () => ['html', 'body', '#__nuxt', '#__layout'],
+    whitelist: () => ["html", "body", "#__nuxt", "#__layout"],
     whitelistPatterns: () => [/navbar/, /alert/, /bg/, /dropdown/],
   },
   /*
    ** Nuxt.js modules
    */
   modules: [
-    'nuxt-babel',
+    "nuxt-babel",
     // '@nuxtjs/axios',
-    '@nuxtjs/dotenv',
+    "@nuxtjs/dotenv",
     // 'nuxt-fontawesome',
   ],
   // fontawesome: {
@@ -129,9 +134,9 @@ module.exports = {
       // Run ESLint on save
       if (ctx.isDev && ctx.isClient) {
         config.module.rules.push({
-          enforce: 'pre',
+          enforce: "pre",
           test: /\.(js|vue)$/,
-          loader: 'eslint-loader',
+          loader: "eslint-loader",
           exclude: /(node_modules)/,
           options: {
             fix: true,

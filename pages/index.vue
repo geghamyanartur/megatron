@@ -77,7 +77,7 @@
           <div
             v-for="(planet, index) of planets"
             :key="index"
-            class="col-sm-10 m-auto"
+            class="col-sm-10 mx-auto"
           >
             <planets
               :shadow="planet.shadow"
@@ -93,8 +93,18 @@
               :rewards="planet.rewards"
               :is-overlay-active="planet.isOverlayActive"
               :btn-name="planet.btnName"
+              :class="index > 1 && !isAllVisible ? 'd-none d-lg-block' : ''"
             />
           </div>
+        </div>
+        <div class="d-block d-md-none text-center mt-2">
+          <button
+            class="btn mt-5"
+            @click="isAllVisible = true"
+            :class="{ 'd-none': isAllVisible }"
+          >
+            VIEW ALL
+          </button>
         </div>
       </div>
     </section>
@@ -713,6 +723,7 @@ export default {
   },
   data() {
     return {
+      isAllVisible: false,
       planets: [
         {
           shadow: "shadow-primary",
@@ -1072,7 +1083,8 @@ export default {
     outline: 0;
   }
 }
-.total-ref {
-  font-size: 15px;
+
+.visible {
+  display: block;
 }
 </style>
