@@ -253,7 +253,7 @@
                 <p class="mb-0 small"><u>TAKAT...yEakW</u></p>
               </div>
               <div class="card-body">
-                <table class="table mb-4">
+                <table class="table table-noborder mb-4">
                   <tbody>
                     <tr>
                       <td class="">

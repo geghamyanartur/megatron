@@ -84,7 +84,7 @@
               <table class="table table-statistics text-align-center">
                 <thead>
                   <tr>
-                    <td style="width: 25px"></td>
+                    <th style="width: 25px"></th>
                     <th scope="col">Package</th>
                     <th scope="col">%</th>
                     <th scope="col">Investment</th>
