@@ -37,14 +37,14 @@
                 }}
               </small>
             </p>
-            <a
+            <button
               v-else
               class="btn btn-danger-second px-4 py-2 rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
-              href="https://www.tronlink.org/"
-              target="_blank"
+              type="button"
+              @click="$nuxt.$emit('openPopup')"
             >
               Unlock Wallet
-            </a>
+            </button>
           </div>
         </div>
         <div
