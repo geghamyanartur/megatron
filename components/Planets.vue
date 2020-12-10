@@ -31,7 +31,7 @@
               <div class="text-center">
                 <p>Total</p>
                 <p class="planet-block-border-text font-weight-bold">
-                  {{ totalPercent }}%
+                  {{ totalPercent }} %
                 </p>
               </div>
             </div>

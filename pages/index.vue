@@ -584,7 +584,7 @@ export default {
           shadow: "shadow-primary",
           img: venera,
           title: "Caprica",
-          percent: "2.50",
+          percent: "2.5",
           btnClass: "btn-primary",
           planetClass: "ovaled",
           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
