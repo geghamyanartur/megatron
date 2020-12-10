@@ -4,62 +4,66 @@
       <div class="row">
         <div class="col-lg-6">
           <statistics icon="messenger" title="Personal statistics">
-            <table class="table table-statistics">
-              <tbody>
-                <tr>
-                  <td class="text-uppercase">Address</td>
-                  <td>
-                    <span class="text-gradient-warning-border">
-                      TPWsdW....Pw7o
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="text-uppercase">invested</td>
-                  <td>1900 TRX</td>
-                </tr>
-                <tr>
-                  <td class="text-uppercase">Passive income</td>
-                  <td>
-                    <span class="text-gradient-warning">
-                      12.4 TRX per day
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="text-uppercase">Withdrawn</td>
-                  <td>1187.4 TRX / 5700 TRX</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="table-responsive">
+              <table class="table table-statistics">
+                <tbody>
+                  <tr>
+                    <td class="text-uppercase">Address</td>
+                    <td>
+                      <span class="text-gradient-warning-border">
+                        TPWsdW....Pw7o
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-uppercase">invested</td>
+                    <td>1900 TRX</td>
+                  </tr>
+                  <tr>
+                    <td class="text-uppercase">Passive income</td>
+                    <td>
+                      <span class="text-gradient-warning">
+                        12.4 TRX per day
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-uppercase">Withdrawn</td>
+                    <td>1187.4 TRX / 5700 TRX</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </statistics>
         </div>
         <div class="col-lg-6">
           <statistics icon="messenger" title="Partner statistics">
-            <table class="table table-statistics">
-              <tbody>
-                <tr>
-                  <td class="text-uppercase">reffer</td>
-                  <td>
-                    <span class="text-gradient-warning-border">
-                      TPWsdW....Pw7o
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="text-uppercase">direct partners</td>
-                  <td>3</td>
-                </tr>
-                <tr>
-                  <td class="text-uppercase">Total team</td>
-                  <td>4</td>
-                </tr>
-                <tr>
-                  <td class="text-uppercase">volume of directs</td>
-                  <td>300 TRX</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="table-responsive">
+              <table class="table table-statistics">
+                <tbody>
+                  <tr>
+                    <td class="text-uppercase">reffer</td>
+                    <td>
+                      <span class="text-gradient-warning-border">
+                        TPWsdW....Pw7o
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-uppercase">direct partners</td>
+                    <td>3</td>
+                  </tr>
+                  <tr>
+                    <td class="text-uppercase">Total team</td>
+                    <td>4</td>
+                  </tr>
+                  <tr>
+                    <td class="text-uppercase">volume of directs</td>
+                    <td>300 TRX</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </statistics>
         </div>
         <div class="col-12">
