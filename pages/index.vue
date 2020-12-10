@@ -97,9 +97,9 @@
             />
           </div>
         </div>
-        <div class="d-block d-md-none text-center">
+        <div class="d-block d-md-none text-center mt-2">
           <button
-            class="btn"
+            class="btn mt-5"
             @click="isAllVisible = true"
             :class="{ 'd-none': isAllVisible }"
           >
