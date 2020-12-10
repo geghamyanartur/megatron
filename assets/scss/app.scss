@@ -46,8 +46,10 @@ body {
 }
 .small {
   font-size: 14px !important;
+  font-family: "Montserrat";
   &er {
     font-size: 12px !important;
+    font-family: "Montserrat";
   }
 }
 // .navbar {
@@ -103,9 +105,14 @@ body {
   }
 
   &-lg {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 20px;
     padding: 20px 52px;
+    @media (min-width: 576px) {
+      font-size: 18px;
+      line-height: 20px;
+      padding: 20px 52px;
+    }
   }
 
   &-sm {
@@ -409,6 +416,7 @@ body {
       background-color: rgba(255, 255, 255, 0.1);
       th, td {
         text-transform: uppercase;
+        
       }
     }
     tr {
@@ -423,6 +431,7 @@ body {
       text-transform: uppercase;
       padding-left: 32px;
       padding-right: 32px;
+     
     }
   }
 
@@ -434,6 +443,7 @@ body {
   td , th {
     text-align: center;
     vertical-align: middle;
+    border-top: none;
   }
   tr {
     td {

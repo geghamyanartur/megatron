@@ -1,7 +1,7 @@
 <template>
   <header>
     <div class="navbar navbar-expand-lg">
-      <div class="container">
+      <div class="container mb-3">
         <nuxt-link
           class="navbar-brand animate__animated animate__fadeInLeft"
           to="/"
@@ -126,6 +126,20 @@ export default {
     ...mapActions({
       login: "auth/login",
     }),
+    handleUnlock() {
+      this.$nuxt.$emit("openUnlockPopup");
+    },
+    handleNavBar() {
+      this.isNavbarOpen = !this.isNavbarOpen;
+      console.log(this.isNavbarOpen);
+      if (this.isNavbarOpen) {
+        document.getElementById("__nuxt").style.overflow = "hidden";
+        document.getElementById("__nuxt").style.touchAction = "none";
+      } else {
+        document.getElementById("__nuxt").style.overflow = "auto";
+        document.getElementById("__nuxt").style.touchAction = "auto";
+      }
+    },
   },
 };
 </script>

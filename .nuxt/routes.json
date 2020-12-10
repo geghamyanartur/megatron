@@ -57,6 +57,13 @@
     "_name": "_0c2a849d"
   },
   {
+    "name": "partners",
+    "path": "/partners",
+    "component": "/home/andranik/Projects/megatron/pages/partners.vue",
+    "chunkName": "pages/partners",
+    "_name": "_18a8d332"
+  },
+  {
     "name": "r-id",
     "path": "/r/:id?",
     "component": "/home/andranik/Projects/megatron/pages/r/_id.vue",

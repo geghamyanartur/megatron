@@ -11,6 +11,7 @@ const _59f53102 = () => interopDefault(import('../pages/dashboard/partners.vue' 
 const _72e6a49d = () => interopDefault(import('../pages/dashboard/rewards.vue' /* webpackChunkName: "pages/dashboard/rewards" */))
 const _b2653e50 = () => interopDefault(import('../pages/dashboard/stats.vue' /* webpackChunkName: "pages/dashboard/stats" */))
 const _0c2a849d = () => interopDefault(import('../pages/marketing/index.vue' /* webpackChunkName: "pages/marketing/index" */))
+const _18a8d332 = () => interopDefault(import('../pages/partners.vue' /* webpackChunkName: "pages/partners" */))
 const _bba85ede = () => interopDefault(import('../pages/r/_id.vue' /* webpackChunkName: "pages/r/_id" */))
 const _0218df74 = () => interopDefault(import('../pages/index.vue' /* webpackChunkName: "pages/index" */))
 
@@ -62,6 +63,10 @@ export const routerOptions = {
     path: "/marketing",
     component: _0c2a849d,
     name: "marketing"
+  }, {
+    path: "/partners",
+    component: _18a8d332,
+    name: "partners"
   }, {
     path: "/r/:id?",
     component: _bba85ede,
