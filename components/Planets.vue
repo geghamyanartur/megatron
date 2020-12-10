@@ -15,30 +15,34 @@
         </div>
         <div class="col-lg-7 pr-lg-5">
           <div class="planet-block-border">
-            <div
-              class="planet-block-group"
-            >
+            <div class="planet-block-group">
               <div class="text-center mr-sm-5">
                 <p>Profit</p>
-                <p class="planet-block-border-text font-weight-bold">5 %/day</p>
+                <p class="planet-block-border-text font-weight-bold">
+                  {{ profit }} %/day
+                </p>
               </div>
               <div class="text-center mr-sm-5">
                 <p>Period</p>
                 <p class="planet-block-border-text font-weight-bold">
-                  100 Days
+                  {{ days }} Days
                 </p>
               </div>
               <div class="text-center">
                 <p>Total</p>
-                <p class="planet-block-border-text font-weight-bold">500%</p>
+                <p class="planet-block-border-text font-weight-bold">
+                  {{ totalPercent }}%
+                </p>
               </div>
             </div>
-            <p class="mt-5 small text-white">Invest: 50001 TRX – 250000</p>
+            <p class="mt-5 small text-white">
+              Invest: {{ invest }} {{ fromMtr }} {{ balance }} {{ toMtr }}
+            </p>
             <div class="input-group mb-3">
               <input
                 type="text"
                 class="form-control mr-3 w-50"
-                placeholder="0 TRX"
+                placeholder="0 MTR"
               />
               <div class="input-group-append">
                 <button
@@ -50,7 +54,9 @@
                 </button>
               </div>
               <div>
-                <p class="smaller text-white mt-3">* 2% in TRX and 2% in MTRX></p>
+                <p class="smaller text-white mt-3">
+                  * {{ trxPercent }}% in TRX and {{ mtrPercent }}% in MTR
+                </p>
               </div>
             </div>
           </div>
@@ -77,6 +83,15 @@ export default {
     "rewards",
     "isOverlayActive",
     "btnName",
+    "profit",
+    "days",
+    "totalPercent",
+    "trxPercent",
+    "mtrPercent",
+    "invest",
+    "balance",
+    "fromMtr",
+    "toMtr",
   ],
 };
 </script>

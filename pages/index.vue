@@ -80,6 +80,7 @@
             class="col-sm-10 mx-auto"
           >
             <planets
+              :profit="planet.profit"
               :shadow="planet.shadow"
               :img="planet.img"
               :title="planet.title"
@@ -94,6 +95,14 @@
               :is-overlay-active="planet.isOverlayActive"
               :btn-name="planet.btnName"
               :class="index > 1 && !isAllVisible ? 'd-none d-lg-block' : ''"
+              :days="planet.days"
+              :total-percent="planet.totalPercent"
+              :trx-percent="planet.trxPercent"
+              :mtr-percent="planet.mtrPercent"
+              :invest="planet.invest"
+              :balance="planet.balance"
+              :from-mtr="planet.fromMtr"
+              :to-mtr="planet.toMtr"
             />
           </div>
         </div>
@@ -550,25 +559,10 @@ export default {
       isAllVisible: false,
       planets: [
         {
-          shadow: "shadow-primary",
-          img: venera,
-          title: "Cybertron",
-          percent: "6.7",
-          btnClass: "btn-primary",
-          planetClass: "ovaled",
-          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
-          poolSupply: (1 * this.toStake).toFixed(2),
-          miningBlock: (1 * 10 * this.toStake).toFixed(0),
-          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
-          rewards: (1 * this.toStake).toFixed(2),
-          isOverlayActive: false,
-          btnName: "Approve",
-        },
-        {
           shadow: "shadow-warning",
           img: mars,
           title: "SOLARIS",
-          percent: "7.7",
+          percent: "2",
           btnClass: "btn-warning",
           planetClass: "",
           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
@@ -578,12 +572,45 @@ export default {
           rewards: (1 * this.toStake).toFixed(2),
           isOverlayActive: true,
           btnName: "Open Soon",
+          profit: 2,
+          days: 300,
+          totalPercent: 600,
+          trxPercent: 1,
+          mtrPercent: 1,
+          invest: 10,
+          balance: 25000,
+          fromMtr: "TRX –",
+          toMtr: "TRX",
+        },
+        {
+          shadow: "shadow-primary",
+          img: venera,
+          title: "Caprica",
+          percent: "2.50",
+          btnClass: "btn-primary",
+          planetClass: "ovaled",
+          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
+          poolSupply: (1 * this.toStake).toFixed(2),
+          miningBlock: (1 * 10 * this.toStake).toFixed(0),
+          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
+          rewards: (1 * this.toStake).toFixed(2),
+          isOverlayActive: false,
+          btnName: "Approve",
+          profit: 2.5,
+          days: 300,
+          totalPercent: 750,
+          trxPercent: 1.25,
+          mtrPercent: 1.25,
+          invest: 50000,
+          balance: 250000,
+          fromMtr: "TRX –",
+          toMtr: "TRX",
         },
         {
           shadow: "shadow-slate",
           img: neptun,
           title: "GALLIFREY",
-          percent: "8.7",
+          percent: "3",
           btnClass: "btn-slate",
           planetClass: "ovaled",
           poolSupply: (1 * this.toStake).toFixed(2),
@@ -592,12 +619,21 @@ export default {
           rewards: (1 * this.toStake).toFixed(2),
           isOverlayActive: true,
           btnName: "Open Soon",
+          profit: 3,
+          days: 300,
+          totalPercent: 900,
+          trxPercent: 1.5,
+          mtrPercent: 1.5,
+          invest: 500000,
+          balance: 1000000,
+          fromMtr: "TRX –",
+          toMtr: "TRX",
         },
         {
           shadow: "shadow-danger",
           img: pluton,
           title: "KRYPTON",
-          percent: "7.7",
+          percent: "3.5",
           btnClass: "btn-danger",
           planetClass: "",
           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
@@ -607,12 +643,21 @@ export default {
           rewards: (1 * this.toStake).toFixed(2),
           isOverlayActive: true,
           btnName: "Open Soon",
+          profit: 3.5,
+          days: 300,
+          totalPercent: 1050,
+          trxPercent: 1.75,
+          mtrPercent: 1.75,
+          invest: 1500000,
+          balance: 3000000,
+          fromMtr: "TRX –",
+          toMtr: "TRX",
         },
         {
           shadow: "shadow-info",
           img: earth,
           title: "TERRA PRIME",
-          percent: "7.7",
+          percent: "4",
           btnClass: "btn-info",
           planetClass: "ovaled",
           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
@@ -622,6 +667,15 @@ export default {
           rewards: (1 * this.toStake).toFixed(2),
           isOverlayActive: true,
           btnName: "Open Soon",
+          profit: 4,
+          days: 300,
+          totalPercent: 1200,
+          trxPercent: 2,
+          mtrPercent: 2,
+          invest: 5000000,
+          balance: "",
+          fromMtr: "TRX",
+          toMtr: "plus above TRX",
         },
       ],
       amount: 2000,
