@@ -145,9 +145,7 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title">
-                      Safe and reliable project
-                    </h5>
+                    <h5 class="title">Safe and reliable project</h5>
                     <p class="small">
                       MegaTron runs automatically on the blockchain and its
                       smart contract is uploaded to the TRON blockchain. No one
@@ -164,9 +162,7 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title">
-                      Dividend distribute
-                    </h5>
+                    <h5 class="title">Dividend distribute</h5>
                     <p class="small">
                       MegaTron smart contract generates 3.7-6.7% dividends per
                       day based on your investment and distribute your dividends
@@ -263,7 +259,7 @@
                 <p class="mb-0 small"><u>TAKAT...yEakW</u></p>
               </div>
               <div class="card-body">
-                <table class="table mb-4">
+                <table class="table table-noborder mb-4">
                   <tbody>
                     <tr>
                       <td class="">
@@ -294,7 +290,9 @@
                     </tr>
                   </tbody>
                 </table>
-                <div class="d-flex justify-content-between flex-sm-row total-ref">
+                <div
+                  class="d-flex justify-content-between flex-sm-row total-ref"
+                >
                   <p>Total referral rewards payout:</p>
                   <p>000.0 TRX</p>
                 </div>
@@ -304,86 +302,9 @@
         </div>
       </div>
     </section>
-    <section class="faq">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-6">
-            <div>
-              <h2 class="text-gradient-secondary font-helvetica-bold">
-                Have a Question?
-              </h2>
-            </div>
-            <div>
-              <h2 class="text-gradient-warning font-helvetica-bold mb-4">
-                Look Here!
-              </h2>
-            </div>
-            <form action="" class="position-relative">
-              <input
-                type="text"
-                class="form-control-secondary bg-dark"
-                placeholder="Note"
-              />
-              <div class="search-block">
-                <img src="~/assets/images/icon/search.svg" alt="search" />
-                <!-- <span>Note</span> -->
-              </div>
-            </form>
-            <img
-              src="~/assets/images/megatron.png"
-              alt=""
-              class="w-100 mt-4 mb-5"
-            />
-          </div>
-          <div class="col-lg-6">
-            <div class="accordion-faq">
-              <h2 class="text-gradient-secondary faq-title text-uppercase">
-                Faq
-              </h2>
-              <div id="accordion" class="accordion">
-                <div
-                  v-for="(item, index) in accordion"
-                  :key="index"
-                  class="accordion-item"
-                  :class="{
-                    active: item.isVisible,
-                    'border-bottom': index != Object.keys(accordion).length - 1,
-                  }"
-                >
-                  <div id="headingOne" class="accordion-heading">
-                    <button
-                      class="btn btn-link accordion-question"
-                      data-toggle="collapse"
-                      data-target="#collapseOne"
-                      aria-expanded="true"
-                      aria-controls="collapseOne"
-                      @click.prevent="item.isVisible = !item.isVisible"
-                    >
-                      {{ item.question }}
-                      <img
-                        src="~/assets/images/icon/angle-down.svg"
-                        class="float-right"
-                        alt=""
-                      />
-                    </button>
-                  </div>
-                  <transition name="fade">
-                    <div
-                      v-if="item.isVisible"
-                      id="collapseOne"
-                      aria-labelledby="headingOne"
-                      data-parent="#accordion"
-                    >
-                      <div class="accordion-answer" v-html="item.answer"></div>
-                    </div>
-                  </transition>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+
+    <faq-section />
+
     <div class="row d-none">
       <div class="col-12">
         <div class="row align-items-center">
@@ -666,6 +587,8 @@ import GlobalStats from "~/components/GlobalStats";
 import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
 
+import FaqSection from "@/components/FaqSection";
+
 const MINUTE = 60;
 const HOUR = MINUTE * 60;
 const DAY = HOUR * 24;
@@ -720,6 +643,7 @@ export default {
     Countdown,
     ICountUp,
     Planets,
+    FaqSection,
   },
   data() {
     return {
@@ -806,32 +730,6 @@ export default {
       nextRound: null,
       roundId: 0,
       referrer: "TAKAT24Bgi9pczxPkPXLnmrtQNcB2yEakW",
-      accordion: [
-        {
-          isVisible: false,
-          question: "How to invest on desktop?",
-          answer:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
-        },
-        {
-          isVisible: false,
-          question: " How to invest on mobile?",
-          answer:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. ",
-        },
-        {
-          isVisible: false,
-          question: "How is the fund distributed?",
-          answer:
-            "Technical support: 3% <br/> Marketing: 3% <br/> Refferal: 5%-2-%-0.5%",
-        },
-        {
-          question: "What is the refferal programm?",
-          isVisible: false,
-          answer:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. ",
-        },
-      ],
       time: Math.floor(
         (new Date("Wed Dec 04 2020 02:00:00 UTC").getTime() - Date.now()) / 1000
       ),

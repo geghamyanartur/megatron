@@ -34,7 +34,7 @@
             <div class="modal-body">
               <p class="text">
                 Please, log in to your TRON wallet to connect with
-                <a href="#" class="tron-link">ape.tron</a>
+                <a href="#" class="tron-link">Megatron</a>
                 <br />
                 Don't have a TRON wallet yet? Click below to install the
                 TronLink browser extension for Chrome or Klever app for mobile.
@@ -103,6 +103,7 @@ export default {
 }
 
 .modal-content {
+  top: 70px;
   background: transparent;
   max-width: 343px;
   margin: 0 auto;

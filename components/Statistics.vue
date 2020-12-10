@@ -1,14 +1,14 @@
 <template>
   <div class="card border mb-5">
     <div class="d-flex">
-      <div class="card-header border">
+      <div class="card-header">
         <img
           :src="require(`~/assets/images/icon/${icon}.svg`)"
           class="image-content-img"
           alt=""
         />
       </div>
-      <div class="card-header border text-uppercase w-100">
+      <div class="card-header border-left text-uppercase w-100">
           {{ title }}
       </div>
     </div>
