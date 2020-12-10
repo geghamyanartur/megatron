@@ -19,7 +19,7 @@
         <div class="top-block">
           <div class="top-block-content">
             <div
-              class="mt-5 order-1 top-block-margin animate__animated animate__fadeInUp"
+              class="mt-5 order-1 animate__animated animate__fadeInUp"
             >
               <p class="top-block-border-title">Total invested</p>
               <div class="top-block-border first">1 219 689 219 TRX</div>
@@ -33,7 +33,7 @@
           </div>
           <div class="top-block-content">
             <div
-              class="mt-lg-0 col order-lg-1 order-2 top-block-margin mt-5 animate__animated animate__fadeInUp"
+              class="mt-lg-0 col order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
             >
               <p class="top-block-border-title">Until Reward Distribution</p>
               <div class="top-block-border second">
@@ -198,95 +198,8 @@
         </div>
       </div>
     </section>
-    <section class="transformer">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-7 mb-4">
-            <statistics
-              icon="bookmark"
-              title="dividends"
-              class="transformer-card transformer-card-first"
-            >
-              <div class="p-4">
-                <div class="mb-4 d-flex justify-content-between">
-                  <span>Referral rewards:</span>
-                  <span>000.0 TRX</span>
-                </div>
-                <div class="d-flex justify-content-between">
-                  <span>Withdrawable:</span>
-                  <span>0.000000 TRX</span>
-                </div>
-                <p class="text-muted smaller">Referral rewards included</p>
-                <div class="d-lg-flex align-items-center text-center mt-5">
-                  <span class="text-muted smaller pr-2"
-                    >You should have 1-2 TRX for the transaction fee</span
-                  >
-                  <button
-                    class="btn btn-danger-second text-uppercase mt-4 mb-sm-4 btn-sm ml-auto"
-                  >
-                    Withdraw
-                  </button>
-                </div>
-              </div>
-            </statistics>
-          </div>
 
-          <div class="col-lg-7">
-            <statistics
-              icon="user"
-              title="referral program"
-              class="transformer-card"
-            >
-              <div
-                class="card-header rounded-0 border-bottom d-flex justify-content-between"
-              >
-                <p class="mb-0 small">Your referral link:</p>
-                <p class="mb-0 small"><u>TAKAT...yEakW</u></p>
-              </div>
-              <div class="card-body">
-                <table class="table table-noborder mb-4">
-                  <tbody>
-                    <tr>
-                      <td class="">
-                        1 Referral
-                        <span class="smaller text-muted ml-2"
-                          >5% Referral rewards</span
-                        >
-                      </td>
-                      <td class="font-weight-bold">0</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        2 Referral
-                        <span class="smaller text-muted ml-2"
-                          >5% Referral rewards</span
-                        >
-                      </td>
-                      <td class="font-weight-bold">0</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        3 Referral
-                        <span class="smaller text-muted ml-2"
-                          >5% Referral rewards</span
-                        >
-                      </td>
-                      <td class="font-weight-bold">0</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <div
-                  class="d-flex justify-content-between flex-sm-row total-ref"
-                >
-                  <p>Total referral rewards payout:</p>
-                  <p>000.0 TRX</p>
-                </div>
-              </div>
-            </statistics>
-          </div>
-        </div>
-      </div>
-    </section>
+    <transformer />
 
     <faq-section />
 
@@ -572,9 +485,8 @@ import GlobalStats from "~/components/GlobalStats";
 import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
 
-import Statistics from "~/components/Statistics";
-
 import FaqSection from "@/components/FaqSection";
+import Transformer from "@/components/Transformer";
 
 const MINUTE = 60;
 const HOUR = MINUTE * 60;
@@ -631,8 +543,7 @@ export default {
     ICountUp,
     Planets,
     FaqSection,
-
-    Statistics,
+    Transformer,
   },
   data() {
     return {
