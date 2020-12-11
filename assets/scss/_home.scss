@@ -464,14 +464,18 @@
   }
 }
 .transformer {
-  padding: 0px 0 560px;
+  padding: 0 0 455px;
   margin-bottom: 80px;
   background-image: url("~assets/images/net-horizontal.png"),
     url("~assets/images/smoke-1.png"), url("~assets/images/second-hero.png");
-  background-size: 65%;
-  background-position: 0px, 16px 79%, right 100%;
+  background-size: auto, 125%, 100%;
+  background-position: 0px, right 105%, 25px 122%;
   background-repeat: no-repeat, no-repeat, no-repeat;
-  @media (min-width: 992px) {
+  @media (min-width: 321px) {
+    padding: 0px 0 570px;
+  }
+
+  @media (min-width: 576px) {
     background-size: auto;
     background-position: right bottom, right top, right top;
   }
@@ -537,7 +541,7 @@
   }
   &-button {
     @media (max-width: 992px) {
-     margin-top: 32px;
+      margin-top: 32px;
     }
   }
 }
