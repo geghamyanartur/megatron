@@ -53,9 +53,11 @@
               class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__fadeInUp"
             >
               <p class="top-block-border-title">Total WITHDRAWALS</p>
-              <div class="top-block-border fourth p-0">
-                <div class="total-wtd">7 689 219 TRX</div>
-                <div class="total-wtd">7 689 219 MTR</div>
+              <div class="top-block-border fourth">
+                7 689 219 TRX <br />
+                7 689 219 MTR
+                <!-- <div class="total-wtd">7 689 219 TRX</div> -->
+                <!-- <div class="total-wtd">7 689 219 MTR</div> -->
               </div>
             </div>
           </div>
@@ -940,11 +942,11 @@ export default {
   display: block;
 }
 
-.total-wtd {
-  font-size: 30px;
-  @media (min-width: 576px) {
-    font-size: 36px;
-  }
-  line-height: 143%;
-}
+// .total-wtd {
+//   font-size: 30px;
+//   @media (min-width: 576px) {
+//     font-size: 36px;
+//   }
+//   line-height: 143%;
+// }
 </style>
