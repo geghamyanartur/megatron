@@ -31,7 +31,7 @@
           </div>
           <div class="top-block-content">
             <div
-              class="mt-lg-0 px-0 px-lg-auto col order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
+              class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
             >
               <p class="top-block-border-title">Until Reward Distribution</p>
               <div class="top-block-border second">
@@ -51,7 +51,7 @@
               <!-- <div class="top-block-border second">Hours Mins Secs</div> -->
             </div>
             <div
-              class="mt-lg-4 px-0 px-lg-auto mt-5 col order-lg-2 order-1 animate__animated animate__fadeInUp"
+              class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__fadeInUp"
             >
               <p class="top-block-border-title">Total WITHDRAWALS</p>
               <div class="top-block-border fourth">7 689 219 TRX</div>
