@@ -76,9 +76,9 @@
                   </tr>
                 </tbody>
               </table>
-              <div class="d-flex justify-content-between flex-sm-row total-ref">
-                <p>Total referral rewards payout:</p>
-                <p>000.0 TRX</p>
+              <div class="d-flex justify-content-between flex-sm-row">
+                <p class="small">Total referral rewards payout:</p>
+                <p class="small">000.0 TRX</p>
               </div>
             </div>
           </statistics>
@@ -99,7 +99,5 @@ export default {
 </script>
 
 <style>
-.total-ref {
-  font-size: 14px;
-}
+
 </style>
