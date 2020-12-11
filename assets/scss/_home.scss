@@ -16,7 +16,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  @media (min-width: 992px) {
+  @include media-breakpoint-up(lg) {
     background-size: contain;
     background-size: auto;
     min-height: 900px;
@@ -37,7 +37,7 @@
     z-index: -1;
     animation-delay: 0.3s;
     animation-duration: 1.5s;
-    @media (min-width: 576px) {
+    @include media-breakpoint-up(sm) {
       position: absolute;
       top: 0;
       bottom: 0;
@@ -53,7 +53,7 @@
 
   &-section {
     overflow: hidden;
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
       background-image: url("~assets/images/net-horizontal.png");
       background-repeat: no-repeat;
       background-position: 93% 90%;
@@ -64,7 +64,7 @@
     font-family: "Mont Demo";
     display: flex;
     flex-direction: column;
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
     }
     // &:first-child {
     //   @media (min-width: 992px) {
@@ -82,8 +82,8 @@
     line-height: 159.1%;
     text-align: center;
     background: #08071a;
-
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
+      background: none;
       min-width: 290px;
       font-size: 36px;
     }
@@ -100,7 +100,7 @@
       // }
     }
     &:before {
-      @media (min-width: 992px) {
+      @include media-breakpoint-up(lg) {
         position: absolute;
         content: "";
         top: 100%;
@@ -128,7 +128,7 @@
     }
     &.second {
       padding: 0px;
-      @media (min-width: 576px) {
+      @include media-breakpoint-up(sm) {
         padding: 0;
       }
 
@@ -138,7 +138,7 @@
         padding: 5px 27px;
         font-size: 36px;
         display: block;
-        @media (min-width: 576px) {
+        @include media-breakpoint-up(sm) {
           font-size: 42px;
         }
         &:after,
@@ -192,7 +192,7 @@
     }
     &.first,
     &.second {
-      @media (min-width: 992px) {
+      @include media-breakpoint-up(lg) {
         margin-bottom: 385px;
       }
     }
@@ -248,7 +248,7 @@
       text-transform: uppercase;
       letter-spacing: 0.12em;
       font-weight: 700;
-      @media (min-width: 992px) {
+      @include media-breakpoint-up(lg) {
         font-size: 18px;
         line-height: 23px;
         letter-spacing: 0.12em;
@@ -266,7 +266,7 @@
     color: rgba(173, 182, 204, 0.7);
     margin: 20px 0 50px;
     letter-spacing: 0.455002px;
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
       line-height: 26px;
       letter-spacing: 0.6px;
       color: rgba(173, 182, 204, 0.7);
@@ -279,7 +279,7 @@
     font-size: 36px;
     color: #9ca4ba;
     line-height: 44px;
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
       font-weight: 900;
       font-size: 42px;
       color: #9ca4ba;
@@ -289,7 +289,7 @@
 }
 .planet-block {
   background: none;
-  @media (min-width: 992px) {
+  @include media-breakpoint-up(lg) {
     background-image: url("~assets/images/frame.png"),
       url("~assets/images/net-vertical.png");
     background-repeat: no-repeat;
@@ -343,7 +343,7 @@
       right: 0;
       width: 100%;
       height: 1px;
-      @media (min-width: 992px) {
+      @include media-breakpoint-up(lg) {
         bottom: 15px;
         left: -60px;
         right: auto;
@@ -371,7 +371,7 @@
   background-size: 57%, auto, 570px;
   background-position: -35px 0, left top, calc(100% - 35px) 61%;
   background-repeat: no-repeat, no-repeat, no-repeat;
-  @media (min-width: 992px) {
+  @include media-breakpoint-up(lg) {
     background-size: auto, auto, 570px;
     background-position: 5% 200px, left top, calc(100% - 35px) 61%;
   }
@@ -395,7 +395,7 @@
     background-repeat: no-repeat, repeat-x, repeat-y;
     transform: skew(35deg);
   }
-  @media (min-width: 992px) {
+  @include media-breakpoint-up(lg) {
     padding-top: 320px;
   }
   &-title {
@@ -405,7 +405,7 @@
     margin-bottom: 45px;
     font-family: "Montserrat";
     font-weight: bold;
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
       font-weight: 700;
       font-size: 24px;
       line-height: 29px;
@@ -431,7 +431,7 @@
     justify-content: space-between;
     font-family: "Montserrat";
     color: #adb6cc;
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
       display: flex;
       justify-content: space-between;
       font-size: 18px;
@@ -471,11 +471,11 @@
   background-size: auto, 125%, 100%;
   background-position: 0px, right 105%, 25px 122%;
   background-repeat: no-repeat, no-repeat, no-repeat;
-  @media (min-width: 576px) {
+  @include media-breakpoint-up(sm) {
     padding: 0px 0 320px;
   }
 
-  @media (min-width: 576px) {
+  @include media-breakpoint-up(sm) {
     background-size: auto;
     background-position: right bottom, right top, right top;
   }
@@ -485,13 +485,13 @@
     .card-header {
       border-color: #464a5a !important;
     }
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
       margin-left: 60px;
     }
     &-first {
       position: relative;
       &:before {
-        @media (min-width: 1200px) {
+        @include media-breakpoint-up(xl) {
           content: "";
           position: absolute;
           top: calc(50% - 60px);
@@ -524,7 +524,7 @@
     line-height: 39px;
     font-family: "Montserrat";
     font-weight: bold;
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
       margin-bottom: 35px;
       font-size: 32px;
       line-height: 39px;
@@ -534,13 +534,13 @@
   }
 }
 .input-group {
-  @media (max-width: 992px) {
+  @include media-breakpoint-down(md) {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   &-button {
-    @media (max-width: 992px) {
+    @include media-breakpoint-down(md) {
       margin-top: 32px;
     }
   }
