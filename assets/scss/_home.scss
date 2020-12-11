@@ -464,7 +464,7 @@
   }
 }
 .transformer {
-  padding: 0px 0 560px;
+  padding: 0px 0 430px;
   margin-bottom: 80px;
   background-image: url("~assets/images/net-horizontal.png"),
     url("~assets/images/smoke-1.png"), url("~assets/images/second-hero.png");
@@ -472,6 +472,7 @@
   background-position: 0px, 16px 79%, right 100%;
   background-repeat: no-repeat, no-repeat, no-repeat;
   @media (min-width: 992px) {
+    padding: 0px 0 320px;
     background-size: auto;
     background-position: right bottom, right top, right top;
   }
@@ -537,7 +538,7 @@
   }
   &-button {
     @media (max-width: 992px) {
-     margin-top: 32px;
+      margin-top: 32px;
     }
   }
 }

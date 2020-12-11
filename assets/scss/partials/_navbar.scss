@@ -12,7 +12,7 @@ header .navbar {
   &-nav {
     text-align: center;
     justify-content: center;
-    margin-bottom: 63px;
+    margin-bottom: 40px;
     @media (min-width: 992px) {
       margin: auto;
     }
@@ -54,9 +54,11 @@ header .navbar {
   }
 
   &-collapse {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: start !important;
     position: fixed;
-    left: 110%;
+    left: 117%;
     right: 0;
     top: 60px;
     bottom: 0;
@@ -67,6 +69,7 @@ header .navbar {
       url("~assets/images/stars.png");
     background-size: cover;
     @media (min-width: 992px) {
+      flex-direction: row;
       position: static;
       background-image: none;
     }

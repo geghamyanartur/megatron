@@ -58,11 +58,19 @@ body {
   background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
 }
 .small {
-  font-size: 14px !important;
+  font-size: 12px !important;
   font-family: "Montserrat";
-  &er {
-    font-size: 12px !important;
+  @media (min-width: 576px) {
+    font-size: 14px !important;
     font-family: "Montserrat";
+  }
+  &er {
+    font-size: 10px !important;
+    font-family: "Montserrat";
+    @media (min-width: 576px) {
+      font-size: 12px !important;
+      font-family: "Montserrat";
+    }
   }
 }
 // .navbar {
@@ -127,6 +135,15 @@ body {
     border-radius: 3px;
     padding: 16px;
     font-size: 14px;
+  }
+
+  &-unlock-wallet {
+    padding: 11px 30px;
+    @media (max-width: 992px) {
+      padding: 17px 26px 16px 30px;
+      font-size: 17px;
+      text-transform: uppercase;
+    }
   }
 
   &-rounded {
@@ -296,7 +313,7 @@ body {
     border: 0;
     height: auto;
     width: 50% !important;
-   }
+  }
   &,
   &-secondary {
     &,
@@ -404,11 +421,11 @@ body {
   }
 
   .btn {
-    padding-top: 0;
-    padding-bottom: 0;
-    border-left: 1px solid $primary;
-    @media (max-width: 992px) {
-      display: none;
+    border: none;
+    @media (min-width: 992px) {
+      padding-top: 0;
+      padding-bottom: 0;
+      border-left: 1px solid $primary;
     }
   }
 }
@@ -514,5 +531,26 @@ body {
 
   &-mont {
     font-family: "Mont Demo";
+  }
+}
+.crop {
+  width: 100px;
+  font-size: 16px;
+  margin-bottom: 75px;
+  padding-left: 5px;
+
+  @media (min-width: 992px) {
+    white-space: nowrap;
+    width: 30px;
+    border: 1px solid #000000;
+    overflow: hidden;
+    margin-bottom: 0;
+
+    //   &::first-line{
+    //     white-space: nowrap;
+    //     width: 38px;
+    //     border: 1px solid #000000;
+    //     overflow: hidden;
+    // }
   }
 }

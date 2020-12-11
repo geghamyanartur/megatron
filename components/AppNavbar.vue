@@ -28,31 +28,10 @@
             <li class="nav-item">
               <a class="nav-link navbar-text" href="#">Contract</a>
             </li>
-            <!-- <li>
-              <div class="dropdown">
-                <button
-                  id="dropdownMenuButton"
-                  class="btn text-primary dropdown-toggle ml-lg-4"
-                  type="button"
-                  data-toggle="dropdown"
-                  aria-haspopup="true"
-                  aria-expanded="false"
-                  @click="isDropdownActive = !isDropdownActive"
-                >
-                  EN
-                </button>
-                <div
-                  class="dropdown-menu shadow-primary"
-                  :class="{ show: isDropdownActive }"
-                  aria-labelledby="dropdownMenuButton"
-                >
-                  <a class="dropdown-item" href="#">Ru</a>
-                  <a class="dropdown-item" href="#">Arm</a>
-                </div>
-              </div>
-            </li> -->
           </ul>
-          <div class="animate__animated animate__fadeInRight">
+          <div
+            class="animate__animated animate__fadeInRight order-2 order-lg-1"
+          >
             <p v-if="address" class="text-gradient-warning-border mb-0">
               <small>
                 {{ address.slice(0, 6) }}....{{
@@ -62,51 +41,52 @@
             </p>
             <button
               v-else
-              class="btn btn-danger-second px-4 py-2 rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
+              class="btn btn-danger-second btn-unlock-wallet rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
               type="button"
               @click="$nuxt.$emit('openPopup')"
             >
               Unlock Wallet
             </button>
           </div>
-        </div>
-        <div
-          class="d-flex align-items-center animate__animated animate__fadeInRight"
-        >
-          <div class="dropdown">
-            <button
-              id="dropdownMenuButton"
-              class="btn text-primary dropdown-toggle ml-lg-4"
-              type="button"
-              data-toggle="dropdown"
-              aria-haspopup="true"
-              aria-expanded="false"
-              @click="isDropdownActive = !isDropdownActive"
-            >
-              EN
-            </button>
-            <div
-              class="dropdown-menu shadow-primary"
-              :class="{ show: isDropdownActive }"
-              aria-labelledby="dropdownMenuButton"
-            >
-              <a class="dropdown-item" href="#">Ru</a>
-              <a class="dropdown-item" href="#">Arm</a>
+
+          <div
+            class="d-flex justify-content-center order-lg-2 order-1 animate__animated animate__fadeInRight"
+          >
+            <div class="dropdown">
+              <button
+                id="dropdownMenuButton"
+                class="btn text-primary crop dropdown-toggle ml-lg-4"
+                type="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+                @click="isDropdownActive = !isDropdownActive"
+              >
+                ENGLISH
+              </button>
+              <div
+                class="dropdown-menu shadow-primary"
+                :class="{ show: isDropdownActive }"
+                aria-labelledby="dropdownMenuButton"
+              >
+                <a class="dropdown-item" href="#">Ru</a>
+                <a class="dropdown-item" href="#">Arm</a>
+              </div>
             </div>
           </div>
-          <button
-            class="navbar-toggler"
-            :class="{ 'navbar-toggler-active': isNavbarOpen }"
-            type="button"
-            data-toggle="collapse"
-            data-target="#collapsibleNavbar"
-            @click="isNavbarOpen = !isNavbarOpen"
-          >
-            <span class="navbar-toggler-icon"></span>
-            <span class="navbar-toggler-icon"></span>
-            <span class="navbar-toggler-icon"></span>
-          </button>
         </div>
+        <button
+          class="navbar-toggler"
+          :class="{ 'navbar-toggler-active': isNavbarOpen }"
+          type="button"
+          data-toggle="collapse"
+          data-target="#collapsibleNavbar"
+          @click="isNavbarOpen = !isNavbarOpen"
+        >
+          <span class="navbar-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
+        </button>
         <!-- <ul class="ml-auto navbar-nav ml-auto">
           <li v-if="address" class="nav-item dropdown text-white">
             <a href="#" class="nav-link m-0 p-0">
