@@ -93,6 +93,7 @@
 
   &-container {
     position: relative;
+    display: inline-block;
     &:hover {
       & .tooltip {
         visibility: visible; 
