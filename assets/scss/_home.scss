@@ -233,6 +233,10 @@
         background-position: top, bottom, 15px;
         background-size: auto, 25px 1px, 1px 24px;
         background-repeat: no-repeat, repeat-x, repeat-y;
+        @media (min-width: 992px) and (max-width: 1200px){
+          width: 144px;
+          
+        }
       }
     }
 
