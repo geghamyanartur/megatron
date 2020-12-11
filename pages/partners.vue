@@ -4,12 +4,12 @@
       <div class="row">
         <div class="col-lg-6">
           <statistics icon="add-user" title="Your referral">
-            <div class="text-center p-4 small">       
+            <div class="text-center p-4 small">
               <u v-if="address">
                 {{ address.slice(0, 20) }}....{{
                   address.slice(-115, address.length)
                 }}
-              </u>         
+              </u>
               <button
                 v-else
                 class="btn btn-danger-second px-4 py-2 rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
@@ -20,21 +20,27 @@
               </button>
             </div>
           </statistics>
-       
+
           <statistics v-if="address" icon="ticket" title="Your referral link">
-             <div class="d-sm-flex text-center align-items-center p-4">
-               <p class="mb-sm-0 pr-2 small">
-                 <u>
+              <input
+                class="tron-link position-absolute"
+                style="opacity: 0"
+                type="text"
+                :value="address.slice(0, 30)"
+              />
+            <div class="d-sm-flex text-center align-items-center p-4">
+              <p class="mb-sm-0 pr-2 small">
+                <u>
                   {{ address.slice(0, 30) }}
-                 </u>
-                </p>
-                <button 
-                  class="btn btn-outline-danger ml-auto px-4 py-1 text-uppercase smaller font-weight-bold"
-                  @click="copyLink"
-                  >
-                  copy
-                </button>
-             </div>
+                </u>
+              </p>
+              <button title="Copy Link"
+                class="btn btn-outline-danger ml-auto px-4 py-1 text-uppercase smaller copy-btn font-weight-bold"
+                @click="copyLink"
+              >
+                copy
+              </button>
+            </div>
           </statistics>
           <statistics icon="users" title="direct partners">
             <div class="table-responsive">
@@ -42,22 +48,16 @@
                 <tbody>
                   <tr>
                     <td>
-                      <span class="pl-3">
-                        #1
-                      </span>
+                      <span class="pl-3"> #1 </span>
                     </td>
                     <td>
                       <span class="text-uppercase text-gradient-warning-border">
                         address
                       </span>
                     </td>
-                    <td class="text-uppercase font-weight-bold">
-                      invested
-                    </td>
+                    <td class="text-uppercase font-weight-bold">invested</td>
                     <td class="text-uppercase small">
-                      <span class="pr-3">
-                        28/10/2020, 14:78
-                      </span>
+                      <span class="pr-3"> 28/10/2020, 14:78 </span>
                     </td>
                   </tr>
                 </tbody>
@@ -77,16 +77,16 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="(n, index) in 14" :key="index" class="text-align-center">
-                    <td class="font-weight-bold text-center">
-                      #{{ n }}
-                    </td>
+                  <tr
+                    v-for="(n, index) in 14"
+                    :key="index"
+                    class="text-align-center"
+                  >
+                    <td class="font-weight-bold text-center">#{{ n }}</td>
                     <td class="text-uppercase font-weight-bold text-center">
                       0 trx
                     </td>
-                    <td class="text-uppercase text-center">
-                      0 trx
-                    </td>
+                    <td class="text-uppercase text-center">0 trx</td>
                   </tr>
                 </tbody>
               </table>
@@ -100,9 +100,9 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import Statistics from "~/components/Statistics";
-  import pluton from '@/assets/images/pluton.png';
-  import earth from '@/assets/images/earth.png';
-  import neptun from '@/assets/images/neptun.png';
+import pluton from "@/assets/images/pluton.png";
+import earth from "@/assets/images/earth.png";
+import neptun from "@/assets/images/neptun.png";
 
 export default {
   components: {
@@ -113,43 +113,52 @@ export default {
       address: "auth/address",
     }),
   },
-  methods : {
-    
+  methods: {
     copyLink() {
-      alert('Coming soon')
-    }
+      let testingCodeToCopy = document.querySelector(".tron-link");
+      testingCodeToCopy.select();
+
+      try {
+        var successful = document.execCommand("copy");
+        var msg = successful ? "successful" : "unsuccessful";
+        document.getElementsByClassName('copy-btn')[0].setAttribute('title', 'Copied')
+
+      } catch (err) {
+        alert("Oops, unable to copy");
+      }
+    },
   },
   data() {
     return {
       planets: [
-          {
-            img: 'mars',
-            investment: '20 TRX',
-            percent: '8.7',
-            firstDate : '28/10/2020',
-            withdrawal: '0 TRX',
-            lastDate : '02/12/2020',
-            planetClass: '',
-          },
-            {
-              img: 'earth',
-              investment: '20 TRX',
-              percent: '7.7',
-              firstDate : '28/10/2020',
-              withdrawal: '0 TRX',
-              lastDate : '02/12/2020',
-              planetClass: 'ovaled',
-            },
-          {
-            img: 'pluton',
-            investment: '20 TRX',
-            percent: '7.7',
-            firstDate : '28/10/2020',
-            withdrawal: '0 TRX',
-            lastDate : '02/12/2020',
-            planetClass: '',
-          },
-        ],
+        {
+          img: "mars",
+          investment: "20 TRX",
+          percent: "8.7",
+          firstDate: "28/10/2020",
+          withdrawal: "0 TRX",
+          lastDate: "02/12/2020",
+          planetClass: "",
+        },
+        {
+          img: "earth",
+          investment: "20 TRX",
+          percent: "7.7",
+          firstDate: "28/10/2020",
+          withdrawal: "0 TRX",
+          lastDate: "02/12/2020",
+          planetClass: "ovaled",
+        },
+        {
+          img: "pluton",
+          investment: "20 TRX",
+          percent: "7.7",
+          firstDate: "28/10/2020",
+          withdrawal: "0 TRX",
+          lastDate: "02/12/2020",
+          planetClass: "",
+        },
+      ],
     };
   },
 };
