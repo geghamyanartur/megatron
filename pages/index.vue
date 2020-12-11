@@ -4,8 +4,7 @@
       <div class="container">
         <div class="text-center">
           <h1 class="top-block-title animate__animated animate__fadeInUp">
-            Get <span class="text-gradient-warning"> 5.7% - 9.7% </span> per
-            day!
+            Get <span class="text-gradient-warning"> 2% - 4% </span> per day!
           </h1>
           <p class="top-block-text animate__animated animate__fadeInUp">
             Decentralized & Secure Smart Contract Fund.
@@ -20,7 +19,7 @@
           <div class="top-block-content">
             <div class="mt-5 order-1 animate__animated animate__fadeInUp">
               <p class="top-block-border-title">Total invested</p>
-              <div class="top-block-border first">1 219 689 219 TRX</div>
+              <div class="top-block-border first">1 219 689 219 MTR</div>
             </div>
             <div
               class="mt-lg-0 order-2 mt-5 animate__animated animate__fadeInUp"
@@ -54,7 +53,10 @@
               class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__fadeInUp"
             >
               <p class="top-block-border-title">Total WITHDRAWALS</p>
-              <div class="top-block-border fourth">7 689 219 TRX</div>
+              <div class="top-block-border fourth p-0">
+                <div class="total-wtd">7 689 219 TRX</div>
+                <div class="total-wtd">7 689 219 MTR</div>
+              </div>
             </div>
           </div>
           <img
@@ -130,11 +132,11 @@
                   <h4 class="hero-block-title">MY INVESTMENTS</h4>
                   <div class="hero-block-text-content">
                     <p>My total investment:</p>
-                    <p>000.0 TRX</p>
+                    <p>000.0 MTR</p>
                   </div>
                   <div class="hero-block-text-content mb-md-5">
                     <p>Total dividends so far:</p>
-                    <p>000.0 TRX</p>
+                    <p>000.0 MTR</p>
                   </div>
                 </div>
               </div>
@@ -936,5 +938,13 @@ export default {
 
 .visible {
   display: block;
+}
+
+.total-wtd {
+  font-size: 30px;
+  @media (min-width: 576px) {
+    font-size: 36px;
+  }
+  line-height: 143%;
 }
 </style>

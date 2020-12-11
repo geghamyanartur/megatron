@@ -20,7 +20,7 @@
               <p class="text-muted smaller">Referral rewards included</p>
               <div class="d-lg-flex align-items-center text-center mt-5">
                 <span class="text-muted smaller pr-2"
-                  >You should have 1-2 TRX for the transaction fee</span
+                  >You should have 1-2 MTR for the transaction fee</span
                 >
                 <button
                   class="btn btn-danger-second text-uppercase mt-4 mb-sm-4 btn-sm ml-auto"
@@ -98,6 +98,4 @@ export default {
 };
 </script>
 
-<style>
-
-</style>
+<style></style>

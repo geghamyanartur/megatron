@@ -19,7 +19,7 @@
                   </tr>
                   <tr>
                     <td class="text-uppercase">invested</td>
-                    <td>1900 TRX</td>
+                    <td>1900 MTR</td>
                   </tr>
                   <tr>
                     <td class="text-uppercase">Passive income</td>
@@ -31,7 +31,7 @@
                   </tr>
                   <tr>
                     <td class="text-uppercase">Withdrawn</td>
-                    <td>1187.4 TRX / 5700 TRX</td>
+                    <td>1187.4 TRX / 5700 MTR</td>
                   </tr>
                 </tbody>
               </table>
@@ -148,28 +148,28 @@ export default {
       planets: [
         {
           img: "mars",
-          investment: "20 TRX",
-          percent: "8.7",
+          investment: "20 MTR",
+          percent: "2",
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX",
+          withdrawal: "0 TRX / 0 MTR",
           lastDate: "02/12/2020",
           planetClass: "",
         },
         {
           img: "earth",
-          investment: "20 TRX",
-          percent: "7.7",
+          investment: "20 MTR",
+          percent: "4",
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX",
+          withdrawal: "0 TRX / 0 MTR",
           lastDate: "02/12/2020",
           planetClass: "ovaled",
         },
         {
           img: "pluton",
-          investment: "20 TRX",
-          percent: "7.7",
+          investment: "20 MTR",
+          percent: "3.5",
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX",
+          withdrawal: "0 TRX / 0 MTR",
           lastDate: "02/12/2020",
           planetClass: "",
         },
