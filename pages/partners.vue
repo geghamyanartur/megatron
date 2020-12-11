@@ -28,18 +28,21 @@
                 type="text"
                 :value="address.slice(0, 30)"
               />
-            <div class="d-sm-flex text-center align-items-center p-4">
+            <div class="d-sm-flex text-center align-items-center  p-4">
               <p class="mb-sm-0 pr-2 small">
                 <u>
                   {{ address.slice(0, 30) }}
                 </u>
               </p>
-              <button title="Copy Link"
-                class="btn btn-outline-danger ml-auto px-4 py-1 text-uppercase smaller copy-btn font-weight-bold"
-                @click="copyLink"
-              >
-                copy
-              </button>
+              <div class="tooltip-container ml-auto">
+                <button
+                  class="btn btn-outline-danger px-4 py-1 text-uppercase smaller copy-btn font-weight-bold"
+                  @click="copyLink"
+                >
+                  copy
+                </button>
+                <span class="tooltip tron-tooltip" v-html="tooltipText">Copy</span>
+              </div>
             </div>
           </statistics>
           <statistics icon="users" title="direct partners">
@@ -115,13 +118,13 @@ export default {
   },
   methods: {
     copyLink() {
-      let testingCodeToCopy = document.querySelector(".tron-link");
-      testingCodeToCopy.select();
+      let textToCopy = document.querySelector(".tron-link");
+      textToCopy.select();
 
       try {
         var successful = document.execCommand("copy");
         var msg = successful ? "successful" : "unsuccessful";
-        document.getElementsByClassName('copy-btn')[0].setAttribute('title', 'Copied')
+        this.tooltipText='Copied';
 
       } catch (err) {
         alert("Oops, unable to copy");
@@ -130,6 +133,7 @@ export default {
   },
   data() {
     return {
+      tooltipText: 'copy',
       planets: [
         {
           img: "mars",
