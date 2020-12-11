@@ -83,6 +83,7 @@ header .navbar {
     position: relative;
     outline: 0 !important;
     width: 25px;
+    height: 25px;
     padding: 0;
     &-icon {
       background: #757a8e;
@@ -92,21 +93,23 @@ header .navbar {
       display: block;
       transition: 0.2s;
     }
-    &-active .navbar-toggler-icon {
-      &:first-child {
-        position: absolute;
-        top: -7px;
-        transform: rotate(45deg);
-      }
-      &:last-child {
-        position: absolute;
-        top: -7px;
-        transform: rotate(-45deg);
-      }
-      &:nth-child(2) {
-        display: none;
+    &-active {
+      & .navbar-toggler-icon {
+        &:first-child,
+        &:last-child {
+          position: absolute;
+          top: 7px;
+          transform: rotate(45deg);
+        }
+        &:last-child {
+          transform: rotate(-45deg);
+        }
+        &:nth-child(2) {
+          display: none;
+        }
       }
     }
+
   }
 }
 
