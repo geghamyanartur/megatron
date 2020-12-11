@@ -98,4 +98,8 @@ export default {
 };
 </script>
 
-<style></style>
+<style>
+.total-ref {
+  font-size: 14px;
+}
+</style>

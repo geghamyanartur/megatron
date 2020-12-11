@@ -938,7 +938,4 @@ export default {
   display: block;
 }
 
-.total-ref {
-  font-size: 14px;
-}
 </style>

@@ -28,6 +28,29 @@
             <li class="nav-item">
               <a class="nav-link navbar-text" href="#">Contract</a>
             </li>
+            <!-- <li>
+              <div class="dropdown">
+                <button
+                  id="dropdownMenuButton"
+                  class="btn text-primary dropdown-toggle ml-lg-4"
+                  type="button"
+                  data-toggle="dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  @click="isDropdownActive = !isDropdownActive"
+                >
+                  EN
+                </button>
+                <div
+                  class="dropdown-menu shadow-primary"
+                  :class="{ show: isDropdownActive }"
+                  aria-labelledby="dropdownMenuButton"
+                >
+                  <a class="dropdown-item" href="#">Ru</a>
+                  <a class="dropdown-item" href="#">Arm</a>
+                </div>
+              </div>
+            </li> -->
           </ul>
           <div class="animate__animated animate__fadeInRight">
             <p v-if="address" class="text-gradient-warning-border mb-0">
