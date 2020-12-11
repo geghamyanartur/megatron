@@ -55,14 +55,14 @@
             <div class="dropdown">
               <button
                 id="dropdownMenuButton"
-                class="btn text-primary crop dropdown-toggle ml-lg-4"
+                class="btn text-primary dropdown-toggle ml-lg-4"
                 type="button"
                 data-toggle="dropdown"
                 aria-haspopup="true"
                 aria-expanded="false"
                 @click="isDropdownActive = !isDropdownActive"
               >
-                ENGLISH
+                <span class="crop">ENGLISH</span>
               </button>
               <div
                 class="dropdown-menu shadow-primary"
