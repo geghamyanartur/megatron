@@ -133,7 +133,7 @@
                     <p>000.0TRX</p>
                   </div>
                   <div class="hero-block-text-content mb-md-5">
-                    <p>Total dividents so far:</p>
+                    <p>Total dividends so far:</p>
                     <p>000.0TRX</p>
                   </div>
                 </div>
