@@ -19,7 +19,7 @@
               </div>
               <p class="text-muted smaller">Referral rewards included</p>
               <div class="d-lg-flex align-items-center text-center mt-5">
-                <span class="text-muted smaller pr-2"
+                <span class="text-muted smaller"
                   >You should have 1-2 MTR for the transaction fee</span
                 >
                 <button
