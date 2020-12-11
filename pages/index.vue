@@ -130,11 +130,11 @@
                   <h4 class="hero-block-title">MY INVESTMENTS</h4>
                   <div class="hero-block-text-content">
                     <p>My total investment:</p>
-                    <p>000.0TRX</p>
+                    <p>000.0 TRX</p>
                   </div>
                   <div class="hero-block-text-content mb-md-5">
                     <p>Total dividends so far:</p>
-                    <p>000.0TRX</p>
+                    <p>000.0 TRX</p>
                   </div>
                 </div>
               </div>
