@@ -81,7 +81,7 @@
           type="button"
           data-toggle="collapse"
           data-target="#collapsibleNavbar"
-          @click="isNavbarOpen = !isNavbarOpen"
+          @click="handleNavBar"
         >
           <span class="navbar-toggler-icon"></span>
           <span class="navbar-toggler-icon"></span>
