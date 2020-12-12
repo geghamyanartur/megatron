@@ -11,11 +11,11 @@
             <div class="p-4">
               <div class="mb-4 d-flex justify-content-between">
                 <span>Referral rewards:</span>
-                <span>000.0 TRX</span>
+                <span>0.000 TRX / 0.000 MTR</span>
               </div>
               <div class="d-flex justify-content-between">
                 <span>Withdrawable:</span>
-                <span>0.000000 TRX</span>
+                <span>0.000 TRX / 0.000 MTR</span>
               </div>
               <p class="text-muted smaller">Referral rewards included</p>
               <div class="d-lg-flex align-items-center text-center mt-5">
@@ -78,7 +78,7 @@
               </table>
               <div class="d-flex justify-content-between flex-sm-row">
                 <p class="small">Total referral rewards payout:</p>
-                <p class="small">000.0 TRX</p>
+                <p class="small">0.000 TRX / 0.000 MTR</p>
               </div>
             </div>
           </statistics>
