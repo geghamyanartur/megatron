@@ -30,7 +30,7 @@
             </li>
           </ul>
           <div
-            class="animate__animated animate__fadeInRight order-2 order-lg-1"
+            class="animate__animated animate__fadeInRight btn-unlock-link order-2 order-lg-1"
           >
             <p v-if="address" class="text-gradient-warning-border mb-0">
               <small>
@@ -146,4 +146,6 @@ export default {
   },
 };
 </script>
-<style scoped></style>
+<style scoped>
+
+</style>

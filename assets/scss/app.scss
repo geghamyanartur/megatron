@@ -143,7 +143,12 @@ body {
       padding: 17px 26px 16px 30px;
       font-size: 17px;
       text-transform: uppercase;
-      margin-top: 80px !important;
+    }
+  }
+  &-unlock-link {
+    margin-top: 80px;
+    @include media-breakpoint-up(lg) {
+      margin-top: 0;
     }
   }
 
