@@ -12,6 +12,7 @@
             {{ $t("header.title") }}
           </p>
           <button
+            v-scroll-to="'#investPacks'"
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
           >
             {{ $t("header.button") }}
@@ -81,10 +82,10 @@
     </section>
 
     <section class="planet-block">
-      <div class="container">
+      <div class="container" id="investPacks">
         <div class="row">
           <div class="col-12">
-            <h3 class="title mb-5">{{ $t("title") }}</h3>
+            <h3 class="title mb-md-n5">{{ $t("title") }}</h3>
           </div>
           <div
             v-for="(planet, index) of planets"
