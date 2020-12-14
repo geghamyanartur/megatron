@@ -9,24 +9,41 @@
             class="transformer-card transformer-card-first"
           >
             <div class="p-4">
-              <div class="mb-4 d-flex justify-content-between">
+              <div
+                class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
+              >
                 <span>Referral rewards:</span>
                 <span>0.000 TRX / 0.000 MTR</span>
               </div>
-              <div class="d-flex justify-content-between">
+              <div
+                class="d-flex flex-sm-row flex-column justify-content-between align-items-center"
+              >
                 <span>Withdrawable:</span>
                 <span>0.000 TRX / 0.000 MTR</span>
               </div>
-              <p class="text-muted smaller">Referral rewards included</p>
-              <div class="d-lg-flex align-items-center text-center mt-5">
-                <span class="text-muted smaller"
-                  >You should have 1-2 MTR for the transaction fee</span
-                >
-                <button
-                  class="btn btn-danger-second text-uppercase mt-4 mb-sm-4 btn-sm ml-auto"
-                >
-                  Withdraw
-                </button>
+              <p class="text-muted smaller text-sm-left text-center">
+                Referral rewards included
+              </p>
+              <div class="d-lg-flex text-center mt-5">
+                <p class="text-muted smaller pr-lg-2">
+                  You should have 1-2 MTR for the transaction fee
+                </p>
+                <div class="text-center ml-auto">
+                  <button
+                    class="btn btn-danger-second d-lg-block text-uppercase mb-sm-4 btn-sm ml-auto"
+                  >
+                    Withdraw
+                  </button>
+                  <div>
+                    <nuxt-link 
+                      to="/dashboard" 
+                      class="text-gradient-warning-border"
+                    >
+                      View all
+                    </nuxt-link>
+
+                  </div>
+                </div>
               </div>
             </div>
           </statistics>
@@ -42,7 +59,13 @@
               class="card-header rounded-0 border-bottom d-flex justify-content-between"
             >
               <p class="mb-0 small">Your referral link:</p>
-              <p class="mb-0 small"><u>TAKAT...yEakW</u></p>
+              <p class="mb-0 small">
+                <u
+                  >{{ address.slice(0, 6) }}....{{
+                    address.slice(-4, address.length)
+                  }}</u
+                >
+              </p>
             </div>
             <div class="card-body">
               <table class="table table-noborder mb-4">
@@ -50,9 +73,9 @@
                   <tr>
                     <td class="">
                       1 Referral
-                      <span class="smaller text-muted ml-2"
-                        >5% Referral rewards</span
-                      >
+                      <span class="smaller text-muted ml-2">
+                        5% Referral rewards
+                      </span>
                     </td>
                     <td class="font-weight-bold">0</td>
                   </tr>
@@ -89,13 +112,17 @@
 </template>
 
 <script>
+import { mapGetters, mapActions } from "vuex";
 import Statistics from "~/components/Statistics";
 
 export default {
   components: {
     Statistics,
   },
+  computed: {
+    ...mapGetters({
+      address: "auth/address",
+    }),
+  },
 };
 </script>
-
-<style></style>
