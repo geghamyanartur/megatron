@@ -30,18 +30,17 @@
                 </p>
                 <div class="text-center ml-auto">
                   <button
-                    class="btn btn-danger-second d-lg-block text-uppercase mb-sm-4 btn-sm ml-auto"
+                    class="btn btn-danger-second d-lg-block text-uppercase mb-3 btn-sm ml-auto"
                   >
                     Withdraw
                   </button>
                   <div>
-                    <nuxt-link 
-                      to="/dashboard" 
-                      class="text-gradient-warning-border"
+                    <nuxt-link
+                      to="/dashboard"
+                      class="text-gradient-warning-border text-capitalize"
                     >
                       View all
                     </nuxt-link>
-
                   </div>
                 </div>
               </div>
@@ -99,9 +98,17 @@
                   </tr>
                 </tbody>
               </table>
-              <div class="d-flex justify-content-between flex-sm-row">
+              <div class="d-sm-flex justify-content-between text-center">
                 <p class="small">Total referral rewards payout:</p>
                 <p class="small">0.000 TRX / 0.000 MTR</p>
+              </div>
+              <div class="text-sm-right text-center">
+                <nuxt-link
+                  to="/partners"
+                  class="text-gradient-warning-border text-capitalize"
+                >
+                  View all
+                </nuxt-link>
               </div>
             </div>
           </statistics>
