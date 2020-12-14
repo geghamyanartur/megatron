@@ -243,7 +243,7 @@
                 txid = null;
               "
             >
-              {{ $t("section.ok") }}
+              {{ $t("ok") }}
             </button>
           </div>
         </div>
@@ -350,7 +350,6 @@ export default {
           balance: 25000,
           fromMtr: "MTR –",
           toMtr: "MTR",
-
         },
         {
           shadow: "shadow-primary",
@@ -398,7 +397,6 @@ export default {
           balance: 1000000,
           fromMtr: "MTR –",
           toMtr: "MTR",
-
         },
         {
           shadow: "shadow-danger",
@@ -407,7 +405,7 @@ export default {
           percent: "3.5",
           btnClass: "btn-danger",
           planetClass: "",
-           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
+          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
           poolSupply: (1 * this.toStake).toFixed(2),
           miningBlock: (1 * 10 * this.toStake).toFixed(0),
           tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
@@ -423,7 +421,6 @@ export default {
           balance: 3000000,
           fromMtr: "MTR –",
           toMtr: "MTR",
-
         },
         {
           shadow: "shadow-info",
@@ -448,7 +445,6 @@ export default {
           balance: "",
           fromMtr: "MTR",
           toMtr: "plus above MTR",
-
         },
       ],
       amount: 2000,

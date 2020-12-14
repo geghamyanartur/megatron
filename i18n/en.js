@@ -18,7 +18,7 @@ export default {
 
   title: "investment packs",
   view_all: "VIEW ALL",
-
+  ok: "OK",
   card: {
     investments: "MY INVESTMENTS",
     my_total: "My total investment:",
@@ -35,44 +35,6 @@ export default {
       "MegaTron smart contract set 3 tiers of referral rewards, which are 5%, 2%, and 0.5% respectively. Moreover, the invitee can also get 0.5% of his/her own investment as rewards. The referral rewards are distributed to your balance automatically and you can withdraw at anytime",
   },
 
-  section: {
-    until_reward: "Until Reward Distribution:",
-    distributed: "TRX to be distributed today",
-
-    unclaimed: "Unclaimed income",
-    daily_dividend: "2% Daily Dividend",
-    direct: "Direct Referral Income",
-    level: "Level Matching Bonus",
-    top_investor: "Top Investor Reward",
-    top_sponsor: "Top Sponsor Reward",
-    super_bonus: "Super Bonus",
-
-    next_payout: "Until Next Payout",
-    total: "Total Withdrawable Income:",
-    withdraw: "Withdraw",
-
-    congrats: "Congrats!",
-    paid_out: "You're full paid out.",
-    trx_so_far: "TRX so far",
-    create: "Create new ID to earn another 300% ROI again",
-    referal_link: "Your referal link",
-    copy: "Copy",
-
-    personal_statistics: "Personal Statistics",
-    address: "Address:",
-    invested: "Invested:",
-    withdrawn: "Withdrawn:",
-    your_partner: "Your Partner Stats",
-    direct_partners: "Direct Partners:",
-    total_team: "Total Team Partners:",
-    volume: "Volume of Directs:",
-    view_stats: "View stats",
-
-    join_to_view: "Join to view your stats",
-    join: "Join!",
-    ok: "OK",
-  },
-
   transformer: {
     card: {
       referal_rewards: "Referral rewards:",
@@ -85,11 +47,13 @@ export default {
       ref: "Referral",
       ref_rewards: "Referral rewards",
       payout: "Total referral rewards payout:",
+      view_all: "View All",
     },
   },
 
   partners: {
     copy: "Copy",
+    text: "There are no any direct partners",
     address: "address",
     invested: "invested",
     level: "Level",
@@ -116,19 +80,26 @@ export default {
     withdrawal: "Withdrawal",
   },
 
-  faqSection:{
-    title:'Have a Question?',
-    look_here:'Look Here!',
-    
-    faq:'Faq',
-    // desktop:'How to invest on desktop?',
-    
+  faqSection: {
+    title: "Have a Question?",
+    look_here: "Look Here!",
 
+    faq: "Faq",
+    // desktop:'How to invest on desktop?',
   },
 
-//   planets: {
-//     daily:'Daily ROI',
+  UnlockWallet: {
+    connect: "Connect with your wallet",
+    please: "Please, log in to your TRON wallet to connect with",
+    tron_wallet:
+      "Don't have a TRON wallet yet? Click below to install the  TronLink browser extension for Chrome or Klever app for mobile.",
+  },
 
-//   }
+  //   planets: {
+  //     daily:'Daily ROI',
 
+  //   }
+  footer: {
+    title: "Contact",
+  },
 };

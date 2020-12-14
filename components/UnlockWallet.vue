@@ -6,7 +6,7 @@
           <div class="modal-content">
             <div class="modal-header mb-4 mb-sm-5">
               <h4 class="modal-title text-light m-auto pt-0">
-                Connect with your wallet
+                {{ $t("UnlockWallet.connect") }}
               </h4>
               <button
                 type="button"
@@ -33,11 +33,10 @@
 
             <div class="modal-body">
               <p class="text">
-                Please, log in to your TRON wallet to connect with
+                {{ $t("UnlockWallet.please") }}
                 <a href="#" class="tron-link">Megatron</a>
                 <br />
-                Don't have a TRON wallet yet? Click below to install the
-                TronLink browser extension for Chrome or Klever app for mobile.
+                {{ $t("UnlockWallet.tron_wallet") }}
               </p>
               <div class="d-flex">
                 <a
