@@ -111,15 +111,11 @@
                     <td class="font-weight-bold">
                       {{ planet.percent }}
                     </td>
-                    <td class="text-uppercase">
-                      {{ planet.investment }}
-                    </td>
+                    <td class="text-uppercase">{{ planet.investment }} MTR</td>
                     <td>
                       {{ planet.firstDate }}
                     </td>
-                    <td>
-                      {{ planet.withdrawal }}
-                    </td>
+                    <td>{{ (planet.percent * planet.investment) / 100 }} %</td>
                     <td>
                       {{ planet.lastDate }}
                     </td>
@@ -149,33 +145,35 @@ export default {
       address: "auth/address",
     }),
   },
+  methods: {
+    sum(x, y) {
+      return x + y;
+    },
+  },
   data() {
     return {
       planets: [
         {
           img: "mars",
-          investment: "20 MTR",
-          percent: "2",
+          investment: 20,
+          percent: 2,
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX / 0 MTR",
           lastDate: "02/12/2020",
           planetClass: "",
         },
         {
           img: "earth",
-          investment: "20 MTR",
-          percent: "4",
+          investment: 20,
+          percent: 4,
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX / 0 MTR",
           lastDate: "02/12/2020",
           planetClass: "ovaled",
         },
         {
           img: "pluton",
-          investment: "20 MTR",
-          percent: "3.5",
+          investment: 20,
+          percent: 3.5,
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX / 0 MTR",
           lastDate: "02/12/2020",
           planetClass: "",
         },

@@ -11,11 +11,11 @@
           <p class="top-block-text animate__animated animate__fadeInUp">
             {{ $t("header.title") }}
           </p>
-          <button
+          <!-- <button
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
           >
-            {{ $t("header.button") }}
-          </button>
+            Invest Now!
+          </button> -->
         </div>
         <div class="top-block">
           <div class="top-block-content">
@@ -84,7 +84,14 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <h3 class="title mb-md-n5">{{ $t("title") }}</h3>
+            <h3 class="title mb-5">{{ $t("title") }}</h3>
+            <div class="text-center">
+              <button
+                class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
+              >
+                {{ $t("header.button") }}
+              </button>
+            </div>
           </div>
           <div
             v-for="(planet, index) of planets"
@@ -209,240 +216,6 @@
 
     <faq-section />
 
-    <div class="row d-none">
-      <div class="col-12">
-        <div class="row align-items-center">
-          <div v-if="nextRound && nextRound.endTime" class="col text-center">
-            <h2 class="mb-3">{{ $t("section.until_reward") }}</h2>
-            <countdown
-              :initial-time="nextRound.endTime - Math.floor(Date.now() / 1000)"
-            />
-            <nuxt-link class="mt-3 d-block text-white" to="/dashboard/rewards">
-              <b>{{ (nextRound.pool / 10).toFixed(0) }}</b>{{ $t("section.distributed") }}
-            </nuxt-link>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 col-lg-7 col-xl-8 order-2 order-lg-3">
-        <div
-          v-if="
-            !address ||
-            !player.totalInvestment ||
-            player.incomeLimitLeft ||
-            player.totalWithdrawable
-          "
-          class="card mt-4"
-        >
-          <div class="card-header">{{ $t("section.unclaimed") }}</div>
-          <div class="grid card-body">
-            <div class="grid-col">
-              <div class="card card-body h-100">
-                <b class="card-title">{{ $t("section.daily_dividend") }}</b>
-                <span>
-                  <i-count-up
-                    :delay="3000"
-                    :end-val="Number(player.dailyIncome.toFixed(0))"
-                  />
-                  TRX</span
-                >
-              </div>
-            </div>
-            <div class="grid-col">
-              <div class="card card-body h-100">
-                <b class="card-title">{{ $t("section.direct") }}</b>
-                <span>
-                  <i-count-up
-                    :delay="3000"
-                    :end-val="Number(player.directReferralIncome.toFixed(0))"
-                  />
-                  TRX</span
-                >
-              </div>
-            </div>
-            <div class="grid-col">
-              <div class="card card-body h-100">
-                <b class="card-title">{{ $t("section.level") }}</b>
-                <span>
-                  <i-count-up
-                    :delay="3000"
-                    :end-val="Number(player.roiReferralIncome.toFixed(0))"
-                  />
-                  TRX</span
-                >
-              </div>
-            </div>
-            <div class="grid-col">
-              <div class="card card-body h-100">
-                <b class="card-title">{{ $t("section.top_investor") }}</b>
-                <span>
-                  <i-count-up
-                    :delay="3000"
-                    :end-val="Number(player.investorPoolIncome.toFixed(0))"
-                  />
-                  TRX</span
-                >
-              </div>
-            </div>
-            <div class="grid-col">
-              <div class="card card-body h-100">
-                <b class="card-title">{{ $t("section.top_sponsor") }}</b>
-                <span>
-                  <i-count-up
-                    :delay="3000"
-                    :end-val="Number(player.sponsorPoolIncome.toFixed(0))"
-                  />
-                  TRX</span
-                >
-              </div>
-            </div>
-            <div class="grid-col">
-              <div class="card card-body h-100">
-                <b class="card-title">{{ $t("section.super_bonus") }}</b>
-                <span>
-                  <i-count-up
-                    :delay="3000"
-                    :end-val="Number(player.superIncome.toFixed(0))"
-                  />
-                  TRX</span
-                >
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div v-if="player.totalInvestment" class="col text-center">
-              <countdown plain :initial-time="player.timeLeft" />
-              <p class="mt-2">{{ $t("section.next_payout") }}</p>
-            </div>
-            <div class="col col-auto ml-auto">
-              <div class="card-body text-center text-lg-right">
-                <form @submit.prevent="handleWithdrawSubmit">
-                  <div class="mb-3">
-                    <b class="mr-3">{{ $t("section.total") }}</b>
-
-                    {{ player.totalWithdrawable + player.dailyIncome }} TRX
-                  </div>
-                  <button
-                    class="btn btn-lg btn-primary"
-                    type="submit"
-                    :title="address ? 'Withdraw' : 'Please install TRON Wallet'"
-                    :disabled="
-                      address === 'TG78nifXSNe35MpMV9tQGJhqGfTmcFGLCV' ||
-                      address === 'TNNtkaKqPptyRFohVf86h9JE67RAAv9TT7'
-                    "
-                  >
-                    {{ $t("section.withdraw") }}
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- <div v-else-if="!player.totalInvestment" class="card mt-4">
-          </div> -->
-        <div v-else class="card mt-4">
-          <div class="text-center card-body py-5">
-            <h1 class="mb-4">{{ $t("section.congrats") }}</h1>
-            <p>{{ $t("section.paid_out") }}</p>
-            <h4 class="mb-5">{{ player.totalWithdrawn }} {{ $t("section.trx_so_far") }}</h4>
-            <p>{{ $t("section.create") }}</p>
-          </div>
-        </div>
-        <div v-if="address" class="card mt-4">
-          <div class="card-header">{{ $t("section.referal_link") }}</div>
-          <div class="card-body text-center">
-            <div class="row">
-              <div class="col-12 col-md">
-                <input
-                  ref="refId"
-                  class="ref-link-input"
-                  type="text"
-                  :value="`https://cybertron.live/r/${address}`"
-                  readonly
-                  @click="selectCode"
-                />
-              </div>
-              <div class="col-12 col-md-auto">
-                <button class="btn btn-primary" type="button" @click="copyCode">
-                  {{ $t("section.copy") }}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 col-lg-5 col-xl-4 order-3 order-lg-2">
-        <div class="row">
-          <div v-if="player.totalInvestment" class="col-12 col-md-6 col-lg-12">
-            <div class="card mt-4">
-              <div class="card-header">{{ $t("section.personal_statistics") }}</div>
-              <ul class="list-group list-group-flush">
-                <li class="list-group-item">
-                  {{ $t("section.address") }}
-                  <a
-                    class="float-right"
-                    target="_blank"
-                    :href="`https://tronscan.org/#/address/${address}`"
-                    :title="address"
-                    >{{ address.slice(0, 5) }}...{{ address.slice(-5) }}</a
-                  >
-                </li>
-                <li class="list-group-item">
-                  {{ $t("section.invested") }}
-                  <nuxt-link class="float-right" to="/dashboard/stats">
-                    {{ player.totalInvestment }} TRX
-                  </nuxt-link>
-                </li>
-                <li class="list-group-item">
-                  {{ $t("section.withdrawn") }}
-                  <span class="float-right"
-                    >{{ player.totalWithdrawn }} /
-                    {{ player.totalInvestment * 3 }} TRX</span
-                  >
-                </li>
-              </ul>
-              <div class="card-header">{{ $t("section.your_partner") }}</div>
-              <ul class="list-group list-group-flush">
-                <li class="list-group-item">
-                  {{ $t("section.direct_partners") }}
-                  <span class="float-right">{{ player.referralCount }}</span>
-                </li>
-                <li class="list-group-item">
-                  {{ $t("section.total_team") }}
-                  <span class="float-right">{{ player.referralCount }}</span>
-                </li>
-                <li class="list-group-item">
-                  {{ $t("section.volume") }}
-                  <span class="float-right"
-                    >{{ player.totalVolumeTRX }} TRX</span
-                  >
-                </li>
-              </ul>
-              <nuxt-link class="card-footer" to="/dashboard/partners">
-                {{ $t("section.view_stats") }}
-              </nuxt-link>
-            </div>
-          </div>
-          <div v-else class="col-12 col-md-6 col-lg-12">
-            <div class="card mt-4">
-              <div class="card-header">{{ $t("section.personal_statistics") }}</div>
-              <div class="card-body text-center">
-                {{ $t("section.join_to_view") }}
-                <button
-                  class="btn btn-primary d-block mx-auto mt-4"
-                  type="button"
-                  @click="handleDepositSubmit"
-                >
-                  {{ $t("section.join") }}
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-12">
-            <global-stats />
-          </div>
-        </div>
-      </div>
-    </div>
     <div class="modal" :class="{ open: !!message }" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
@@ -561,6 +334,23 @@ export default {
           percent: "2",
           btnClass: "btn-warning",
           planetClass: "",
+          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
+          poolSupply: (1 * this.toStake).toFixed(2),
+          miningBlock: (1 * 10 * this.toStake).toFixed(0),
+          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
+          rewards: (1 * this.toStake).toFixed(2),
+          isOverlayActive: true,
+          btnName: "Open Soon",
+          profit: 2,
+          days: 300,
+          totalPercent: 600,
+          trxPercent: 1,
+          mtrPercent: 1,
+          invest: 10,
+          balance: 25000,
+          fromMtr: "MTR –",
+          toMtr: "MTR",
+
         },
         {
           shadow: "shadow-primary",
@@ -569,6 +359,22 @@ export default {
           percent: "2.5",
           btnClass: "btn-primary",
           planetClass: "ovaled",
+          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
+          poolSupply: (1 * this.toStake).toFixed(2),
+          miningBlock: (1 * 10 * this.toStake).toFixed(0),
+          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
+          rewards: (1 * this.toStake).toFixed(2),
+          isOverlayActive: false,
+          btnName: "Approve",
+          profit: 2.5,
+          days: 300,
+          totalPercent: 750,
+          trxPercent: 1.25,
+          mtrPercent: 1.25,
+          invest: 50000,
+          balance: 250000,
+          fromMtr: "MTR –",
+          toMtr: "MTR",
         },
         {
           shadow: "shadow-slate",
@@ -577,6 +383,22 @@ export default {
           percent: "3",
           btnClass: "btn-slate",
           planetClass: "ovaled",
+          poolSupply: (1 * this.toStake).toFixed(2),
+          miningBlock: (1 * 10 * this.toStake).toFixed(0),
+          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
+          rewards: (1 * this.toStake).toFixed(2),
+          isOverlayActive: true,
+          btnName: "Open Soon",
+          profit: 3,
+          days: 300,
+          totalPercent: 900,
+          trxPercent: 1.5,
+          mtrPercent: 1.5,
+          invest: 500000,
+          balance: 1000000,
+          fromMtr: "MTR –",
+          toMtr: "MTR",
+
         },
         {
           shadow: "shadow-danger",
@@ -585,6 +407,23 @@ export default {
           percent: "3.5",
           btnClass: "btn-danger",
           planetClass: "",
+           totalStaked: ((1 * this.toStake) / 24).toFixed(2),
+          poolSupply: (1 * this.toStake).toFixed(2),
+          miningBlock: (1 * 10 * this.toStake).toFixed(0),
+          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
+          rewards: (1 * this.toStake).toFixed(2),
+          isOverlayActive: true,
+          btnName: "Open Soon",
+          profit: 3.5,
+          days: 300,
+          totalPercent: 1050,
+          trxPercent: 1.75,
+          mtrPercent: 1.75,
+          invest: 1500000,
+          balance: 3000000,
+          fromMtr: "MTR –",
+          toMtr: "MTR",
+
         },
         {
           shadow: "shadow-info",
@@ -593,6 +432,23 @@ export default {
           percent: "4",
           btnClass: "btn-info",
           planetClass: "ovaled",
+          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
+          poolSupply: (1 * this.toStake).toFixed(2),
+          miningBlock: (1 * 10 * this.toStake).toFixed(0),
+          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
+          rewards: (1 * this.toStake).toFixed(2),
+          isOverlayActive: true,
+          btnName: "Open Soon",
+          profit: 4,
+          days: 300,
+          totalPercent: 1200,
+          trxPercent: 2,
+          mtrPercent: 2,
+          invest: 5000000,
+          balance: "",
+          fromMtr: "MTR",
+          toMtr: "plus above MTR",
+
         },
       ],
       amount: 2000,

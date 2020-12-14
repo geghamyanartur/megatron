@@ -22,13 +22,13 @@
           </statistics>
 
           <statistics v-if="address" icon="ticket" title="Your referral link">
-              <input
-                class="tron-link position-absolute"
-                style="opacity: 0"
-                type="text"
-                :value="address.slice(0, 30)"
-              />
-            <div class="d-sm-flex text-center align-items-center  p-4">
+            <input
+              class="tron-link position-absolute"
+              style="opacity: 0"
+              type="text"
+              :value="address.slice(0, 30)"
+            />
+            <div class="d-sm-flex text-center align-items-center p-4">
               <p class="mb-sm-0 pr-2 small">
                 <u>
                   {{ address.slice(0, 30) }}
@@ -48,7 +48,10 @@
           <statistics icon="users" title="direct partners">
             <div class="table-responsive">
               <table class="table p-2">
-                <tbody>
+                <tbody v-if="!isPartnersAre" class="text-center">
+                  <p class="mb-0 mt-3">There are no any direct partners</p>
+                </tbody>
+                <tbody v-else>
                   <tr>
                     <td>
                       <span class="pl-3"> #1 </span>
@@ -124,8 +127,7 @@ export default {
       try {
         var successful = document.execCommand("copy");
         var msg = successful ? "successful" : "unsuccessful";
-        this.tooltipText='Copied';
-
+        this.tooltipText = "Copied";
       } catch (err) {
         alert("Oops, unable to copy");
       }
@@ -133,7 +135,8 @@ export default {
   },
   data() {
     return {
-      tooltipText: 'copy',
+      isPartnersAre: true,
+      tooltipText: "copy",
       planets: [
         {
           img: "mars",
