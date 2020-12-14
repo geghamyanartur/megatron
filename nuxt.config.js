@@ -109,7 +109,7 @@ module.exports = {
     // '@nuxtjs/axios',
     "@nuxtjs/dotenv",
     // 'nuxt-fontawesome',
-    "vue-scrollto/nuxt",
+    ["vue-scrollto/nuxt", { duration: 300 }],
     [
       "nuxt-i18n",
       {
