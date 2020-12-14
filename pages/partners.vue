@@ -87,9 +87,9 @@
                   >
                     <td class="font-weight-bold text-center">#{{ n }}</td>
                     <td class="text-uppercase font-weight-bold text-center">
-                      0 trx
+                      0
                     </td>
-                    <td class="text-uppercase text-center">0 trx</td>
+                    <td class="text-uppercase text-center">0 mtr</td>
                   </tr>
                 </tbody>
               </table>
