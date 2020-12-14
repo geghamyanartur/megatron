@@ -11,11 +11,13 @@
           <p class="top-block-text animate__animated animate__fadeInUp">
             {{ $t("header.title") }}
           </p>
-          <button
+          <nuxt-link
+            to="/"
+            v-scroll-to="'#invest'"
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
           >
             {{ $t("header.button") }}
-          </button>
+          </nuxt-link>
         </div>
         <div class="top-block">
           <div class="top-block-content">
@@ -81,10 +83,10 @@
     </section>
 
     <section class="planet-block">
-      <div class="container">
+      <div class="container" id="invest">
         <div class="row">
           <div class="col-12">
-            <h3 class="title mb-5">{{ $t("title") }}</h3>
+            <h3 class="title">{{ $t("title") }}</h3>
           </div>
           <div
             v-for="(planet, index) of planets"
