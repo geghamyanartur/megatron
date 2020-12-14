@@ -32,13 +32,17 @@
           <div
             class="animate__animated animate__fadeInRight btn-unlock-link order-2 order-lg-1"
           >
-            <p v-if="address" class="text-gradient-warning-border mb-0">
+            <nuxt-link 
+              v-if="address"
+              to="/dashboard" 
+              class="text-gradient-warning-border mb-0"
+            >
               <small>
                 {{ address.slice(0, 6) }}....{{
                   address.slice(-4, address.length)
                 }}
               </small>
-            </p>
+            </nuxt-link>
             <button
               v-else
               class="btn btn-danger-second btn-unlock-wallet rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
