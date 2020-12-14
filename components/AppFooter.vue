@@ -12,7 +12,9 @@
           </nuxt-link>
         </div>
         <div class="col-lg-4 text-center">
-          <nuxt-link class="navbar-brand mr-0" to="/"> Contact </nuxt-link>
+          <nuxt-link class="navbar-brand mr-0" to="/">
+            {{ $t("footer.title") }}
+          </nuxt-link>
         </div>
         <div class="col-lg-4">
           <ul
@@ -36,7 +38,7 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from 'vuex';
+import { mapGetters, mapActions } from "vuex";
 
 export default {
   components: {},
@@ -48,7 +50,7 @@ export default {
   },
   computed: {
     ...mapGetters({
-      address: 'auth/address',
+      address: "auth/address",
     }),
     year() {
       return new Date().getFullYear();
@@ -56,7 +58,7 @@ export default {
   },
   methods: {
     ...mapActions({
-      login: 'auth/login',
+      login: "auth/login",
     }),
   },
 };

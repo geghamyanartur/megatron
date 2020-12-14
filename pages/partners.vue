@@ -51,7 +51,7 @@
             <div class="table-responsive">
               <table class="table p-2">
                 <tbody v-if="!isPartnersAre" class="text-center">
-                  <p class="mb-0 mt-3">There are no any direct partners</p>
+                  <p class="mb-0 mt-3">{{ $t("partners.text") }}</p>
                 </tbody>
                 <tbody v-else>
                   <tr>

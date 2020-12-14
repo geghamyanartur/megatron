@@ -22,7 +22,7 @@
                 <span>0.00 TRX + 0.00 MTR</span>
               </div>
               <p class="text-muted smaller text-sm-left text-center">
-               {{ $t("transformer.card.referral_included") }}
+                {{ $t("transformer.card.referral_included") }}
               </p>
               <div class="d-lg-flex text-center mt-5">
                 <p class="text-muted smaller pr-lg-2">
@@ -39,7 +39,7 @@
                       to="/dashboard"
                       class="text-gradient-warning-border text-capitalize"
                     >
-                      View all
+                      {{ $t("transformer.card.view_all") }}
                     </nuxt-link>
                   </div>
                 </div>
@@ -107,7 +107,7 @@
                   to="/partners"
                   class="text-gradient-warning-border text-capitalize"
                 >
-                  View all
+                  {{ $t("transformer.card.view_all") }}
                 </nuxt-link>
               </div>
             </div>

@@ -101,13 +101,6 @@
               :percent="planet.percent"
               :btn-class="planet.btnClass"
               :planetClass="planet.planetClass"
-              :total-staked="planet.totalStaked"
-              :pool-supply="planet.poolSupply"
-              :mining-block="planet.miningBlock"
-              :token-balance="planet.tokenBalance"
-              :rewards="planet.rewards"
-              :is-overlay-active="planet.isOverlayActive"
-              :btn-name="planet.btnName"
               :class="index > 1 && !isAllVisible ? 'd-none d-lg-block' : ''"
               :days="planet.days"
               :total-percent="planet.totalPercent"
@@ -238,7 +231,7 @@
                 txid = null;
               "
             >
-              {{ $t("section.ok") }}
+              {{ $t("ok") }}
             </button>
           </div>
         </div>
@@ -329,13 +322,6 @@ export default {
           percent: "2",
           btnClass: "btn-warning",
           planetClass: "",
-          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
-          poolSupply: (1 * this.toStake).toFixed(2),
-          miningBlock: (1 * 10 * this.toStake).toFixed(0),
-          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
-          rewards: (1 * this.toStake).toFixed(2),
-          isOverlayActive: true,
-          btnName: "Open Soon",
           profit: 2,
           days: 300,
           totalPercent: 600,
@@ -353,13 +339,6 @@ export default {
           percent: "2.5",
           btnClass: "btn-primary",
           planetClass: "ovaled",
-          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
-          poolSupply: (1 * this.toStake).toFixed(2),
-          miningBlock: (1 * 10 * this.toStake).toFixed(0),
-          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
-          rewards: (1 * this.toStake).toFixed(2),
-          isOverlayActive: false,
-          btnName: "Approve",
           profit: 2.5,
           days: 300,
           totalPercent: 750,
@@ -377,12 +356,6 @@ export default {
           percent: "3",
           btnClass: "btn-slate",
           planetClass: "ovaled",
-          poolSupply: (1 * this.toStake).toFixed(2),
-          miningBlock: (1 * 10 * this.toStake).toFixed(0),
-          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
-          rewards: (1 * this.toStake).toFixed(2),
-          isOverlayActive: true,
-          btnName: "Open Soon",
           profit: 3,
           days: 300,
           totalPercent: 900,
@@ -400,13 +373,6 @@ export default {
           percent: "3.5",
           btnClass: "btn-danger",
           planetClass: "",
-          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
-          poolSupply: (1 * this.toStake).toFixed(2),
-          miningBlock: (1 * 10 * this.toStake).toFixed(0),
-          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
-          rewards: (1 * this.toStake).toFixed(2),
-          isOverlayActive: true,
-          btnName: "Open Soon",
           profit: 3.5,
           days: 300,
           totalPercent: 1050,
@@ -424,13 +390,6 @@ export default {
           percent: "4",
           btnClass: "btn-info",
           planetClass: "ovaled",
-          totalStaked: ((1 * this.toStake) / 24).toFixed(2),
-          poolSupply: (1 * this.toStake).toFixed(2),
-          miningBlock: (1 * 10 * this.toStake).toFixed(0),
-          tokenBalance: ((1 * this.toStake) / 24).toFixed(2),
-          rewards: (1 * this.toStake).toFixed(2),
-          isOverlayActive: true,
-          btnName: "Open Soon",
           profit: 4,
           days: 300,
           totalPercent: 1200,
