@@ -16,7 +16,7 @@
                 type="button"
                 @click="$nuxt.$emit('openPopup')"
               >
-                {{ $t('unlock_wallet') }}
+                {{ $t("unlock_wallet") }}
               </button>
             </div>
           </statistics>
@@ -41,7 +41,9 @@
                 >
                   {{ $t("partners.copy") }}
                 </button>
-                <span class="tooltip tron-tooltip" v-html="tooltipText">{{ $t("partners.copy") }}</span>
+                <span class="tooltip tron-tooltip" v-html="tooltipText">{{
+                  $t("partners.copy")
+                }}</span>
               </div>
             </div>
           </statistics>
@@ -61,7 +63,9 @@
                         {{ $t("partners.address") }}
                       </span>
                     </td>
-                    <td class="text-uppercase font-weight-bold">{{ $t("partners.invested") }}</td>
+                    <td class="text-uppercase font-weight-bold">
+                      {{ $t("partners.invested") }}
+                    </td>
                     <td class="text-uppercase small">
                       <span class="pr-3"> 28/10/2020, 14:78 </span>
                     </td>
@@ -135,7 +139,7 @@ export default {
   },
   data() {
     return {
-      isPartnersAre: true,
+      isPartnersAre: false,
       tooltipText: "copy",
       planets: [
         {
