@@ -12,27 +12,27 @@
               <div
                 class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
-                <span>Referral rewards:</span>
+                <span>{{ $t("transformer.card.referal_rewards") }}</span>
                 <span>0.00 TRX + 0.00 MTR</span>
               </div>
               <div
                 class="d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
-                <span>Withdrawable:</span>
+                <span>{{ $t("transformer.card.withdrawable") }}</span>
                 <span>0.00 TRX + 0.00 MTR</span>
               </div>
               <p class="text-muted smaller text-sm-left text-center">
-                Referral rewards included
+               {{ $t("transformer.card.referral_included") }}
               </p>
               <div class="d-lg-flex text-center mt-5">
                 <p class="text-muted smaller pr-lg-2">
-                  You should have 1-2 MTR for the transaction fee
+                  {{ $t("transformer.card.transaction") }}
                 </p>
                 <div class="text-center ml-auto">
                   <button
                     class="btn btn-danger-second d-lg-block text-uppercase mb-3 btn-sm ml-auto"
                   >
-                    Withdraw
+                    {{ $t("transformer.card.withdraw") }}
                   </button>
                   <div>
                     <nuxt-link
@@ -57,7 +57,7 @@
             <div
               class="card-header rounded-0 border-bottom d-flex justify-content-between"
             >
-              <p class="mb-0 small">Your referral link:</p>
+              <p class="mb-0 small">{{ $t("transformer.card.link") }}</p>
               <p class="mb-0 small">
                 <u
                   >{{ address.slice(0, 6) }}....{{
@@ -71,27 +71,27 @@
                 <tbody>
                   <tr>
                     <td class="">
-                      1 Referral
-                      <span class="smaller text-muted ml-2">
-                        5% Referral rewards
-                      </span>
-                    </td>
-                    <td class="font-weight-bold">0</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      2 Referral
+                      1 {{ $t("transformer.card.ref") }}
                       <span class="smaller text-muted ml-2"
-                        >5% Referral rewards</span
+                        >5% {{ $t("transformer.card.ref_rewards") }}</span
                       >
                     </td>
                     <td class="font-weight-bold">0</td>
                   </tr>
                   <tr>
                     <td>
-                      3 Referral
+                      2 {{ $t("transformer.card.ref") }}
                       <span class="smaller text-muted ml-2"
-                        >5% Referral rewards</span
+                        >5% {{ $t("transformer.card.ref_rewards") }}</span
+                      >
+                    </td>
+                    <td class="font-weight-bold">0</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      3 {{ $t("transformer.card.ref") }}
+                      <span class="smaller text-muted ml-2"
+                        >5% {{ $t("transformer.card.ref_rewards") }}</span
                       >
                     </td>
                     <td class="font-weight-bold">0</td>
@@ -99,7 +99,7 @@
                 </tbody>
               </table>
               <div class="d-sm-flex justify-content-between text-center">
-                <p class="small">Total referral rewards payout:</p>
+                <p class="small">{{ $t("transformer.card.payout") }}</p>
                 <p class="small">0.00 TRX + 0.00 MTR</p>
               </div>
               <div class="text-sm-right text-center">

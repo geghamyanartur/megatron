@@ -4,27 +4,33 @@
       <div class="container">
         <div class="text-center">
           <h1 class="top-block-title animate__animated animate__fadeInUp">
-            Get <span class="text-gradient-warning"> 2% - 4% </span> per day!
+            {{ $t("header.get") }}
+            <span class="text-gradient-warning"> 2% - 4% </span>
+            {{ $t("header.per_day") }}
           </h1>
           <p class="top-block-text animate__animated animate__fadeInUp">
-            Decentralized & Secure Smart Contract Fund.
+            {{ $t("header.title") }}
           </p>
-          <!-- <button
+          <button
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
           >
-            Invest Now!
-          </button> -->
+            {{ $t("header.button") }}
+          </button>
         </div>
         <div class="top-block">
           <div class="top-block-content">
             <div class="mt-5 order-1 animate__animated animate__fadeInUp">
-              <p class="top-block-border-title">Total invested</p>
+              <p class="top-block-border-title">
+                {{ $t("header.title_invested") }}
+              </p>
               <div class="top-block-border first">1 219 689 219 MTR</div>
             </div>
             <div
               class="mt-lg-0 order-2 mt-5 animate__animated animate__fadeInUp"
             >
-              <p class="top-block-border-title">Total users</p>
+              <p class="top-block-border-title">
+                {{ $t("header.title_users") }}
+              </p>
               <div class="top-block-border third">2 389 289 382</div>
             </div>
           </div>
@@ -32,7 +38,9 @@
             <div
               class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
             >
-              <p class="top-block-border-title">Until Reward Distribution</p>
+              <p class="top-block-border-title">
+                {{ $t("header.title_until") }}
+              </p>
               <div class="top-block-border second">
                 <div class="top-block-border second-body">
                   <p class="time-item">{{ hours }}</p>
@@ -44,7 +52,7 @@
                 <div
                   class="top-block-border second-footer text-gradient-warning"
                 >
-                  Hours Mins Secs
+                  {{ $t("header.time") }}
                 </div>
               </div>
               <!-- <div class="top-block-border second">Hours Mins Secs</div> -->
@@ -52,7 +60,9 @@
             <div
               class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__fadeInUp"
             >
-              <p class="top-block-border-title">Total WITHDRAWALS</p>
+              <p class="top-block-border-title">
+                {{ $t("header.title_withdrawals") }}
+              </p>
               <div class="top-block-border fourth">
                 7 689 219 TRX <br />
                 7 689 219 MTR
@@ -74,14 +84,7 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <h3 class="title mb-5">investment packs</h3>
-            <div class="text-center">
-              <button
-                class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
-              >
-                Invest Now!
-              </button>
-            </div>
+            <h3 class="title mb-5">{{ $t("title") }}</h3>
           </div>
           <div
             v-for="(planet, index) of planets"
@@ -114,7 +117,7 @@
             @click="isAllVisible = true"
             :class="{ 'd-none': isAllVisible }"
           >
-            VIEW ALL
+            {{ $t("view_all") }}
           </button>
         </div>
       </div>
@@ -131,13 +134,13 @@
                     class="circled-tron-img"
                     alt=""
                   />
-                  <h4 class="hero-block-title">MY INVESTMENTS</h4>
+                  <h4 class="hero-block-title">{{ $t("card.investments") }}</h4>
                   <div class="hero-block-text-content">
-                    <p>My total investment:</p>
+                    <p>{{ $t("card.my_total") }}</p>
                     <p>000.0 MTR</p>
                   </div>
                   <div class="hero-block-text-content mb-md-5">
-                    <p>Total dividends so far:</p>
+                    <p>{{ $t("card.total_dividends") }}</p>
                     <p>000.0 MTR</p>
                   </div>
                 </div>
@@ -156,13 +159,9 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title">Safe and reliable project</h5>
+                    <h5 class="title">{{ $t("card.title_projects") }}</h5>
                     <p class="small">
-                      MegaTron runs automatically on the blockchain and its
-                      smart contract is uploaded to the TRON blockchain. No one
-                      is able to edit or delete the smart contract, nor
-                      influence its autonomous operation. The dividends are also
-                      automatically paid through the smart contract
+                      {{ $t("card.title_projects_text") }}
                     </p>
                   </div>
                   <div class="col-lg-4 text-center">
@@ -173,16 +172,9 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title">Dividend distribute</h5>
+                    <h5 class="title">{{ $t("card.title_dividend") }}</h5>
                     <p class="small">
-                      MegaTron smart contract generates 3.7-6.7% dividends per
-                      day based on your investment and distribute your dividends
-                      to your balance. For example, if you invest in the 4.7%
-                      plan, then you will get over 100% of your first deposit in
-                      21 days. The dividends generate every second and you can
-                      withdraw or reinvest your dividends each second. When you
-                      reinvest, the total investment would increase and you will
-                      get more dividends
+                      {{ $t("card.title_dividend_text") }}
                     </p>
                   </div>
                   <div class="col-lg-4 text-center">
@@ -193,13 +185,9 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title">Referral program</h5>
+                    <h5 class="title">{{ $t("card.title_referral") }}</h5>
                     <p class="small">
-                      MegaTron smart contract set 3 tiers of referral rewards,
-                      which are 5%, 2%, and 0.5% respectively. Moreover, the
-                      invitee can also get 0.5% of his/her own investment as
-                      rewards. The referral rewards are distributed to your
-                      balance automatically and you can withdraw at anytime
+                      {{ $t("card.title_referral_text") }}
                     </p>
                   </div>
                 </div>
@@ -241,7 +229,7 @@
                 txid = null;
               "
             >
-              OK
+              {{ $t("section.ok") }}
             </button>
           </div>
         </div>
@@ -341,7 +329,6 @@ export default {
           balance: 25000,
           fromMtr: "MTR –",
           toMtr: "MTR",
-
         },
         {
           shadow: "shadow-primary",
@@ -376,7 +363,6 @@ export default {
           balance: 1000000,
           fromMtr: "MTR –",
           toMtr: "MTR",
-
         },
         {
           shadow: "shadow-danger",
@@ -394,7 +380,6 @@ export default {
           balance: 3000000,
           fromMtr: "MTR –",
           toMtr: "MTR",
-
         },
         {
           shadow: "shadow-info",
@@ -412,7 +397,6 @@ export default {
           balance: "",
           fromMtr: "MTR",
           toMtr: "plus above MTR",
-
         },
       ],
       amount: 2000,

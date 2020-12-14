@@ -20,21 +20,21 @@
         >
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">Home</a>
+              <a class="nav-link navbar-text" href="#">{{ $t('home') }}</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">About</a>
+              <a class="nav-link navbar-text" href="#">{{ $t('about') }}</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">Contract</a>
+              <a class="nav-link navbar-text" href="#">{{ $t('contract') }}</a>
             </li>
           </ul>
           <div
             class="animate__animated animate__fadeInRight btn-unlock-link order-2 order-lg-1"
           >
-            <nuxt-link 
+            <nuxt-link
               v-if="address"
-              to="/dashboard" 
+              to="/dashboard"
               class="text-gradient-warning-border mb-0"
             >
               <small>
@@ -49,7 +49,7 @@
               type="button"
               @click="$nuxt.$emit('openPopup')"
             >
-              Unlock Wallet
+              {{ $t('unlock_wallet') }}
             </button>
           </div>
 
@@ -150,6 +150,4 @@ export default {
   },
 };
 </script>
-<style scoped>
-
-</style>
+<style scoped></style>

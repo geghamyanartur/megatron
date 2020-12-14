@@ -1,4 +1,6 @@
+import i18n from "./i18n";
 const pkg = require("./package");
+
 require("dotenv").config();
 
 module.exports = {
@@ -107,6 +109,30 @@ module.exports = {
     // '@nuxtjs/axios',
     "@nuxtjs/dotenv",
     // 'nuxt-fontawesome',
+    [
+      "nuxt-i18n",
+      {
+        locales: [
+          {
+            code: "en",
+            name: "English",
+          },
+          {
+            code: "ru",
+            name: "Russian",
+          },
+          {
+            code: "arm",
+            name: "Armenian",
+          },
+        ],
+        defaultLocale: "en",
+        vueI18n: {
+          fallbackLocale: "en",
+          messages: i18n,
+        },
+      },
+    ],
   ],
   // fontawesome: {
   //   component: 'fa',

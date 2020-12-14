@@ -43,6 +43,7 @@
                 type="text"
                 class="form-control mr-3"
                 placeholder="0 MTR"
+                v-model="investAmount"
               />
               <div class="input-group-button order-lg-2 order-3">
                 <button
@@ -54,8 +55,11 @@
                 </button>
               </div>
               <div class="mr-auto pl-3 order-lg-3 order-2">
-                <p class="smaller text-white mt-3">
+                <p class="smaller text-white mt-3" v-if="!investAmount">
                   * {{ trxPercent }}% in TRX and {{ mtrPercent }}% in MTR
+                </p>
+                <p class="smaller text-white mt-3" v-else>
+                  * {{ dailyProfit }} TRX + {{ dailyProfit }} MTR
                 </p>
               </div>
             </div>
@@ -69,6 +73,11 @@
 
 <script>
 export default {
+  data() {
+    return {
+      investAmount: null,
+    };
+  },
   props: [
     "shadow",
     "img",
@@ -76,13 +85,6 @@ export default {
     "percent",
     "btnClass",
     "planetClass",
-    "totalStaked",
-    "poolSupply",
-    "miningBlock",
-    "tokenBalance",
-    "rewards",
-    "isOverlayActive",
-    "btnName",
     "profit",
     "days",
     "totalPercent",
@@ -93,5 +95,10 @@ export default {
     "fromMtr",
     "toMtr",
   ],
+  computed: {
+    dailyProfit() {
+      return (this.percent * this.investAmount) / 100;
+    },
+  },
 };
 </script>
