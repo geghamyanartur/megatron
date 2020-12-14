@@ -69,7 +69,6 @@ export default {
     withdrawn: "Withdrawn",
 
     reffer: "reffer",
-
     direct: "direct partners",
     total: "Total team",
     volume: "volume of directs",
@@ -86,6 +85,14 @@ export default {
 
     faq: "Faq",
     // desktop:'How to invest on desktop?',
+    // desktop_answer:'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
+    // mobile:'How to invest on mobile?',
+    // mobile_answer:'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
+    // distributed:'How is the fund distributed?',
+    // distributed_answer:'Technical support: 3% <br/> Marketing: 3% <br/> Refferal: 5%-2-%-0.5%',
+    // programm:'What is the refferal programm?',
+    // programm_answer:'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
+
   },
 
   UnlockWallet: {
@@ -95,10 +102,17 @@ export default {
       "Don't have a TRON wallet yet? Click below to install the  TronLink browser extension for Chrome or Klever app for mobile.",
   },
 
-  //   planets: {
-  //     daily:'Daily ROI',
-
-  //   }
+  planets: {
+    daily: "Daily ROI",
+    profit: "Profit",
+    day: "day",
+    days: "Days",
+    total: "Total",
+    invest: "Invest:",
+    invest_button: "INVEST",
+    in: "in",
+    and: "and",
+  },
   footer: {
     title: "Contact",
   },

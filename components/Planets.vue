@@ -10,33 +10,34 @@
             </div>
           </div>
           <h5 class="planet-block-title">{{ title }}</h5>
-          <p class="planet-block-text">Daily ROI</p>
+          <p class="planet-block-text">{{ $t("planets.daily") }}</p>
           <h3 class="planet-block-percent">{{ percent }} %</h3>
         </div>
         <div class="col-lg-7 pr-lg-5">
           <div class="planet-block-border">
             <div class="planet-block-group">
               <div class="text-center mr-sm-5">
-                <p>Profit</p>
+                <p>{{ $t("planets.profit") }}</p>
                 <p class="planet-block-border-text font-weight-bold">
-                  {{ profit }} %/day
+                  {{ profit }} %/{{ $t("planets.day") }}
                 </p>
               </div>
               <div class="text-center mr-sm-5">
                 <p>Period</p>
                 <p class="planet-block-border-text font-weight-bold">
-                  {{ days }} Days
+                  {{ days }} {{ $t("planets.days") }}
                 </p>
               </div>
               <div class="text-center">
-                <p>Total</p>
+                <p>{{ $t("planets.total") }}</p>
                 <p class="planet-block-border-text font-weight-bold">
                   {{ totalPercent }} %
                 </p>
               </div>
             </div>
             <p class="mt-5 pl-3 small text-white">
-              Invest: {{ invest }} {{ fromMtr }} {{ balance }} {{ toMtr }}
+              {{ $t("planets.invest") }} {{ invest }} {{ fromMtr }}
+              {{ balance }} {{ toMtr }}
             </p>
             <div class="input-group mb-3">
               <input
@@ -51,12 +52,14 @@
                   :class="btnClass"
                   type="button"
                 >
-                  INVEST
+                  {{ $t("planets.invest_button") }}
                 </button>
               </div>
               <div class="mr-auto pl-3 order-lg-3 order-2">
                 <p class="smaller text-white mt-3" v-if="!investAmount">
-                  * {{ trxPercent }}% in TRX and {{ mtrPercent }}% in MTR
+                  * {{ trxPercent }}% {{ $t("planets.in") }} TRX
+                  {{ $t("planets.and") }} {{ mtrPercent }}%
+                  {{ $t("planets.in") }} MTR
                 </p>
                 <p class="smaller text-white mt-3" v-else>
                   * {{ dailyProfit }} TRX + {{ dailyProfit }} MTR
