@@ -13,13 +13,13 @@
                 class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
                 <span>Referral rewards:</span>
-                <span>0.000 TRX / 0.000 MTR</span>
+                <span>0.00 TRX + 0.00 MTR</span>
               </div>
               <div
                 class="d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
                 <span>Withdrawable:</span>
-                <span>0.000 TRX / 0.000 MTR</span>
+                <span>0.00 TRX + 0.00 MTR</span>
               </div>
               <p class="text-muted smaller text-sm-left text-center">
                 Referral rewards included
@@ -100,7 +100,7 @@
               </table>
               <div class="d-sm-flex justify-content-between text-center">
                 <p class="small">Total referral rewards payout:</p>
-                <p class="small">0.000 TRX / 0.000 MTR</p>
+                <p class="small">0.00 TRX + 0.00 MTR</p>
               </div>
               <div class="text-sm-right text-center">
                 <nuxt-link
