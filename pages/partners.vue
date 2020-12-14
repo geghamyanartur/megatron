@@ -16,7 +16,7 @@
                 type="button"
                 @click="$nuxt.$emit('openPopup')"
               >
-                Unlock Wallet
+                {{ $t('unlock_wallet') }}
               </button>
             </div>
           </statistics>
@@ -39,9 +39,9 @@
                   class="btn btn-outline-danger px-4 py-1 text-uppercase smaller copy-btn font-weight-bold"
                   @click="copyLink"
                 >
-                  copy
+                  {{ $t("partners.copy") }}
                 </button>
-                <span class="tooltip tron-tooltip" v-html="tooltipText">Copy</span>
+                <span class="tooltip tron-tooltip" v-html="tooltipText">{{ $t("partners.copy") }}</span>
               </div>
             </div>
           </statistics>
@@ -55,10 +55,10 @@
                     </td>
                     <td>
                       <span class="text-uppercase text-gradient-warning-border">
-                        address
+                        {{ $t("partners.address") }}
                       </span>
                     </td>
-                    <td class="text-uppercase font-weight-bold">invested</td>
+                    <td class="text-uppercase font-weight-bold">{{ $t("partners.invested") }}</td>
                     <td class="text-uppercase small">
                       <span class="pr-3"> 28/10/2020, 14:78 </span>
                     </td>
@@ -74,9 +74,9 @@
               <table class="table table-statistics text-align-center">
                 <thead>
                   <tr>
-                    <th scope="col">Level</th>
-                    <th scope="col">count</th>
-                    <th scope="col">amount</th>
+                    <th scope="col">{{ $t("partners.level") }}</th>
+                    <th scope="col">{{ $t("partners.count") }}</th>
+                    <th scope="col">{{ $t("partners.amount") }}</th>
                   </tr>
                 </thead>
                 <tbody>

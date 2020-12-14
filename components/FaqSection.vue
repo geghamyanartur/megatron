@@ -5,12 +5,12 @@
         <div class="col-lg-6">
           <div>
             <h2 class="text-gradient-secondary font-helvetica-bold">
-              Have a Question?
+              {{ $t("faqSection.title") }}
             </h2>
           </div>
           <div>
             <h2 class="text-gradient-warning font-helvetica-bold mb-4">
-              Look Here!
+              {{ $t("faqSection.look_here") }}
             </h2>
           </div>
           <form action="" class="position-relative">
@@ -33,7 +33,7 @@
         <div class="col-lg-6">
           <div class="accordion-faq">
             <h2 class="text-gradient-secondary faq-title text-uppercase">
-              Faq
+              {{ $t("faqSection.faq") }}
             </h2>
             <div id="accordion" class="accordion">
               <div

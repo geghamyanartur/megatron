@@ -8,7 +8,9 @@
               <table class="table table-statistics">
                 <tbody>
                   <tr>
-                    <td class="text-uppercase">Address</td>
+                    <td class="text-uppercase">
+                      {{ $t("dashboard.address") }}
+                    </td>
                     <td>
                       <span class="text-gradient-warning-border">
                         {{ address.slice(0, 6) }}....{{
@@ -18,19 +20,23 @@
                     </td>
                   </tr>
                   <tr>
-                    <td class="text-uppercase">invested</td>
+                    <td class="text-uppercase">
+                      {{ $t("dashboard.invested") }}
+                    </td>
                     <td>1900 MTR</td>
                   </tr>
                   <tr>
-                    <td class="text-uppercase">Passive income</td>
+                    <td class="text-uppercase">{{ $t("dashboard.income") }}</td>
                     <td>
                       <span class="text-gradient-warning">
-                        12.4 TRX per day
+                        12.4 TRX {{ $t("dashboard.per_day") }}
                       </span>
                     </td>
                   </tr>
                   <tr>
-                    <td class="text-uppercase">Withdrawn</td>
+                    <td class="text-uppercase">
+                      {{ $t("dashboard.withdrawn") }}
+                    </td>
                     <td>1187.4 TRX / 5700 MTR</td>
                   </tr>
                 </tbody>
@@ -44,7 +50,7 @@
               <table class="table table-statistics">
                 <tbody>
                   <tr>
-                    <td class="text-uppercase">reffer</td>
+                    <td class="text-uppercase">{{ $t("dashboard.reffer") }}</td>
                     <td>
                       <span class="text-gradient-warning-border">
                         {{ address.slice(0, 6) }}....{{
@@ -54,15 +60,15 @@
                     </td>
                   </tr>
                   <tr>
-                    <td class="text-uppercase">direct partners</td>
+                    <td class="text-uppercase">{{ $t("dashboard.direct") }}</td>
                     <td>3</td>
                   </tr>
                   <tr>
-                    <td class="text-uppercase">Total team</td>
+                    <td class="text-uppercase">{{ $t("dashboard.total") }}</td>
                     <td>4</td>
                   </tr>
                   <tr>
-                    <td class="text-uppercase">volume of directs</td>
+                    <td class="text-uppercase">{{ $t("dashboard.volume") }}</td>
                     <td>300 TRX</td>
                   </tr>
                 </tbody>
@@ -77,12 +83,12 @@
                 <thead>
                   <tr>
                     <th style="width: 25px"></th>
-                    <th scope="col">Package</th>
+                    <th scope="col">{{ $t("dashboard.package") }}</th>
                     <th scope="col">%</th>
-                    <th scope="col">Investment</th>
-                    <th scope="col">date</th>
-                    <th scope="col">Withdrawal</th>
-                    <th scope="col">date</th>
+                    <th scope="col">{{ $t("dashboard.investment") }}</th>
+                    <th scope="col">{{ $t("dashboard.date") }}</th>
+                    <th scope="col">{{ $t("dashboard.withdrawal") }}</th>
+                    <th scope="col">{{ $t("dashboard.date") }}</th>
                   </tr>
                 </thead>
                 <tbody>

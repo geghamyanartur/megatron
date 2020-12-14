@@ -4,27 +4,33 @@
       <div class="container">
         <div class="text-center">
           <h1 class="top-block-title animate__animated animate__fadeInUp">
-            Get <span class="text-gradient-warning"> 2% - 4% </span> per day!
+            {{ $t("header.get") }}
+            <span class="text-gradient-warning"> 2% - 4% </span>
+            {{ $t("header.per_day") }}
           </h1>
           <p class="top-block-text animate__animated animate__fadeInUp">
-            Decentralized & Secure Smart Contract Fund.
+            {{ $t("header.title") }}
           </p>
           <button
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
           >
-            Invest Now!
+            {{ $t("header.button") }}
           </button>
         </div>
         <div class="top-block">
           <div class="top-block-content">
             <div class="mt-5 order-1 animate__animated animate__fadeInUp">
-              <p class="top-block-border-title">Total invested</p>
+              <p class="top-block-border-title">
+                {{ $t("header.title_invested") }}
+              </p>
               <div class="top-block-border first">1 219 689 219 MTR</div>
             </div>
             <div
               class="mt-lg-0 order-2 mt-5 animate__animated animate__fadeInUp"
             >
-              <p class="top-block-border-title">Total users</p>
+              <p class="top-block-border-title">
+                {{ $t("header.title_users") }}
+              </p>
               <div class="top-block-border third">2 389 289 382</div>
             </div>
           </div>
@@ -32,7 +38,9 @@
             <div
               class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
             >
-              <p class="top-block-border-title">Until Reward Distribution</p>
+              <p class="top-block-border-title">
+                {{ $t("header.title_until") }}
+              </p>
               <div class="top-block-border second">
                 <div class="top-block-border second-body">
                   <p class="time-item">{{ hours }}</p>
@@ -44,7 +52,7 @@
                 <div
                   class="top-block-border second-footer text-gradient-warning"
                 >
-                  Hours Mins Secs
+                  {{ $t("header.time") }}
                 </div>
               </div>
               <!-- <div class="top-block-border second">Hours Mins Secs</div> -->
@@ -52,7 +60,9 @@
             <div
               class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__fadeInUp"
             >
-              <p class="top-block-border-title">Total WITHDRAWALS</p>
+              <p class="top-block-border-title">
+                {{ $t("header.title_withdrawals") }}
+              </p>
               <div class="top-block-border fourth">
                 7 689 219 TRX <br />
                 7 689 219 MTR
@@ -74,7 +84,7 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <h3 class="title mb-md-n5">investment packs</h3>
+            <h3 class="title mb-md-n5">{{ $t("title") }}</h3>
           </div>
           <div
             v-for="(planet, index) of planets"
@@ -114,7 +124,7 @@
             @click="isAllVisible = true"
             :class="{ 'd-none': isAllVisible }"
           >
-            VIEW ALL
+            {{ $t("view_all") }}
           </button>
         </div>
       </div>
@@ -131,13 +141,13 @@
                     class="circled-tron-img"
                     alt=""
                   />
-                  <h4 class="hero-block-title">MY INVESTMENTS</h4>
+                  <h4 class="hero-block-title">{{ $t("card.investments") }}</h4>
                   <div class="hero-block-text-content">
-                    <p>My total investment:</p>
+                    <p>{{ $t("card.my_total") }}</p>
                     <p>000.0 MTR</p>
                   </div>
                   <div class="hero-block-text-content mb-md-5">
-                    <p>Total dividends so far:</p>
+                    <p>{{ $t("card.total_dividends") }}</p>
                     <p>000.0 MTR</p>
                   </div>
                 </div>
@@ -156,13 +166,9 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title">Safe and reliable project</h5>
+                    <h5 class="title">{{ $t("card.title_projects") }}</h5>
                     <p class="small">
-                      MegaTron runs automatically on the blockchain and its
-                      smart contract is uploaded to the TRON blockchain. No one
-                      is able to edit or delete the smart contract, nor
-                      influence its autonomous operation. The dividends are also
-                      automatically paid through the smart contract
+                      {{ $t("card.title_projects_text") }}
                     </p>
                   </div>
                   <div class="col-lg-4 text-center">
@@ -173,16 +179,9 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title">Dividend distribute</h5>
+                    <h5 class="title">{{ $t("card.title_dividend") }}</h5>
                     <p class="small">
-                      MegaTron smart contract generates 3.7-6.7% dividends per
-                      day based on your investment and distribute your dividends
-                      to your balance. For example, if you invest in the 4.7%
-                      plan, then you will get over 100% of your first deposit in
-                      21 days. The dividends generate every second and you can
-                      withdraw or reinvest your dividends each second. When you
-                      reinvest, the total investment would increase and you will
-                      get more dividends
+                      {{ $t("card.title_dividend_text") }}
                     </p>
                   </div>
                   <div class="col-lg-4 text-center">
@@ -193,13 +192,9 @@
                         alt=""
                       />
                     </div>
-                    <h5 class="title">Referral program</h5>
+                    <h5 class="title">{{ $t("card.title_referral") }}</h5>
                     <p class="small">
-                      MegaTron smart contract set 3 tiers of referral rewards,
-                      which are 5%, 2%, and 0.5% respectively. Moreover, the
-                      invitee can also get 0.5% of his/her own investment as
-                      rewards. The referral rewards are distributed to your
-                      balance automatically and you can withdraw at anytime
+                      {{ $t("card.title_referral_text") }}
                     </p>
                   </div>
                 </div>
@@ -218,13 +213,12 @@
       <div class="col-12">
         <div class="row align-items-center">
           <div v-if="nextRound && nextRound.endTime" class="col text-center">
-            <h2 class="mb-3">Until Reward Distribution:</h2>
+            <h2 class="mb-3">{{ $t("section.until_reward") }}</h2>
             <countdown
               :initial-time="nextRound.endTime - Math.floor(Date.now() / 1000)"
             />
             <nuxt-link class="mt-3 d-block text-white" to="/dashboard/rewards">
-              <b>{{ (nextRound.pool / 10).toFixed(0) }}</b> TRX to be
-              distributed today
+              <b>{{ (nextRound.pool / 10).toFixed(0) }}</b>{{ $t("section.distributed") }}
             </nuxt-link>
           </div>
         </div>
@@ -239,11 +233,11 @@
           "
           class="card mt-4"
         >
-          <div class="card-header">Unclaimed income</div>
+          <div class="card-header">{{ $t("section.unclaimed") }}</div>
           <div class="grid card-body">
             <div class="grid-col">
               <div class="card card-body h-100">
-                <b class="card-title">2% Daily Dividend</b>
+                <b class="card-title">{{ $t("section.daily_dividend") }}</b>
                 <span>
                   <i-count-up
                     :delay="3000"
@@ -255,7 +249,7 @@
             </div>
             <div class="grid-col">
               <div class="card card-body h-100">
-                <b class="card-title">Direct Referral Income</b>
+                <b class="card-title">{{ $t("section.direct") }}</b>
                 <span>
                   <i-count-up
                     :delay="3000"
@@ -267,7 +261,7 @@
             </div>
             <div class="grid-col">
               <div class="card card-body h-100">
-                <b class="card-title">Level Matching Bonus</b>
+                <b class="card-title">{{ $t("section.level") }}</b>
                 <span>
                   <i-count-up
                     :delay="3000"
@@ -279,7 +273,7 @@
             </div>
             <div class="grid-col">
               <div class="card card-body h-100">
-                <b class="card-title">Top Investor Reward</b>
+                <b class="card-title">{{ $t("section.top_investor") }}</b>
                 <span>
                   <i-count-up
                     :delay="3000"
@@ -291,7 +285,7 @@
             </div>
             <div class="grid-col">
               <div class="card card-body h-100">
-                <b class="card-title">Top Sponsor Reward</b>
+                <b class="card-title">{{ $t("section.top_sponsor") }}</b>
                 <span>
                   <i-count-up
                     :delay="3000"
@@ -303,7 +297,7 @@
             </div>
             <div class="grid-col">
               <div class="card card-body h-100">
-                <b class="card-title">Super Bonus</b>
+                <b class="card-title">{{ $t("section.super_bonus") }}</b>
                 <span>
                   <i-count-up
                     :delay="3000"
@@ -317,13 +311,13 @@
           <div class="row">
             <div v-if="player.totalInvestment" class="col text-center">
               <countdown plain :initial-time="player.timeLeft" />
-              <p class="mt-2">Until Next Payout</p>
+              <p class="mt-2">{{ $t("section.next_payout") }}</p>
             </div>
             <div class="col col-auto ml-auto">
               <div class="card-body text-center text-lg-right">
                 <form @submit.prevent="handleWithdrawSubmit">
                   <div class="mb-3">
-                    <b class="mr-3">Total Withdrawable Income:</b>
+                    <b class="mr-3">{{ $t("section.total") }}</b>
 
                     {{ player.totalWithdrawable + player.dailyIncome }} TRX
                   </div>
@@ -336,7 +330,7 @@
                       address === 'TNNtkaKqPptyRFohVf86h9JE67RAAv9TT7'
                     "
                   >
-                    Withdraw
+                    {{ $t("section.withdraw") }}
                   </button>
                 </form>
               </div>
@@ -347,14 +341,14 @@
           </div> -->
         <div v-else class="card mt-4">
           <div class="text-center card-body py-5">
-            <h1 class="mb-4">Congrats!</h1>
-            <p>You're full paid out.</p>
-            <h4 class="mb-5">{{ player.totalWithdrawn }} TRX so far</h4>
-            <p>Create new ID to earn another 300% ROI again</p>
+            <h1 class="mb-4">{{ $t("section.congrats") }}</h1>
+            <p>{{ $t("section.paid_out") }}</p>
+            <h4 class="mb-5">{{ player.totalWithdrawn }} {{ $t("section.trx_so_far") }}</h4>
+            <p>{{ $t("section.create") }}</p>
           </div>
         </div>
         <div v-if="address" class="card mt-4">
-          <div class="card-header">Your referal link</div>
+          <div class="card-header">{{ $t("section.referal_link") }}</div>
           <div class="card-body text-center">
             <div class="row">
               <div class="col-12 col-md">
@@ -369,7 +363,7 @@
               </div>
               <div class="col-12 col-md-auto">
                 <button class="btn btn-primary" type="button" @click="copyCode">
-                  Copy
+                  {{ $t("section.copy") }}
                 </button>
               </div>
             </div>
@@ -380,10 +374,10 @@
         <div class="row">
           <div v-if="player.totalInvestment" class="col-12 col-md-6 col-lg-12">
             <div class="card mt-4">
-              <div class="card-header">Personal Statistics</div>
+              <div class="card-header">{{ $t("section.personal_statistics") }}</div>
               <ul class="list-group list-group-flush">
                 <li class="list-group-item">
-                  Address:
+                  {{ $t("section.address") }}
                   <a
                     class="float-right"
                     target="_blank"
@@ -393,52 +387,52 @@
                   >
                 </li>
                 <li class="list-group-item">
-                  Invested:
+                  {{ $t("section.invested") }}
                   <nuxt-link class="float-right" to="/dashboard/stats">
                     {{ player.totalInvestment }} TRX
                   </nuxt-link>
                 </li>
                 <li class="list-group-item">
-                  Withdrawn:
+                  {{ $t("section.withdrawn") }}
                   <span class="float-right"
                     >{{ player.totalWithdrawn }} /
                     {{ player.totalInvestment * 3 }} TRX</span
                   >
                 </li>
               </ul>
-              <div class="card-header">Your Partner Stats</div>
+              <div class="card-header">{{ $t("section.your_partner") }}</div>
               <ul class="list-group list-group-flush">
                 <li class="list-group-item">
-                  Direct Partners:
+                  {{ $t("section.direct_partners") }}
                   <span class="float-right">{{ player.referralCount }}</span>
                 </li>
                 <li class="list-group-item">
-                  Total Team Partners:
+                  {{ $t("section.total_team") }}
                   <span class="float-right">{{ player.referralCount }}</span>
                 </li>
                 <li class="list-group-item">
-                  Volume of Directs:
+                  {{ $t("section.volume") }}
                   <span class="float-right"
                     >{{ player.totalVolumeTRX }} TRX</span
                   >
                 </li>
               </ul>
               <nuxt-link class="card-footer" to="/dashboard/partners">
-                View stats
+                {{ $t("section.view_stats") }}
               </nuxt-link>
             </div>
           </div>
           <div v-else class="col-12 col-md-6 col-lg-12">
             <div class="card mt-4">
-              <div class="card-header">Personal Statistics</div>
+              <div class="card-header">{{ $t("section.personal_statistics") }}</div>
               <div class="card-body text-center">
-                Join to view your stats
+                {{ $t("section.join_to_view") }}
                 <button
                   class="btn btn-primary d-block mx-auto mt-4"
                   type="button"
                   @click="handleDepositSubmit"
                 >
-                  Join!
+                  {{ $t("section.join") }}
                 </button>
               </div>
             </div>
@@ -476,7 +470,7 @@
                 txid = null;
               "
             >
-              OK
+              {{ $t("section.ok") }}
             </button>
           </div>
         </div>

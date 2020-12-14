@@ -40,8 +40,10 @@
     "ethereum-input-data-decoder": "^0.3.0",
     "express": "^4.17.1",
     "identicon.js": "^2.3.3",
+    "klona": "^2.0.4",
     "nuxt": "^2.13.3",
     "nuxt-fontawesome": "^0.4.0",
+    "nuxt-i18n": "^6.16.0",
     "openzeppelin-solidity": "3.1.0",
     "tronweb": "^3.0.0",
     "vue-countup-v2": "^4.0.0"
