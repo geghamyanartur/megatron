@@ -9,11 +9,11 @@
           <p class="top-block-text animate__animated animate__fadeInUp">
             Decentralized & Secure Smart Contract Fund.
           </p>
-          <button
+          <!-- <button
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
           >
             Invest Now!
-          </button>
+          </button> -->
         </div>
         <div class="top-block">
           <div class="top-block-content">
@@ -74,7 +74,14 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <h3 class="title mb-md-n5">investment packs</h3>
+            <h3 class="title mb-5">investment packs</h3>
+            <div class="text-center">
+              <button
+                class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
+              >
+                Invest Now!
+              </button>
+            </div>
           </div>
           <div
             v-for="(planet, index) of planets"
