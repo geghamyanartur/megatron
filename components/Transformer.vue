@@ -5,7 +5,7 @@
         <div class="col-lg-7 mb-4">
           <statistics
             icon="bookmark"
-            title="dividends"
+            :title="$t('transformer.card.title')"
             class="transformer-card transformer-card-first"
           >
             <div class="p-4">
@@ -24,25 +24,28 @@
               <p class="text-muted smaller text-sm-left text-center">
                 {{ $t("transformer.card.referral_included") }}
               </p>
-              <div class="d-lg-flex text-center mt-5">
-                <p class="text-muted smaller pr-lg-2">
-                  {{ $t("transformer.card.transaction") }}
-                </p>
-                <div class="text-center ml-auto">
-                  <button
-                    class="btn btn-danger-second d-lg-block text-uppercase mb-3 btn-sm ml-auto"
-                  >
-                    {{ $t("transformer.card.withdraw") }}
-                  </button>
-                  <div>
+              <div class="mt-5">
+                <div
+                  class="d-flex justify-content-center justify-content-sm-end align-items-center flex-sm-row flex-column mb-4"
+                >
+                  <div class="order-sm-1 order-2">
                     <nuxt-link
                       to="/dashboard"
-                      class="text-gradient-warning-border text-capitalize"
+                      class="text-gradient-warning-border text-capitalize mr-sm-5 pb-1"
                     >
-                      {{ $t("transformer.card.view_all") }}
+                      {{ $t("transformer.card.details") }}
                     </nuxt-link>
+                    
                   </div>
+                  <button
+                    class="btn btn-danger-second  mb-3 d-lg-block text-uppercase btn-sm order-sm-2 order-1"
+                  >
+                    {{ $t("transformer.card.claim_all") }}
+                  </button>
                 </div>
+                <p class="text-muted smaller pr-lg-2 text-center text-sm-right">
+                  {{ $t("transformer.card.transaction") }}
+                </p>
               </div>
             </div>
           </statistics>
@@ -51,7 +54,7 @@
         <div class="col-lg-7">
           <statistics
             icon="user"
-            title="referral program"
+            :title="$t('transformer.card.ref_program')"
             class="transformer-card"
           >
             <div
@@ -98,17 +101,17 @@
                   </tr>
                 </tbody>
               </table>
-              <div class="d-sm-flex justify-content-between text-center">
-                <p class="small">{{ $t("transformer.card.payout") }}</p>
-                <p class="small">0.00 TRX + 0.00 MTR</p>
-              </div>
-              <div class="text-sm-right text-center">
+              <div class="text-center mb-4">
                 <nuxt-link
                   to="/partners"
                   class="text-gradient-warning-border text-capitalize"
                 >
                   {{ $t("transformer.card.view_all") }}
                 </nuxt-link>
+              </div>
+              <div class="d-sm-flex justify-content-between text-center">
+                <p class="small mb-0">{{ $t("transformer.card.payout") }}</p>
+                <p class="small mb-0">0.00 TRX + 0.00 MTR</p>
               </div>
             </div>
           </statistics>

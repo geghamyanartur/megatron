@@ -28,13 +28,13 @@
               <div class="planet-block-border">
                 <div class="planet-block-group">
                   <div class="text-center mr-sm-5">
-                    <p>{{ $t("planets.profit") }}</p>
+                    <p>{{ $t("planets.profit") }}*</p>
                     <p class="planet-block-border-text font-weight-bold">
                       {{ planet.profit }} %/{{ $t("planets.day") }}
                     </p>
                   </div>
                   <div class="text-center mr-sm-5">
-                    <p>Period</p>
+                    <p>{{ $t("planets.period") }}</p>
                     <p class="planet-block-border-text font-weight-bold">
                       {{ planet.days }} {{ $t("planets.days") }}
                     </p>

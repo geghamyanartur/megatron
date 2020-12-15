@@ -3,7 +3,7 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
-          <statistics icon="messenger" title="Personal statistics">
+          <statistics icon="messenger" :title="$t('dashboard.title_statistics')">
             <div class="table-responsive">
               <table class="table table-statistics">
                 <tbody>
@@ -45,7 +45,7 @@
           </statistics>
         </div>
         <div class="col-lg-6">
-          <statistics icon="messenger" title="Partner statistics">
+          <statistics icon="messenger" :title="$t('dashboard.title_reffer')">
             <div class="table-responsive">
               <table class="table table-statistics">
                 <tbody>
@@ -77,7 +77,7 @@
           </statistics>
         </div>
         <div class="col-12">
-          <statistics icon="download" title="Investment">
+          <statistics icon="download" :title="$t('dashboard.title_investment')">
             <div class="table-responsive">
               <table class="table table-statistics text-align-center">
                 <thead>

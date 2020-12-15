@@ -6,7 +6,7 @@
           <div class="modal-content">
             <div class="modal-header mb-4 mb-sm-5">
               <h4 class="modal-title text-light m-auto pt-0">
-                {{ $t("UnlockWallet.connect") }}
+                {{ $t("unlockWallet.connect") }}
               </h4>
               <button
                 type="button"
@@ -33,10 +33,10 @@
 
             <div class="modal-body">
               <p class="text">
-                {{ $t("UnlockWallet.please") }}
+                {{ $t("unlockWallet.please") }}
                 <a href="#" class="tron-link">Megatron</a>
                 <br />
-                {{ $t("UnlockWallet.tron_wallet") }}
+                {{ $t("unlockWallet.tron_wallet") }}
               </p>
               <div class="d-flex">
                 <a

@@ -3,7 +3,7 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
-          <statistics icon="add-user" title="Your referral">
+          <statistics icon="add-user" :title="$t('partners.title_ref')">
             <div class="text-center p-4 small">
               <u v-if="address">
                 {{ address.slice(0, 20) }}....{{
@@ -21,7 +21,7 @@
             </div>
           </statistics>
 
-          <statistics v-if="address" icon="ticket" title="Your referral link">
+          <statistics v-if="address" icon="ticket" :title="$t('partners.title_link')">
             <input
               class="tron-link position-absolute"
               style="opacity: 0"
@@ -47,7 +47,7 @@
               </div>
             </div>
           </statistics>
-          <statistics icon="users" title="direct partners">
+          <statistics icon="users" :title="$t('partners.title_partners')">
             <div class="table-responsive">
               <table class="table p-2">
                 <tbody v-if="!isPartnersAre" class="text-center">
@@ -76,7 +76,7 @@
           </statistics>
         </div>
         <div class="col-lg-6">
-          <statistics icon="users" title="Team Partners">
+          <statistics icon="users" :title="$t('partners.title_team')">
             <div class="table-responsive">
               <table class="table table-statistics text-align-center">
                 <thead>

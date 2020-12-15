@@ -37,23 +37,30 @@ export default {
 
   transformer: {
     card: {
+      title:"Dividents",
       referal_rewards: "Referral rewards:",
       withdrawable: "Withdrawable:",
       referral_included: "Referral rewards included",
-      transaction: "You should have 1-2 MTR for the transaction fee",
-      withdraw: "Withdraw",
+      transaction: "You should have 1-2 TRX for the transaction fee",
+      claim_all: "Claim All",
 
+      ref_program:"referral program",
       link: "Your referral link:",
       ref: "Referral",
       ref_rewards: "Referral rewards",
       payout: "Total referral rewards payout:",
+      details: "Details",
       view_all: "View All",
     },
   },
 
   partners: {
+    title_ref:"Your referrer",
+    title_link:"Your referral link",
+    title_partners:"direct partners",
+    title_team:"Team Partners",
     copy: "Copy",
-    text: "There are no any direct partners",
+    text: "You have no direct partners",
     address: "address",
     invested: "invested",
     level: "Level",
@@ -62,17 +69,20 @@ export default {
   },
 
   dashboard: {
+    title_statistics:"PERSONAL STATISTICS",
     address: "Address",
     invested: "invested",
     income: "Passive income",
     per_day: "per day",
     withdrawn: "Withdrawn",
 
+    title_reffer:"Partner statistics",
     reffer: "reffer",
     direct: "direct partners",
     total: "Total team",
     volume: "volume of directs",
 
+    title_investment: "Investment",
     package: "Package",
     investment: "Investmen",
     date: "date",
@@ -82,7 +92,7 @@ export default {
   faqSection: {
     title: "Have a Question?",
     look_here: "Look Here!",
-    faq:"Faq",
+    faq: "Faq",
 
     accordion: [
       {
@@ -112,7 +122,7 @@ export default {
     ],
   },
 
-  UnlockWallet: {
+  unlockWallet: {
     connect: "Connect with your wallet",
     please: "Please, log in to your TRON wallet to connect with",
     tron_wallet:
@@ -122,6 +132,7 @@ export default {
   planets: {
     daily: "Daily ROI",
     profit: "Profit",
+    period: "Period",
     day: "day",
     days: "Days",
     total: "Total",
@@ -129,6 +140,8 @@ export default {
     invest_button: "INVEST",
     in: "in",
     and: "and",
+    per_day:"PER DAY",
+    plus_above:"plus above MTR"
   },
   footer: {
     title: "Contact",
