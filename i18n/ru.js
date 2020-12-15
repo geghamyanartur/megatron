@@ -69,7 +69,6 @@ export default {
     withdrawn: "Withdrawn",
 
     reffer: "reffer",
-
     direct: "direct partners",
     total: "Total team",
     volume: "volume of directs",
@@ -87,7 +86,7 @@ export default {
     accordion: [
       {
         isVisible: false,
-        question: "adsfasdfafsdasdfasdf",
+        question: "How to invest on desktop?",
         answer:
           "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
       },
@@ -119,8 +118,18 @@ export default {
       "Don't have a TRON wallet yet? Click below to install the  TronLink browser extension for Chrome or Klever app for mobile.",
   },
 
-  //   planets: {
-  //     daily:'Daily ROI',
-
-  //   }
+  planets: {
+    daily: "Daily ROI",
+    profit: "Profit",
+    day: "day",
+    days: "Days",
+    total: "Total",
+    invest: "Invest:",
+    invest_button: "INVEST",
+    in: "in",
+    and: "and",
+  },
+  footer: {
+    title: "Contact",
+  },
 };

@@ -33,7 +33,7 @@
         <div class="col-lg-6">
           <div class="accordion-faq">
             <h2 class="text-gradient-secondary faq-title text-uppercase">
-              {{ $t("faqSection.title") }}
+              {{ $t("faq") }}
             </h2>
             <div id="accordion" class="accordion">
               <div
@@ -85,7 +85,6 @@
 export default {
   data() {
     return {
-      test: this.$t("faqSection.title"),
       accordion: this.$t("faqSection.accordion"),
     };
   },
