@@ -11,8 +11,9 @@
           <p class="top-block-text animate__animated animate__fadeInUp">
             {{ $t("header.title") }}
           </p>
+          <!-- v-scroll-to="'#investPacks'" -->
           <button
-            v-scroll-to="'#investPacks'"
+            @click="scroll"
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
           >
             {{ $t("header.button") }}
@@ -82,7 +83,7 @@
     </section>
 
     <section class="planet-block">
-      <div class="container" id="investPacks">
+      <div class="container">
         <div class="row">
           <div class="col-12">
             <h3 class="title mb-md-n5">{{ $t("title") }}</h3>
@@ -93,6 +94,7 @@
             class="col-sm-10 mx-auto"
           >
             <planets
+              id="investPacks"
               :profit="planet.profit"
               :shadow="planet.shadow"
               :img="planet.img"
@@ -514,6 +516,10 @@ export default {
       });
   },
   methods: {
+    scroll() {
+      let el = document.getElementById("investPacks");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    },
     ...mapActions({
       login: "auth/login",
       loadPlayer: "auth/loadPlayer",
