@@ -11,7 +11,6 @@
           <p class="top-block-text animate__animated animate__fadeInUp">
             {{ $t("header.title") }}
           </p>
-          <!-- v-scroll-to="'#investPacks'" -->
           <button
             @click="scroll"
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
@@ -91,10 +90,10 @@
           <div
             v-for="(planet, index) of planets"
             :key="index"
+            id="investPacks"
             class="col-sm-10 mx-auto"
           >
             <planets
-              id="investPacks"
               :profit="planet.profit"
               :shadow="planet.shadow"
               :img="planet.img"
