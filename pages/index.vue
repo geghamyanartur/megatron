@@ -81,39 +81,15 @@
       </div>
     </section>
 
-    <section class="planet-block">
+    <section class="planet-block" id="investPacks">
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <h3 class="title mb-md-n5">{{ $t("title") }}</h3>
-          </div>
-          <div
-            v-for="(planet, index) of planets"
-            :key="index"
-            id="investPacks"
-            class="col-sm-10 mx-auto"
-          >
-            <planets
-              :profit="planet.profit"
-              :shadow="planet.shadow"
-              :img="planet.img"
-              :title="planet.title"
-              :percent="planet.percent"
-              :btn-class="planet.btnClass"
-              :planetClass="planet.planetClass"
-              :class="index > 1 && !isAllVisible ? 'd-none d-lg-block' : ''"
-              :days="planet.days"
-              :total-percent="planet.totalPercent"
-              :trx-percent="planet.trxPercent"
-              :mtr-percent="planet.mtrPercent"
-              :invest="planet.invest"
-              :balance="planet.balance"
-              :from-mtr="planet.fromMtr"
-              :to-mtr="planet.toMtr"
-            />
+            <h3 class="title mb-lg-n5">{{ $t("title") }}</h3>
+            <planets :isAllVisible="isAllVisible"/>
           </div>
         </div>
-        <div class="d-block d-md-none text-center mt-2">
+        <div class="d-block d-lg-none text-center mt-2">
           <button
             class="btn mt-5"
             @click="isAllVisible = true"
@@ -242,11 +218,6 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import ICountUp from "vue-countup-v2";
-import mars from "@/assets/images/mars.png";
-import pluton from "@/assets/images/pluton.png";
-import earth from "@/assets/images/earth.png";
-import venera from "@/assets/images/venera.png";
-import neptun from "@/assets/images/neptun.png";
 import GlobalStats from "~/components/GlobalStats";
 import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
@@ -314,93 +285,6 @@ export default {
   data() {
     return {
       isAllVisible: false,
-      planets: [
-        {
-          shadow: "shadow-warning",
-          img: mars,
-          title: "SOLARIS",
-          percent: "2",
-          btnClass: "btn-warning",
-          planetClass: "",
-          profit: 2,
-          days: 300,
-          totalPercent: 600,
-          trxPercent: 1,
-          mtrPercent: 1,
-          invest: 10,
-          balance: 25000,
-          fromMtr: "MTR –",
-          toMtr: "MTR",
-        },
-        {
-          shadow: "shadow-primary",
-          img: venera,
-          title: "Caprica",
-          percent: "2.5",
-          btnClass: "btn-primary",
-          planetClass: "ovaled",
-          profit: 2.5,
-          days: 300,
-          totalPercent: 750,
-          trxPercent: 1.25,
-          mtrPercent: 1.25,
-          invest: 50000,
-          balance: 250000,
-          fromMtr: "MTR –",
-          toMtr: "MTR",
-        },
-        {
-          shadow: "shadow-slate",
-          img: neptun,
-          title: "GALLIFREY",
-          percent: "3",
-          btnClass: "btn-slate",
-          planetClass: "ovaled",
-          profit: 3,
-          days: 300,
-          totalPercent: 900,
-          trxPercent: 1.5,
-          mtrPercent: 1.5,
-          invest: 500000,
-          balance: 1000000,
-          fromMtr: "MTR –",
-          toMtr: "MTR",
-        },
-        {
-          shadow: "shadow-danger",
-          img: pluton,
-          title: "KRYPTON",
-          percent: "3.5",
-          btnClass: "btn-danger",
-          planetClass: "",
-          profit: 3.5,
-          days: 300,
-          totalPercent: 1050,
-          trxPercent: 1.75,
-          mtrPercent: 1.75,
-          invest: 1500000,
-          balance: 3000000,
-          fromMtr: "MTR –",
-          toMtr: "MTR",
-        },
-        {
-          shadow: "shadow-info",
-          img: earth,
-          title: "TERRA PRIME",
-          percent: "4",
-          btnClass: "btn-info",
-          planetClass: "ovaled",
-          profit: 4,
-          days: 300,
-          totalPercent: 1200,
-          trxPercent: 2,
-          mtrPercent: 2,
-          invest: 5000000,
-          balance: "",
-          fromMtr: "MTR",
-          toMtr: "plus above MTR",
-        },
-      ],
       amount: 2000,
       message: null,
       txid: null,
@@ -517,7 +401,7 @@ export default {
   methods: {
     scroll() {
       let el = document.getElementById("investPacks");
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     },
     ...mapActions({
       login: "auth/login",
