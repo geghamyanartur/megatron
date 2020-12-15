@@ -20,7 +20,7 @@
         >
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">{{ $t("home") }}</a>
+              <a class="nav-link navbar-text" href="/">{{ $t("home") }}</a>
             </li>
             <li class="nav-item">
               <a class="nav-link navbar-text" href="#">{{ $t("about") }}</a>
@@ -73,8 +73,17 @@
                 :class="{ show: isDropdownActive }"
                 aria-labelledby="dropdownMenuButton"
               >
-                <a class="dropdown-item" href="#">Ru</a>
-                <a class="dropdown-item" href="#">Arm</a>
+                <!-- <a class="dropdown-item" href="#">Ru</a>
+                <a class="dropdown-item" href="#">Arm</a> -->
+                <nuxt-link
+                  v-for="locale of $i18n.locales"
+                  :key="locale.code"
+                  class="dropdown-item"
+                  :to="switchLocalePath(locale.code)"
+                  @click.native="langDropdown"
+                >
+                  {{ locale.name }}
+                </nuxt-link>
               </div>
             </div>
           </div>
@@ -91,23 +100,6 @@
           <span class="navbar-toggler-icon"></span>
           <span class="navbar-toggler-icon"></span>
         </button>
-        <!-- <ul class="ml-auto navbar-nav ml-auto">
-          <li v-if="address" class="nav-item dropdown text-white">
-            <a href="#" class="nav-link m-0 p-0">
-              <span class="d-none d-sm-inline text-white"
-                >{{ address.slice(0, 5) }}...{{ address.slice(-5) }}</span
-              >
-              <img
-                src="~/assets/images/check.png"
-                alt
-                height="48"
-                class="rounded-circle mx-2"
-              />
-            </a>
-            <b-dropdown-item href="#">My Profile</b-dropdown-item>
-          <hr>
-          </li>
-        </ul> -->
       </div>
     </div>
   </header>
@@ -117,8 +109,6 @@
 import { mapGetters, mapActions } from "vuex";
 
 export default {
-  components: {},
-  // props: ["isDropdownActive", "isNavbarOpen", "isModalOpen"],
   data() {
     return {
       menuItems: [],
@@ -133,6 +123,11 @@ export default {
     }),
   },
   methods: {
+    langDropdown() {
+      this.isDropdownActive = false;
+      this.isNavbarOpen = false;
+      document.getElementById("__nuxt").style.overflow = "auto";
+    },
     ...mapActions({
       login: "auth/login",
     }),

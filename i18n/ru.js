@@ -25,11 +25,13 @@ export default {
     total_dividends: "",
 
     title_projects: "",
-    title_projects_text: "",
+    title_projects_text:
+      "",
     title_dividend: " ",
-    title_dividend_text: "",
+    title_dividend_text:"",
     title_referral: " ",
-    title_referral_text: "",
+    title_referral_text:
+      "",
   },
 
   transformer: {
@@ -73,7 +75,7 @@ export default {
     package: "",
     investment: "",
     date: "",
-    withdrawal: "Withrawal",
+    withdrawal: "",
   },
 
   faqSection: {
@@ -84,22 +86,26 @@ export default {
       {
         isVisible: false,
         question: "",
-        answer: "",
+        answer:
+          "",
       },
       {
         isVisible: false,
         question: "",
-        answer: " ",
+        answer:
+          " ",
       },
       {
         isVisible: false,
         question: "",
-        answer: "",
+        answer:
+          "",
       },
       {
         question: "",
         isVisible: false,
-        answer: "",
+        answer:
+          "",
       },
     ],
   },
@@ -107,7 +113,8 @@ export default {
   unlockWallet: {
     connect: "",
     please: "",
-    tron_wallet: "",
+    tron_wallet:
+      "",
   },
 
   planets: {
