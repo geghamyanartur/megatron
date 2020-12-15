@@ -17,7 +17,7 @@
           <div class="planet-block-border">
             <div class="planet-block-group">
               <div class="text-center mr-sm-5">
-                <p>{{ $t("planets.profit") }}</p>
+                <p>{{ $t("planets.profit") }}*</p>
                 <p class="planet-block-border-text font-weight-bold">
                   {{ profit }} %/{{ $t("planets.day") }}
                 </p>
