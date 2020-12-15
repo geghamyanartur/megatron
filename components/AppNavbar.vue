@@ -20,7 +20,7 @@
         >
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">{{ $t("home") }}</a>
+              <a class="nav-link navbar-text" href="/">{{ $t("home") }}</a>
             </li>
             <li class="nav-item">
               <a class="nav-link navbar-text" href="#">{{ $t("about") }}</a>
