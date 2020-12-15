@@ -1,6 +1,6 @@
 <template>
-  <div id="app" :class="{ 'overflow-hidden': isNavbarOpen }">
-    <app-navbar :toggle="toggleDropdown" />
+  <div id="app">
+    <app-navbar />
     <nuxt />
     <app-footer />
 
@@ -24,7 +24,6 @@ export default {
   data() {
     return {
       interval: null,
-      isNavbarOpen: false,
       isDropdownActive: false,
       isPopupOpen: false,
     };
@@ -70,9 +69,6 @@ export default {
   },
 
   created() {
-    this.$nuxt.$on("toggleDropdown", () => {
-      this.isDropdownActive = !this.isDropdownActive;
-    });
     this.$nuxt.$on("openPopup", () => {
       this.isPopupOpen = !this.isPopupOpen;
     });
@@ -88,9 +84,6 @@ export default {
     ...mapActions({
       login: "auth/login",
     }),
-    toggleDropdown() {
-      this.isDropdownActive = !this.isDropdownActive;
-    },
     openPopup() {
       this.isPopupOpen = true;
     },
