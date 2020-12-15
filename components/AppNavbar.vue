@@ -20,13 +20,13 @@
         >
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">{{ $t('home') }}</a>
+              <a class="nav-link navbar-text" href="#">{{ $t("home") }}</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">{{ $t('about') }}</a>
+              <a class="nav-link navbar-text" href="#">{{ $t("about") }}</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">{{ $t('contract') }}</a>
+              <a class="nav-link navbar-text" href="#">{{ $t("contract") }}</a>
             </li>
           </ul>
           <div
@@ -49,7 +49,7 @@
               type="button"
               @click="$nuxt.$emit('openPopup')"
             >
-              {{ $t('unlock_wallet') }}
+              {{ $t("unlock_wallet") }}
             </button>
           </div>
 
@@ -118,10 +118,13 @@ import { mapGetters, mapActions } from "vuex";
 
 export default {
   components: {},
-  props: ["isDropdownActive", "isNavbarOpen", "isModalOpen"],
+  // props: ["isDropdownActive", "isNavbarOpen", "isModalOpen"],
   data() {
     return {
       menuItems: [],
+      isDropdownActive: false,
+      isNavbarOpen: false,
+      isModalOpen: false,
     };
   },
   computed: {
@@ -138,7 +141,6 @@ export default {
     },
     handleNavBar() {
       this.isNavbarOpen = !this.isNavbarOpen;
-      console.log(this.isNavbarOpen);
       if (this.isNavbarOpen) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";

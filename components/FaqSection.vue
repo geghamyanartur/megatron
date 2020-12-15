@@ -33,7 +33,7 @@
         <div class="col-lg-6">
           <div class="accordion-faq">
             <h2 class="text-gradient-secondary faq-title text-uppercase">
-              {{ $t("faqSection.faq") }}
+              {{ $t("faqSection.title") }}
             </h2>
             <div id="accordion" class="accordion">
               <div
@@ -85,32 +85,8 @@
 export default {
   data() {
     return {
-      accordion: [
-        {
-          isVisible: false,
-          question: "How to invest on desktop?",
-          answer:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
-        },
-        {
-          isVisible: false,
-          question: " How to invest on mobile?",
-          answer:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. ",
-        },
-        {
-          isVisible: false,
-          question: "How is the fund distributed?",
-          answer:
-            "Technical support: 3% <br/> Marketing: 3% <br/> Refferal: 5%-2-%-0.5%",
-        },
-        {
-          question: "What is the refferal programm?",
-          isVisible: false,
-          answer:
-            "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. ",
-        },
-      ],
+      test: this.$t("faqSection.title"),
+      accordion: this.$t("faqSection.accordion"),
     };
   },
 };

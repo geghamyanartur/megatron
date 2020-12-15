@@ -83,16 +83,32 @@ export default {
     title: "Have a Question?",
     look_here: "Look Here!",
 
-    faq: "Faq",
-    // desktop:'How to invest on desktop?',
-    // desktop_answer:'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-    // mobile:'How to invest on mobile?',
-    // mobile_answer:'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-    // distributed:'How is the fund distributed?',
-    // distributed_answer:'Technical support: 3% <br/> Marketing: 3% <br/> Refferal: 5%-2-%-0.5%',
-    // programm:'What is the refferal programm?',
-    // programm_answer:'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-
+    accordion: [
+      {
+        isVisible: false,
+        question: "How to invest on desktop?",
+        answer:
+          "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
+      },
+      {
+        isVisible: false,
+        question: "How to invest on mobile?",
+        answer:
+          "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. ",
+      },
+      {
+        isVisible: false,
+        question: "How is the fund distributed?",
+        answer:
+          "Technical support: 3% <br/> Marketing: 3% <br/> Refferal: 5%-2-%-0.5%",
+      },
+      {
+        question: "What is the refferal programm?",
+        isVisible: false,
+        answer:
+          "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. ",
+      },
+    ],
   },
 
   UnlockWallet: {
