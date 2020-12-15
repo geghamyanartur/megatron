@@ -40,7 +40,7 @@ export default {
       referal_rewards: "Referral rewards:",
       withdrawable: "Withdrawable:",
       referral_included: "Referral rewards included",
-      transaction: "You should have 1-2 MTR for the transaction fee",
+      transaction: "You should have 1-2 TRX for the transaction fee",
       withdraw: "Withdraw",
 
       link: "Your referral link:",
@@ -53,7 +53,7 @@ export default {
 
   partners: {
     copy: "Copy",
-    text: "There are no any direct partners",
+    text: "You have no direct partners",
     address: "address",
     invested: "invested",
     level: "Level",

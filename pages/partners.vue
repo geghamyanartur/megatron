@@ -3,7 +3,7 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
-          <statistics icon="add-user" title="Your referral">
+          <statistics icon="add-user" title="Your referrer">
             <div class="text-center p-4 small">
               <u v-if="address">
                 {{ address.slice(0, 20) }}....{{

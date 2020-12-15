@@ -59,10 +59,10 @@
                 <p class="smaller text-white mt-3" v-if="!investAmount">
                   * {{ trxPercent }}% {{ $t("planets.in") }} TRX
                   {{ $t("planets.and") }} {{ mtrPercent }}%
-                  {{ $t("planets.in") }} MTR
+                  {{ $t("planets.in") }} MTR PER DAY
                 </p>
                 <p class="smaller text-white mt-3" v-else>
-                  * {{ dailyProfit }} TRX + {{ dailyProfit }} MTR
+                  * {{ dailyProfit }} TRX + {{ dailyProfit }} MTR PER DAY
                 </p>
               </div>
             </div>
