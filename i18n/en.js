@@ -37,12 +37,14 @@ export default {
 
   transformer: {
     card: {
+      title:"Dividents",
       referal_rewards: "Referral rewards:",
       withdrawable: "Withdrawable:",
       referral_included: "Referral rewards included",
       transaction: "You should have 1-2 TRX for the transaction fee",
       withdraw: "Withdraw",
 
+      ref_program:"referral program",
       link: "Your referral link:",
       ref: "Referral",
       ref_rewards: "Referral rewards",
@@ -52,6 +54,10 @@ export default {
   },
 
   partners: {
+    title_ref:"Your referrer",
+    title_link:"Your referral link",
+    title_partners:"direct partners",
+    title_team:"Team Partners",
     copy: "Copy",
     text: "You have no direct partners",
     address: "address",
@@ -62,17 +68,20 @@ export default {
   },
 
   dashboard: {
+    title_statistics:"PERSONAL STATISTICS",
     address: "Address",
     invested: "invested",
     income: "Passive income",
     per_day: "per day",
     withdrawn: "Withdrawn",
 
+    title_reffer:"Partner statistics",
     reffer: "reffer",
     direct: "direct partners",
     total: "Total team",
     volume: "volume of directs",
 
+    title_investment: "Investment",
     package: "Package",
     investment: "Investmen",
     date: "date",
@@ -122,6 +131,7 @@ export default {
   planets: {
     daily: "Daily ROI",
     profit: "Profit",
+    period: "Period",
     day: "day",
     days: "Days",
     total: "Total",
@@ -129,6 +139,8 @@ export default {
     invest_button: "INVEST",
     in: "in",
     and: "and",
+    per_day:"PER DAY",
+    plus_above:"plus above MTR"
   },
   footer: {
     title: "Contact",

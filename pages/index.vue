@@ -398,7 +398,7 @@ export default {
           invest: 5000000,
           balance: "",
           fromMtr: "MTR",
-          toMtr: "plus above MTR",
+          toMtr: this.$t("planets.plus_above"),
         },
       ],
       amount: 2000,

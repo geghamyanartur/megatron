@@ -33,7 +33,7 @@
         <div class="col-lg-6">
           <div class="accordion-faq">
             <h2 class="text-gradient-secondary faq-title text-uppercase">
-              {{ $t("faq") }}
+             {{ $t("faqSection.faq") }}
             </h2>
             <div id="accordion" class="accordion">
               <div

@@ -5,7 +5,7 @@
         <div class="col-lg-7 mb-4">
           <statistics
             icon="bookmark"
-            title="dividends"
+            :title="$t('transformer.card.title')"
             class="transformer-card transformer-card-first"
           >
             <div class="p-4">
@@ -51,7 +51,7 @@
         <div class="col-lg-7">
           <statistics
             icon="user"
-            title="referral program"
+            :title="$t('transformer.card.ref_program')"
             class="transformer-card"
           >
             <div

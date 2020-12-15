@@ -23,7 +23,7 @@
                 </p>
               </div>
               <div class="text-center mr-sm-5">
-                <p>Period</p>
+                <p>{{ $t("planets.period") }}</p>
                 <p class="planet-block-border-text font-weight-bold">
                   {{ days }} {{ $t("planets.days") }}
                 </p>
@@ -59,10 +59,11 @@
                 <p class="smaller text-white mt-3" v-if="!investAmount">
                   * {{ trxPercent }}% {{ $t("planets.in") }} TRX
                   {{ $t("planets.and") }} {{ mtrPercent }}%
-                  {{ $t("planets.in") }} MTR PER DAY
+                  {{ $t("planets.in") }} MTR {{ $t("planets.per_day") }}
                 </p>
                 <p class="smaller text-white mt-3" v-else>
-                  * {{ dailyProfit }} TRX + {{ dailyProfit }} MTR PER DAY
+                  * {{ dailyProfit }} TRX + {{ dailyProfit }} MTR
+                  {{ $t("planets.per_day") }}
                 </p>
               </div>
             </div>

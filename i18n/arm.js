@@ -34,12 +34,14 @@ export default {
 
   transformer: {
     card: {
+      title: "",
       referal_rewards: " :",
       withdrawable: ":",
       referral_included: "",
       transaction: "",
       withdraw: "",
 
+      ref_program: "",
       link: "",
       ref: "",
       ref_rewards: "",
@@ -49,6 +51,10 @@ export default {
   },
 
   partners: {
+    title_ref: "",
+    title_link: "",
+    title_partners: "",
+    title_team: "",
     copy: "",
     text: "",
     address: "",
@@ -59,17 +65,20 @@ export default {
   },
 
   dashboard: {
+    title_statistics: "",
     address: "",
     invested: "",
     income: " ",
     per_day: " ",
     withdrawn: "",
 
+    title_reffer: "",
     reffer: "",
     direct: "",
     total: "",
     volume: "",
 
+    title_investment: "",
     package: "",
     investment: "",
     date: "",
@@ -79,6 +88,7 @@ export default {
   faqSection: {
     title: "",
     look_here: "",
+    faq: "",
 
     accordion: [
       {
@@ -113,6 +123,7 @@ export default {
   planets: {
     daily: "",
     profit: "",
+    period: "",
     day: "",
     days: "",
     total: "",
@@ -120,6 +131,8 @@ export default {
     invest_button: "",
     in: "",
     and: "",
+    per_day: "",
+    plus_above: "",
   },
   footer: {
     title: "",
