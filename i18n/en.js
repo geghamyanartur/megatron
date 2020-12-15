@@ -113,7 +113,7 @@ export default {
     ],
   },
 
-  UnlockWallet: {
+  unlockWallet: {
     connect: "Connect with your wallet",
     please: "Please, log in to your TRON wallet to connect with",
     tron_wallet:
