@@ -82,6 +82,7 @@ export default {
   faqSection: {
     title: "Have a Question?",
     look_here: "Look Here!",
+    faq:"Faq",
 
     accordion: [
       {

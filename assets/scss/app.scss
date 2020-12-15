@@ -288,6 +288,10 @@ body {
   }
 
   &-warning {
+    display: block !important;
+    @include media-breakpoint-up(sm) {
+      display: inline-block !important;
+    }
     &,
     &-border {
       background: linear-gradient(136.67deg, #da3239 8.34%, #ed7810 95.26%);
