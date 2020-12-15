@@ -82,7 +82,7 @@ export default {
   faqSection: {
     title: "Have a Question?",
     look_here: "Look Here!",
-    faq:"Faq",
+    faq: "Faq",
 
     accordion: [
       {
@@ -112,7 +112,7 @@ export default {
     ],
   },
 
-  UnlockWallet: {
+  unlockWallet: {
     connect: "Connect with your wallet",
     please: "Please, log in to your TRON wallet to connect with",
     tron_wallet:
