@@ -26,9 +26,9 @@
               </p>
               <div class="mt-5">
                 <div
-                  class="d-flex justify-content-center justify-content-sm-end align-items-center flex-sm-row flex-column mb-4"
+                  class="d-flex justify-content-center flex-wrap justify-content-sm-end align-items-center flex-sm-row flex-column mb-4"
                 >
-                  <div class="order-sm-1 order-2">
+                  <div class="order-sm-1 order-3">
                     <nuxt-link
                       to="/dashboard"
                       class="text-gradient-warning-border text-capitalize mr-sm-5 pb-1"
@@ -42,10 +42,10 @@
                   >
                     {{ $t("transformer.card.claim_all") }}
                   </button>
+                  <p class="text-muted smaller w-100 order-lg-3 order-2 pr-lg-2 text-center text-sm-right">
+                    {{ $t("transformer.card.transaction") }}
+                  </p>
                 </div>
-                <p class="text-muted smaller pr-lg-2 text-center text-sm-right">
-                  {{ $t("transformer.card.transaction") }}
-                </p>
               </div>
             </div>
           </statistics>
