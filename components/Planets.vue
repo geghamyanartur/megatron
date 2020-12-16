@@ -67,13 +67,18 @@
                     </button>
                   </div>
                   <div class="mr-auto pl-3 order-lg-3 order-2">
-                    <p class="smaller text-white mt-3" v-if="!planet.investAmount">
+                    <p
+                      class="smaller text-white mt-3"
+                      v-if="!planet.investAmount"
+                    >
                       * {{ planet.trxPercent }}% {{ $t("planets.in") }} TRX
                       {{ $t("planets.and") }} {{ planet.mtrPercent }}%
                       {{ $t("planets.in") }} MTR
                     </p>
                     <p class="smaller text-white mt-3" v-else>
-                      * {{ dailyProfit(planet.percent, planet.investAmount) }} TRX +
+                      *
+                      {{ dailyProfit(planet.percent, planet.investAmount) }} TRX
+                      +
                       {{ dailyProfit(planet.percent, planet.investAmount) }} MTR
                     </p>
                   </div>
@@ -185,14 +190,12 @@ export default {
           invest: 5000000,
           balance: "",
           fromMtr: "MTR",
-          toMtr: "plus above MTR",
+          toMtr: this.$t("planets.plus_above"),
         },
       ],
     };
   },
-  props: [
-    "isAllVisible",
-  ],
+  props: ["isAllVisible"],
   methods: {
     dailyProfit(percent, investAmount) {
       return (percent * investAmount) / 100;

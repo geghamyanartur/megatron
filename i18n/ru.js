@@ -66,14 +66,14 @@ export default {
   },
 
   dashboard: {
-    title_statistics:"",
+    title_statistics: "",
     address: "",
     invested: "",
     income: " ",
     per_day: " ",
     withdrawn: "",
 
-    title_reffer:"",
+    title_reffer: "",
     reffer: "",
     direct: "",
     total: "",
@@ -133,7 +133,7 @@ export default {
     in: "",
     and: "",
     per_day: "",
-    plus_above:""
+    plus_above: "",
   },
   footer: {
     title: "",

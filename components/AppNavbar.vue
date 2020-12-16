@@ -59,14 +59,14 @@
             <div class="dropdown">
               <button
                 id="dropdownMenuButton"
-                class="btn text-primary dropdown-toggle ml-lg-4"
+                class="btn text-primary dropdown-toggle text-uppercase ml-lg-4"
                 type="button"
                 data-toggle="dropdown"
                 aria-haspopup="true"
                 aria-expanded="false"
-                @click="isDropdownActive = !isDropdownActive"
+                @click.prevent="isDropdownActive = !isDropdownActive"
               >
-                <span class="crop">ENGLISH</span>
+                {{ $i18n.locale }}
               </button>
               <div
                 class="dropdown-menu shadow-primary"
