@@ -38,11 +38,11 @@
                     
                   </div>
                   <button
-                    class="btn btn-danger-second  mb-3 d-lg-block text-uppercase btn-sm order-sm-2 order-1"
+                    class="btn btn-danger-second  d-lg-block text-uppercase btn-sm order-sm-2 order-1"
                   >
                     {{ $t("transformer.card.claim_all") }}
                   </button>
-                  <p class="text-muted smaller w-100 order-lg-3 order-2 pr-lg-2 text-center text-sm-right">
+                  <p class="text-muted smaller w-100 order-lg-3 order-2 pr-lg-2 text-center text-sm-right mt-4">
                     {{ $t("transformer.card.transaction") }}
                   </p>
                 </div>
