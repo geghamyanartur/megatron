@@ -194,7 +194,7 @@
             "outputs": [
                 {
                     "name": "roi",
-                    "type": "uint8"
+                    "type": "uint16"
                 },
                 {
                     "name": "minInvest",
@@ -280,7 +280,7 @@
             "outputs": [
                 {
                     "name": "roi",
-                    "type": "uint8"
+                    "type": "uint16"
                 },
                 {
                     "name": "checkpoint",
@@ -573,7 +573,7 @@
             "outputs": [
                 {
                     "name": "roi",
-                    "type": "uint8"
+                    "type": "uint16"
                 },
                 {
                     "name": "minInvest",
