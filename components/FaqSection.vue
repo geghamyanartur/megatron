@@ -42,7 +42,7 @@
                     {{ item.question }}
                     <img
                       src="~/assets/images/icon/angle-down.svg"
-                      class="float-right"
+                      class="float-right arrow"
                       alt=""
                     />
                   </button>

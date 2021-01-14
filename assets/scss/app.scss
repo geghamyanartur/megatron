@@ -486,9 +486,14 @@ input {
     max-height: 500px;
   }
 
-  &-item.active {
-    .float-right {
-      content: url("~assets/images/icon/close.svg");
+  &-item {
+    & .arrow {
+      margin-top: 11px;
+    }
+    &.active {
+      & .arrow {
+        content: url("~assets/images/icon/close.svg");
+      }
     }
   }
   & .btn-link {
