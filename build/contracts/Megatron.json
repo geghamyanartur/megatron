@@ -279,7 +279,16 @@
         {
             "outputs": [
                 {
-                    "type": "tuple"
+                    "name": "roi",
+                    "type": "uint8"
+                },
+                {
+                    "name": "checkpoint",
+                    "type": "uint256"
+                },
+                {
+                    "name": "amount",
+                    "type": "uint256"
                 }
             ],
             "constant": true,
@@ -335,7 +344,6 @@
             "type": "Function"
         },
         {
-            "payable": true,
             "inputs": [
                 {
                     "name": "_referrer",
@@ -351,7 +359,45 @@
                 }
             ],
             "name": "invest",
-            "stateMutability": "Payable",
+            "stateMutability": "Nonpayable",
+            "type": "Function"
+        },
+        {
+            "outputs": [
+                {
+                    "name": "invested",
+                    "type": "uint256"
+                },
+                {
+                    "name": "withdrawn",
+                    "type": "uint256"
+                },
+                {
+                    "name": "referrer",
+                    "type": "address"
+                },
+                {
+                    "name": "directPartners",
+                    "type": "uint256"
+                },
+                {
+                    "name": "totalTeamPartners",
+                    "type": "uint256"
+                },
+                {
+                    "name": "volumeOfDirects",
+                    "type": "uint256"
+                }
+            ],
+            "constant": true,
+            "inputs": [
+                {
+                    "name": "_investor",
+                    "type": "address"
+                }
+            ],
+            "name": "investorInfo",
+            "stateMutability": "View",
             "type": "Function"
         },
         {
@@ -373,10 +419,6 @@
                     "type": "uint256"
                 },
                 {
-                    "name": "dailyInvestAmount",
-                    "type": "uint256"
-                },
-                {
                     "name": "dailyDirectReferralsCount",
                     "type": "uint256"
                 },
@@ -386,6 +428,14 @@
                 },
                 {
                     "name": "volumeOfDirects",
+                    "type": "uint256"
+                },
+                {
+                    "name": "directPartners",
+                    "type": "uint256"
+                },
+                {
+                    "name": "totalWithdraw",
                     "type": "uint256"
                 }
             ],
@@ -412,6 +462,18 @@
                 }
             ],
             "name": "investorsAddresses",
+            "stateMutability": "View",
+            "type": "Function"
+        },
+        {
+            "outputs": [
+                {
+                    "name": "count",
+                    "type": "uint256"
+                }
+            ],
+            "constant": true,
+            "name": "investorsCount",
             "stateMutability": "View",
             "type": "Function"
         },
@@ -486,6 +548,17 @@
             "type": "Function"
         },
         {
+            "inputs": [
+                {
+                    "name": "newMegatron",
+                    "type": "address"
+                }
+            ],
+            "name": "migrate",
+            "stateMutability": "Nonpayable",
+            "type": "Function"
+        },
+        {
             "outputs": [
                 {
                     "type": "address"
@@ -529,7 +602,19 @@
         {
             "outputs": [
                 {
-                    "name": "investorsCount",
+                    "name": "totalInvested",
+                    "type": "uint256"
+                },
+                {
+                    "name": "totalWithdrawn",
+                    "type": "uint256"
+                },
+                {
+                    "name": "totalUsers",
+                    "type": "uint256"
+                },
+                {
+                    "name": "secUntilRoundEnd",
                     "type": "uint256"
                 }
             ],
@@ -583,6 +668,46 @@
                 }
             ],
             "name": "topPromoters",
+            "stateMutability": "View",
+            "type": "Function"
+        },
+        {
+            "outputs": [
+                {
+                    "type": "uint256"
+                }
+            ],
+            "constant": true,
+            "name": "totalInvestedAmount",
+            "stateMutability": "View",
+            "type": "Function"
+        },
+        {
+            "outputs": [
+                {
+                    "name": "count",
+                    "type": "uint256"
+                }
+            ],
+            "constant": true,
+            "inputs": [
+                {
+                    "name": "_investor",
+                    "type": "address"
+                }
+            ],
+            "name": "totalTeam",
+            "stateMutability": "View",
+            "type": "Function"
+        },
+        {
+            "outputs": [
+                {
+                    "type": "uint256"
+                }
+            ],
+            "constant": true,
+            "name": "totalWithdrawAmount",
             "stateMutability": "View",
             "type": "Function"
         },

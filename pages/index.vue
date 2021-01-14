@@ -66,7 +66,7 @@
                 {{ $t("header.title_withdrawals") }}
               </p>
               <div class="top-block-border fourth">
-                {{ stats.totalWithdraw.toLocaleString() }} MTR
+                {{ stats.totalWithdrawn.toLocaleString() }} MTR
               </div>
             </div>
           </div>
@@ -317,7 +317,9 @@ export default {
       this.time = to;
     },
   },
-  async mounted() {},
+  async mounted() {
+    this.loadStats();
+  },
   methods: {
     scroll() {
       let el = document.getElementById("investPacks");
