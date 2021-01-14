@@ -1,5 +1,5 @@
 <template>
-  <section class="main">
+  <section class="main animate__animated animate__fadeInUp">
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
@@ -21,7 +21,11 @@
             </div>
           </statistics>
 
-          <statistics v-if="address" icon="ticket" :title="$t('partners.title_link')">
+          <statistics
+            v-if="address"
+            icon="ticket"
+            :title="$t('partners.title_link')"
+          >
             <input
               class="tron-link position-absolute"
               style="opacity: 0"

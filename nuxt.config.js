@@ -5,6 +5,7 @@ require("dotenv").config();
 
 module.exports = {
   mode: "spa",
+  components: true,
   /*
    ** Headers of the page
    */
@@ -105,11 +106,11 @@ module.exports = {
    ** Nuxt.js modules
    */
   modules: [
+    "vue-scrollto/nuxt",
     "nuxt-babel",
     // '@nuxtjs/axios',
     "@nuxtjs/dotenv",
-    // 'nuxt-fontawesome',
-    ["vue-scrollto/nuxt", { duration: 300 }],
+    'vue-scrollto/nuxt',
     [
       "nuxt-i18n",
       {

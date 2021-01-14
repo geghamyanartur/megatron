@@ -13,17 +13,6 @@
               {{ $t("faqSection.look_here") }}
             </h2>
           </div>
-          <form action="" class="position-relative">
-            <!-- <input
-              type="text"
-              class="form-control-secondary bg-dark"
-              placeholder="Note"
-            /> -->
-            <!-- <div class="search-block"> -->
-            <!-- <img src="~/assets/images/icon/search.svg" alt="search" /> -->
-            <!-- <span>Note</span> -->
-            <!-- </div> -->
-          </form>
           <img
             src="~/assets/images/megatron.png"
             alt=""
@@ -33,7 +22,7 @@
         <div class="col-lg-6">
           <div class="accordion-faq">
             <h2 class="text-gradient-secondary faq-title text-uppercase">
-             {{ $t("faqSection.faq") }}
+              {{ $t("faqSection.faq") }}
             </h2>
             <div id="accordion" class="accordion">
               <div
@@ -45,31 +34,25 @@
                   'border-bottom': index != Object.keys(accordion).length - 1,
                 }"
               >
-                <div id="headingOne" class="accordion-heading">
+                <div class="accordion-heading">
                   <button
                     class="btn btn-link accordion-question"
-                    data-toggle="collapse"
-                    data-target="#collapseOne"
-                    aria-expanded="true"
-                    aria-controls="collapseOne"
                     @click.prevent="item.isVisible = !item.isVisible"
                   >
                     {{ item.question }}
                     <img
                       src="~/assets/images/icon/angle-down.svg"
-                      class="float-right"
+                      class="float-right arrow"
                       alt=""
                     />
                   </button>
                 </div>
                 <transition name="fade">
                   <div
+                    class="accordion-answer overflow-hidden p-0"
                     v-if="item.isVisible"
-                    id="collapseOne"
-                    aria-labelledby="headingOne"
-                    data-parent="#accordion"
                   >
-                    <div class="accordion-answer" v-html="item.answer"></div>
+                    <p v-html="item.answer"></p>
                   </div>
                 </transition>
               </div>
@@ -80,7 +63,6 @@
     </div>
   </section>
 </template>
-
 <script>
 export default {
   data() {
@@ -90,5 +72,15 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: 0.5s;
+}
+.fade-enter,
+.fade-leave-to {
+  max-height: 0;
+  opacity: 0;
+}
+</style>
 
-<style></style>

@@ -12,8 +12,11 @@
             {{ $t("header.title") }}
           </p>
           <button
-            @click="scroll"
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
+            v-scroll-to="{
+              el: '#investPacks',
+              container: '#__nuxt',
+            }"
           >
             {{ $t("header.button") }}
           </button>
@@ -113,7 +116,7 @@
                   <h4 class="hero-block-title">{{ $t("card.investments") }}</h4>
                   <div class="hero-block-text-content">
                     <p>{{ $t("card.my_total") }}</p>
-                    <p>000.0 MTR</p>
+                    <p>{{ player.totalInvested }} MTR</p>
                   </div>
                   <div class="hero-block-text-content mb-md-5">
                     <p>{{ $t("card.total_dividends") }}</p>
@@ -176,7 +179,7 @@
 
     <transformer />
 
-    <faq-section />
+    <faq-section id="faq" />
 
     <div class="modal" :class="{ open: !!message }" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-dialog-centered" role="document">
@@ -310,20 +313,19 @@ export default {
       }
     },
   },
-  async mounted() {
+  mounted() {
+    this.login();
     this.loadStats();
+    this.loadPlayer(this.address);
   },
   methods: {
-    scroll() {
-      let el = document.getElementById("investPacks");
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    },
     ...mapActions({
       login: "auth/login",
       loadPlayer: "auth/loadPlayer",
       loadStats: "stats/load",
     }),
     async invest(planId, amount) {
+      this.$nuxt.$emit("openWaitingPopup");
       try {
         await this.$contracts
           .megatron()
@@ -331,10 +333,13 @@ export default {
           .send({
             from: this.address,
           });
+        this.$nuxt.$emit("openWaitingPopup");
       } catch (e) {
+        this.$nuxt.$emit("openWaitingPopup");
         console.error(e);
       }
     },
+
     selectCode() {
       /* Select the text field */
       this.$refs.refId.select();

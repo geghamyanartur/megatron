@@ -32,9 +32,7 @@ export default {
   },
   data() {
     return {
-      time: Math.floor(
-        (new Date("Jan 24 2021 02:00:00 UTC").getTime() - Date.now()) / 1000
-      ),
+      time: this.initialTime,
     };
   },
   computed: {
