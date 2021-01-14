@@ -127,6 +127,15 @@ body {
   }
 }
 
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input {
+  -moz-appearance: textfield;
+}
+
 .btn {
   border-radius: 3px;
   // border: 0;
@@ -334,7 +343,7 @@ body {
       font-weight: 300;
     }
   }
-  
+
   &-secondary {
     color: rgba(134, 141, 162, 0.4);
     background: $dark;
