@@ -49,7 +49,7 @@
               <div class="top-block-border second">
                 <div class="line"></div>
                 <div class="top-block-border second-body">
-                  <countdown :initial-time="45000"/>
+                  <countdown :initial-time="stats.secsUntilRewards" />
                 </div>
                 <div
                   class="top-block-border second-footer text-gradient-warning"
