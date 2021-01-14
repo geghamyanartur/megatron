@@ -126,7 +126,14 @@
       @include media-breakpoint-up(sm) {
         padding: 0;
       }
-
+      & .line {
+          position: absolute;
+          bottom: 35%;
+          left: 0px;
+          right: 0px;
+          z-index: 1;
+          border-top: 1px solid #adb6cc;
+      }
       &-body,
       &-footer {
         border: 0;
@@ -154,10 +161,10 @@
       }
       &-footer {
         text-align-last: justify;
-        border-top: 1px solid #adb6cc;
         font-size: 14px;
         line-height: 159.1%;
         color: #8f1b36;
+        position: relative;
       }
       &:after {
         top: auto;

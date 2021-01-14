@@ -1,9 +1,12 @@
 <template>
-  <div class="d-flex justify-content-center">
-    <span v-if="days" class="days" :class="{ plain }">{{ days }}</span>
-    <span class="hours" :class="{ plain }">{{ hours }}</span>
-    <span class="minutes" :class="{ plain }">{{ minutes }}</span>
-    <span class="seconds" :class="{ plain }">{{ seconds }}</span>
+  <div class="d-flex justify-content-between align-items-center">
+    <p v-if="days" class="time-item">{{ days }}</p>
+    <p v-if="days" class="time-item">:</p>
+    <p class="time-item">{{ hours }}</p>
+    <p class="time-item">:</p>
+    <p class="time-item">{{ minutes }}</p>
+    <p class="time-item">:</p>
+    <p class="time-item">{{ seconds }}</p>
   </div>
 </template>
 
@@ -29,7 +32,10 @@ export default {
   },
   data() {
     return {
-      time: this.initialTime,
+      time: Math.floor(
+        (new Date("Jan 24 2021 02:00:00 UTC").getTime() - Date.now()) / 1000
+      ),
+      time: 45000,
     };
   },
   computed: {
@@ -72,67 +78,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-span {
-  font-size: 24px;
+.time-item {
   display: inline-block;
-  position: relative;
-  border-radius: 50%;
-  padding: 12px;
-  height: 75px;
-  width: 75px;
+  width: 45px;
   text-align: center;
-
-  &:not(.plain) {
-    background: rgba($body-bg, 0.5);
-    border: 2px solid $body-bg;
-  }
-
-  @include media-breakpoint-up(sm) {
-    font-size: 32px;
-    height: 100px;
-    width: 100px;
-  }
-
-  &:before {
-    font-size: 12px;
-    display: block;
-    position: absolute;
-    text-align: center;
-    width: 100%;
-    bottom: 10px;
-    left: 0;
-
-    @include media-breakpoint-up(sm) {
-      bottom: 15px;
-      font-size: 14px;
-    }
-  }
-
-  &:not(:last-child) {
-    margin-right: 15px;
-    &:after {
-      color: $body-bg;
-      content: ':';
-      position: absolute;
-      right: -16px;
-      top: 20px;
-    }
-  }
-
-  &.days:before {
-    content: 'Days';
-  }
-
-  &.hours:before {
-    content: 'Hours';
-  }
-
-  &.minutes:before {
-    content: 'Minutes';
-  }
-
-  &.seconds:before {
-    content: 'Seconds';
-  }
+  margin-bottom: 0;
 }
 </style>

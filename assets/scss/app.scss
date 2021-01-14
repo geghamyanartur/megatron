@@ -318,6 +318,7 @@ body {
   border-radius: 2px;
   border: 0;
   height: auto;
+  color: rgba(134, 141, 162);
   @include media-breakpoint-up(lg) {
     background: rgba(230, 251, 255, 0.1);
     border-radius: 2px;
@@ -330,12 +331,12 @@ body {
     &,
     &::placeholder {
       font-family: "Montserrat";
-      color: rgba(134, 141, 162, 0.4);
       font-weight: 300;
     }
   }
-
+  
   &-secondary {
+    color: rgba(134, 141, 162, 0.4);
     background: $dark;
     border: 1px solid rgba(134, 141, 162, 0.4);
     border-radius: 6px;
