@@ -41,9 +41,9 @@
                 >
                   {{ $t("partners.copy") }}
                 </button>
-                <span class="tooltip tron-tooltip" v-html="tooltipText">{{
-                  $t("partners.copy")
-                }}</span>
+                <span class="tooltip tron-tooltip" v-html="tooltipText">
+                  {{ $t("partners.copy") }}
+                </span>
               </div>
             </div>
           </statistics>

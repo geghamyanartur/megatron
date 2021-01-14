@@ -47,12 +47,9 @@
                 {{ $t("header.title_until") }}
               </p>
               <div class="top-block-border second">
+                <div class="line"></div>
                 <div class="top-block-border second-body">
-                  <p class="time-item">{{ hours }}</p>
-                  <p class="time-item">:</p>
-                  <p class="time-item">{{ minutes }}</p>
-                  <p class="time-item">:</p>
-                  <p class="time-item">{{ seconds }}</p>
+                  <countdown :initial-time="45000"/>
                 </div>
                 <div
                   class="top-block-border second-footer text-gradient-warning"
@@ -290,9 +287,6 @@ export default {
       nextRound: null,
       roundId: 0,
       referrer: "TAKAT24Bgi9pczxPkPXLnmrtQNcB2yEakW",
-      time: Math.floor(
-        (new Date("Wed Dec 04 2020 02:00:00 UTC").getTime() - Date.now()) / 1000
-      ),
     };
   },
 
@@ -311,24 +305,6 @@ export default {
     },
     messageCloseable() {
       return MESSAGES[this.message]?.closeable;
-    },
-    days() {
-      return Math.floor(this.time / DAY);
-    },
-    hours() {
-      let res = Math.floor(this.time / HOUR);
-      res -= this.days * 24;
-      return res;
-    },
-    minutes() {
-      let res = Math.floor(this.time / 60) - this.hours * 60;
-      res -= this.days * 24 * 60;
-      return res;
-    },
-    seconds() {
-      let res = this.time - this.minutes * 60 - this.hours * HOUR;
-      res -= this.days * DAY;
-      return res;
     },
   },
   watch: {
@@ -387,12 +363,6 @@ export default {
   min-height: 0;
 }
 
-.time-item {
-  display: inline-block;
-  width: calc(20% - 11px);
-  text-align: center;
-  margin-bottom: 0;
-}
 .modal {
   display: block;
   visibility: hidden;
