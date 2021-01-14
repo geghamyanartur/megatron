@@ -176,7 +176,7 @@
 
     <transformer />
 
-    <faq-section />
+    <faq-section id="faq" />
 
     <div class="modal" :class="{ open: !!message }" tabindex="-1" role="dialog">
       <div class="modal-dialog modal-dialog-centered" role="document">

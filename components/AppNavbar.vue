@@ -25,9 +25,14 @@
               }}</nuxt-link>
             </li>
             <li class="nav-item">
-              <nuxt-link class="nav-link navbar-text" to="/">{{
-                $t("faq")
-              }}</nuxt-link>
+              <nuxt-link
+                class="nav-link navbar-text"
+                :to="{ path: '/' }"
+                v-scroll-to="{ el: '#faq', container: '#__nuxt', duration: 2000,}"
+              >
+                {{ $t("faq") }}
+              </nuxt-link>
+
             </li>
             <li class="nav-item">
               <a

@@ -108,8 +108,10 @@ module.exports = {
     "nuxt-babel",
     // '@nuxtjs/axios',
     "@nuxtjs/dotenv",
-    // 'nuxt-fontawesome',
-    ["vue-scrollto/nuxt", { duration: 300 }],
+    'vue-scrollto/nuxt',
+ 
+        // Or if you have custom options...
+        ['vue-scrollto/nuxt', { duration: 300 }],
     [
       "nuxt-i18n",
       {
