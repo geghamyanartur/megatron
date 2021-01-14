@@ -34,7 +34,7 @@
             <div class="modal-body">
               <p class="text">
                 {{ $t("unlockWallet.please") }}
-                <a href="#" class="tron-link">Megatron</a>
+                <span class="tron-link">Megatron</span>
                 <br />
                 {{ $t("unlockWallet.tron_wallet") }}
               </p>

@@ -104,7 +104,9 @@
                     <td>
                       <div class="square-block mt-0">
                         <img
-                          :src="require(`~/assets/images/${planets[index].img}.png`)"
+                          :src="
+                            require(`~/assets/images/${planets[index].img}.png`)
+                          "
                           alt=""
                           class="square-img"
                           :class="planets[index].planetClass"
@@ -112,11 +114,19 @@
                       </div>
                     </td>
                     <td class="font-weight-bold">{{ deposit.roi / 100 }} %</td>
-                    <td class="text-uppercase">{{ planets[index].investment }} MTR</td>
+                    <td class="text-uppercase">
+                      {{ planets[index].investment }} MTR
+                    </td>
                     <td>
                       {{ planets[index].firstDate }}
                     </td>
-                    <td>{{ (planets[index].percent * planets[index].investment) / 100 }} %</td>
+                    <td>
+                      {{
+                        (planets[index].percent * planets[index].investment) /
+                        100
+                      }}
+                      %
+                    </td>
                     <td>
                       {{ planets[index].lastDate }}
                     </td>
