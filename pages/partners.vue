@@ -21,7 +21,11 @@
             </div>
           </statistics>
 
-          <statistics v-if="address" icon="ticket" :title="$t('partners.title_link')">
+          <statistics
+            v-if="address"
+            icon="ticket"
+            :title="$t('partners.title_link')"
+          >
             <input
               class="tron-link position-absolute"
               style="opacity: 0"
