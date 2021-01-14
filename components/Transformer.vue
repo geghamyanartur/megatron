@@ -76,7 +76,7 @@
                     <td class="">
                       1st Level
                       <span class="smaller text-muted ml-2"
-                        >5% {{ $t("transformer.card.ref_rewards") }}</span
+                        >(5% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
                     <td class="font-weight-bold">0</td>
@@ -85,7 +85,7 @@
                     <td>
                       2nd Level
                       <span class="smaller text-muted ml-2"
-                        >1% {{ $t("transformer.card.ref_rewards") }}</span
+                        >(1% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
                     <td class="font-weight-bold">0</td>
@@ -94,7 +94,7 @@
                     <td>
                       3rd Level
                       <span class="smaller text-muted ml-2"
-                        >0.5% {{ $t("transformer.card.ref_rewards") }}</span
+                        >(0.5% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
                     <td class="font-weight-bold">0</td>

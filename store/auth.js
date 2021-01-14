@@ -70,11 +70,18 @@ export const actions = {
       const mtrAllowance = await this.$contracts.mtr().allowance(address, this.$contracts.megatron().address).call({
         from: address,
       }).then((r) => Number(this.$tronWeb().fromSun(r)));
-      const totalDeposits = this.$contracts.megatron().depositsCount().call({
+      const totalDepositsCount = await this.$contracts.megatron().depositsCount(address).call({
         from: address,
       }).then((r) => r.toNumber());
-      console.log(totalDeposits);
-      commit('SET_PLAYER', { mtrAllowance });
+      const deposits = [];
+      for (let i = 0; i < totalDepositsCount; i++) {
+        const deposit = await this.$contracts.megatron().getDeposit(address, i).call();
+        console.log(deposit);
+        deposits.push(deposit);
+      }
+      const data = await this.$contracts.megatron().investors(address).call();
+      const info = await this.$contracts.megatron().investorInfo(address).call();
+      commit('SET_PLAYER', { mtrAllowance, ...data, ...info });
     } catch (err) {
       console.error(err);
     }

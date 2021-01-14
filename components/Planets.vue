@@ -50,7 +50,10 @@
                 <p class="mt-5 pl-3 small text-white">
                   {{ $t("planets.invest") }}
                   {{ planet.minInvest.toLocaleString() }} {{ planet.fromMtr }}
-                  {{ planet.maxInvest.toLocaleString() }} {{ planet.toMtr }}
+                  <span v-if="planet.maxInvest"
+                    >{{ planet.maxInvest.toLocaleString() }} MTR</span
+                  >
+                  <span v-else>{{ $t("planets.plus_above") }}</span>
                 </p>
                 <div class="input-group mb-3">
                   <input
@@ -83,8 +86,13 @@
                   <div class="mr-auto pl-3 order-lg-3 order-2">
                     <p class="smaller text-white mt-3">
                       Estimated income:
-                      {{ dailyProfit(planet.percent, planet.investAmount).toLocaleString() }} MTR
-                      per day
+                      {{
+                        dailyProfit(
+                          planet.percent,
+                          planet.investAmount
+                        ).toLocaleString()
+                      }}
+                      MTR per day
                     </p>
                   </div>
                 </div>
@@ -104,7 +112,7 @@ import earth from "@/assets/images/earth.png";
 import venera from "@/assets/images/venera.png";
 import neptun from "@/assets/images/neptun.png";
 
-import { mapGetters } from 'vuex';
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -191,9 +199,7 @@ export default {
           totalPercent: 1200,
           mtrPercent: 2,
           minInvest: 5000000,
-          maxInvest: "",
-          fromMtr: "MTR",
-          toMtr: this.$t("planets.plus_above"),
+          maxInvest: null,
         },
       ],
     };
@@ -210,9 +216,12 @@ export default {
       return (percent * investAmount) / 100;
     },
     async approve() {
-      await this.$contracts.mtr().approve(this.$contracts.megatron().address, '100000000000000000').send({
-        from: this.address,
-      });
+      await this.$contracts
+        .mtr()
+        .approve(this.$contracts.megatron().address, "100000000000000000")
+        .send({
+          from: this.address,
+        });
     },
   },
 };
