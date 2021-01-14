@@ -492,6 +492,7 @@ input {
     }
   }
   & .btn-link {
+    &:focus,
     &:hover {
       text-decoration: none;
     }
