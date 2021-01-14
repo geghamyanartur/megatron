@@ -327,14 +327,16 @@ export default {
     async handleDepositSubmit() {},
     async handleWithdrawSubmit() {},
     async invest(planId, amount) {
-      // Open popup
-      await this.$contracts
-        .megatron()
-        .invest(this.$tronWeb().toSun(amount), planId)
-        .send({
-          from: this.address,
-        });
-      // CLose popup
+      try {
+        await this.$contracts
+          .megatron()
+          .invest(this.$tronWeb().toSun(amount), planId)
+          .send({
+            from: this.address,
+          });
+      } catch (e) {
+        console.error(e);
+      }
     },
     selectCode() {
       /* Select the text field */
