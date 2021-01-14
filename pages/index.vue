@@ -323,9 +323,6 @@ export default {
       loadPlayer: "auth/loadPlayer",
       loadStats: "stats/load",
     }),
-    async loadNextRound() {},
-    async handleDepositSubmit() {},
-    async handleWithdrawSubmit() {},
     async invest(planId, amount) {
       try {
         await this.$contracts
