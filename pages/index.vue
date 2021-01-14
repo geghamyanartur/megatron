@@ -12,8 +12,11 @@
             {{ $t("header.title") }}
           </p>
           <button
-            @click="scroll"
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
+            v-scroll-to="{
+              el: '#investPacks',
+              container: '#__nuxt',
+            }"
           >
             {{ $t("header.button") }}
           </button>
@@ -314,10 +317,6 @@ export default {
     this.loadStats();
   },
   methods: {
-    scroll() {
-      let el = document.getElementById("investPacks");
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    },
     ...mapActions({
       login: "auth/login",
       loadPlayer: "auth/loadPlayer",
