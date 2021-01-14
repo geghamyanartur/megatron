@@ -108,11 +108,8 @@
   </section>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters } from "vuex";
 import Statistics from "~/components/Statistics";
-import pluton from "@/assets/images/pluton.png";
-import earth from "@/assets/images/earth.png";
-import neptun from "@/assets/images/neptun.png";
 
 export default {
   components: {
@@ -129,8 +126,7 @@ export default {
       textToCopy.select();
 
       try {
-        var successful = document.execCommand("copy");
-        var msg = successful ? "successful" : "unsuccessful";
+        document.execCommand("copy");
         this.tooltipText = "Copied";
       } catch (err) {
         alert("Oops, unable to copy");

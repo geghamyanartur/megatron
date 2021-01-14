@@ -3,7 +3,10 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
-          <statistics icon="messenger" :title="$t('dashboard.title_statistics')">
+          <statistics
+            icon="messenger"
+            :title="$t('dashboard.title_statistics')"
+          >
             <div class="table-responsive">
               <table class="table table-statistics">
                 <tbody>
@@ -23,7 +26,7 @@
                     <td class="text-uppercase">
                       {{ $t("dashboard.invested") }}
                     </td>
-                    <td>1900 MTR</td>
+                    <td>{{ player.totalInvested }} MTR</td>
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.income") }}</td>
@@ -84,7 +87,7 @@
                   <tr>
                     <th style="width: 25px"></th>
                     <th scope="col">{{ $t("dashboard.package") }}</th>
-                    <th scope="col">%</th>
+                    <th scope="col">ROI</th>
                     <th scope="col">{{ $t("dashboard.investment") }}</th>
                     <th scope="col">{{ $t("dashboard.date") }}</th>
                     <th scope="col">{{ $t("dashboard.withdrawal") }}</th>
@@ -93,7 +96,7 @@
                 </thead>
                 <tbody>
                   <tr
-                    v-for="(planet, index) of planets"
+                    v-for="(deposit, index) of player.deposits"
                     :key="index"
                     class="text-align-center"
                   >
@@ -101,23 +104,21 @@
                     <td>
                       <div class="square-block mt-0">
                         <img
-                          :src="require(`~/assets/images/${planet.img}.png`)"
+                          :src="require(`~/assets/images/${planets[index].img}.png`)"
                           alt=""
                           class="square-img"
-                          :class="planet.planetClass"
+                          :class="planets[index].planetClass"
                         />
                       </div>
                     </td>
-                    <td class="font-weight-bold">
-                      {{ planet.percent }}
-                    </td>
-                    <td class="text-uppercase">{{ planet.investment }} MTR</td>
+                    <td class="font-weight-bold">{{ deposit.roi / 100 }} %</td>
+                    <td class="text-uppercase">{{ planets[index].investment }} MTR</td>
                     <td>
-                      {{ planet.firstDate }}
+                      {{ planets[index].firstDate }}
                     </td>
-                    <td>{{ (planet.percent * planet.investment) / 100 }} %</td>
+                    <td>{{ (planets[index].percent * planets[index].investment) / 100 }} %</td>
                     <td>
-                      {{ planet.lastDate }}
+                      {{ planets[index].lastDate }}
                     </td>
                   </tr>
                 </tbody>
@@ -132,9 +133,6 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import Statistics from "~/components/Statistics";
-import pluton from "@/assets/images/pluton.png";
-import earth from "@/assets/images/earth.png";
-import neptun from "@/assets/images/neptun.png";
 
 export default {
   components: {
@@ -143,9 +141,20 @@ export default {
   computed: {
     ...mapGetters({
       address: "auth/address",
+      player: "auth/player",
     }),
   },
+  watch: {
+    address(to) {
+      if (to) {
+        this.loadPlayer(to);
+      }
+    },
+  },
   methods: {
+    ...mapActions({
+      loadPlayer: "auth/loadPlayer",
+    }),
     sum(x, y) {
       return x + y;
     },

@@ -122,7 +122,7 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters } from "vuex";
 import Statistics from "~/components/Statistics";
 
 export default {

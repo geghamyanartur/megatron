@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <h1 class="text-center mb-5" style="font-size: 24px;">
+    <h1 class="text-center mb-5" style="font-size: 24px">
       The First Ever 100% Decentralized <br />
       International Crowdfunding & Crowdsharing Platform
     </h1>
@@ -38,16 +38,12 @@
             <li class="list-group-item">
               <div class="row nowrap">
                 <div class="col col-auto">
-                  <div style="width: 30px;">#</div>
+                  <div style="width: 30px">#</div>
                 </div>
                 <div class="col col-auto">
-                  <div class="text-right" style="width: 100px;">
-                    Volume
-                  </div>
+                  <div class="text-right" style="width: 100px">Volume</div>
                 </div>
-                <div class="col text-right">
-                  Address
-                </div>
+                <div class="col text-right">Address</div>
               </div>
             </li>
             <li
@@ -57,10 +53,10 @@
             >
               <div class="row nowrap">
                 <div class="col col-auto">
-                  <div style="width: 30px;">#{{ ind + 1 }}</div>
+                  <div style="width: 30px">#{{ ind + 1 }}</div>
                 </div>
                 <div class="col col-auto">
-                  <div class="text-right" style="width: 100px;">
+                  <div class="text-right" style="width: 100px">
                     <i-count-up
                       :delay="3000"
                       :end-val="Number(user.amt.toFixed(0))"
@@ -96,16 +92,12 @@
             <li class="list-group-item">
               <div class="row nowrap">
                 <div class="col col-auto">
-                  <div style="width: 30px;">#</div>
+                  <div style="width: 30px">#</div>
                 </div>
                 <div class="col col-auto">
-                  <div class="text-right" style="width: 100px;">
-                    Amount
-                  </div>
+                  <div class="text-right" style="width: 100px">Amount</div>
                 </div>
-                <div class="col text-right">
-                  Address
-                </div>
+                <div class="col text-right">Address</div>
               </div>
             </li>
             <li
@@ -115,10 +107,10 @@
             >
               <div class="row nowrap">
                 <div class="col col-auto">
-                  <div style="width: 30px;">#{{ ind + 1 }}</div>
+                  <div style="width: 30px">#{{ ind + 1 }}</div>
                 </div>
                 <div class="col col-auto">
-                  <div class="text-right" style="width: 100px;">
+                  <div class="text-right" style="width: 100px">
                     <i-count-up
                       :delay="3000"
                       :end-val="Number(user.amt.toFixed(0))"
@@ -154,21 +146,15 @@
             <li class="list-group-item">
               <div class="row nowrap">
                 <div class="col col-auto">
-                  <div style="width: 30px;">#</div>
+                  <div style="width: 30px">#</div>
                 </div>
                 <div class="col col-auto">
-                  <div class="text-right" style="width: 100px;">
-                    Volume
-                  </div>
+                  <div class="text-right" style="width: 100px">Volume</div>
                 </div>
                 <div class="col col-auto">
-                  <div class="text-right" style="width: 100px;">
-                    Reward
-                  </div>
+                  <div class="text-right" style="width: 100px">Reward</div>
                 </div>
-                <div class="col-4 col-sm text-right">
-                  Address
-                </div>
+                <div class="col-4 col-sm text-right">Address</div>
               </div>
             </li>
             <li
@@ -178,10 +164,10 @@
             >
               <div class="row nowrap">
                 <div class="col col-auto">
-                  <div style="width: 30px;">#{{ ind + 1 }}</div>
+                  <div style="width: 30px">#{{ ind + 1 }}</div>
                 </div>
                 <div class="col col-auto">
-                  <div v-if="user.amt" class="text-right" style="width: 100px;">
+                  <div v-if="user.amt" class="text-right" style="width: 100px">
                     <i-count-up
                       :delay="3000"
                       :end-val="Number(user.amt.toFixed(0))"
@@ -193,7 +179,7 @@
                   <div
                     v-if="user.reward"
                     class="text-right"
-                    style="width: 100px;"
+                    style="width: 100px"
                   >
                     <i-count-up
                       :delay="3000"
@@ -231,21 +217,15 @@
             <li class="list-group-item">
               <div class="row nowrap">
                 <div class="col col-auto">
-                  <div style="width: 30px;">#</div>
+                  <div style="width: 30px">#</div>
                 </div>
                 <div class="col col-auto">
-                  <div class="text-right" style="width: 100px;">
-                    Amount
-                  </div>
+                  <div class="text-right" style="width: 100px">Amount</div>
                 </div>
                 <div class="col col-auto">
-                  <div class="text-right" style="width: 100px;">
-                    Reward
-                  </div>
+                  <div class="text-right" style="width: 100px">Reward</div>
                 </div>
-                <div class="col-4 col-sm text-right">
-                  Address
-                </div>
+                <div class="col-4 col-sm text-right">Address</div>
               </div>
             </li>
             <li
@@ -255,13 +235,13 @@
             >
               <div class="row nowrap">
                 <div class="col col-auto">
-                  <div style="width: 30px;">#{{ ind + 1 }}</div>
+                  <div style="width: 30px">#{{ ind + 1 }}</div>
                 </div>
                 <div class="col col-auto">
                   <div
                     v-if="user.reward"
                     class="text-right"
-                    style="width: 100px;"
+                    style="width: 100px"
                   >
                     <i-count-up
                       :delay="3000"
@@ -274,7 +254,7 @@
                   <div
                     v-if="user.reward"
                     class="text-right"
-                    style="width: 100px;"
+                    style="width: 100px"
                   >
                     <i-count-up
                       :delay="3000"
@@ -307,9 +287,9 @@
 
 
 <script>
-import { mapGetters, mapActions } from 'vuex';
-import ICountUp from 'vue-countup-v2';
-import Countdown from '~/components/Countdown';
+import { mapGetters, mapActions } from "vuex";
+import ICountUp from "vue-countup-v2";
+import Countdown from "~/components/Countdown";
 
 export default {
   components: {
@@ -320,17 +300,17 @@ export default {
     return {
       nextRound: null,
       roundId: 0,
-      topPromoters: Array(3).fill({ amt: 0, address: '' }),
-      topInvestors: Array(3).fill({ amt: 0, address: '' }),
-      lastTopInvestors: Array(3).fill({ amt: 0, address: '' }),
-      lastTopPromoters: Array(3).fill({ amt: 0, address: '' }),
+      topPromoters: Array(3).fill({ amt: 0, address: "" }),
+      topInvestors: Array(3).fill({ amt: 0, address: "" }),
+      lastTopInvestors: Array(3).fill({ amt: 0, address: "" }),
+      lastTopPromoters: Array(3).fill({ amt: 0, address: "" }),
     };
   },
   computed: {
     ...mapGetters({
-      address: 'auth/address',
-      player: 'auth/player',
-      stats: 'stats/data',
+      address: "auth/address",
+      player: "auth/player",
+      stats: "stats/data",
     }),
   },
   mounted() {
@@ -338,40 +318,38 @@ export default {
   },
   methods: {
     ...mapActions({
-      login: 'auth/login',
-      loadPlayer: 'auth/loadPlayer',
-      loadStats: 'stats/load',
+      login: "auth/login",
+      loadPlayer: "auth/loadPlayer",
+      loadStats: "stats/load",
     }),
     async loadData(param) {
       let n = 0;
       this[param] = [];
       while (n < 3) {
         const r = await this.$contracts
-          .cyberTron()
-          [param](n)
+          .cyberTron()[param](n)
           .call({
-            from: 'TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG',
+            from: "TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG",
           })
           .then(({ amt, addr }) => {
             return {
-              amt: Number(this.$tronWeb().fromSun(amt, 'trx')),
+              amt: Number(this.$tronWeb().fromSun(amt, "trx")),
               address: this.$tronWeb().address.fromHex(addr),
             };
           })
           .catch((err) => {
             console.error(err);
-            return { amt: 0, address: '---', reward: 0 };
+            return { amt: 0, address: "---", reward: 0 };
           });
-        if (param.includes('last')) {
+        if (param.includes("last")) {
           const rewardIndex = `${param}WinningAmount`;
           r.reward = await this.$contracts
-            .cyberTron()
-            [rewardIndex](n)
+            .cyberTron()[rewardIndex](n)
             .call({
-              from: 'TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG',
+              from: "TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG",
             })
             .then((d) => {
-              return Number(this.$tronWeb().fromSun(parseInt(d._hex), 'trx'));
+              return Number(this.$tronWeb().fromSun(parseInt(d._hex), "trx"));
             })
             .catch((err) => {
               console.error(err);
@@ -387,28 +365,28 @@ export default {
         .cyberTron()
         .roundID()
         .call({
-          from: 'TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG',
+          from: "TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG",
         });
       this.nextRound = await this.$contracts
         .cyberTron()
         .round(this.roundId)
         .call({
-          from: 'TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG',
+          from: "TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG",
         })
         .then((r) => {
           return {
             startTime: parseInt(r.startTime._hex),
             endTime: parseInt(r.endTime._hex),
-            pool: Number(this.$tronWeb().fromSun(parseInt(r.pool._hex), 'trx')),
+            pool: Number(this.$tronWeb().fromSun(parseInt(r.pool._hex), "trx")),
             ended: r.ended,
           };
         });
     },
-    async loadHistory(address) {
-      await this.loadData('topPromoters').catch(console.error);
-      await this.loadData('topInvestors').catch(console.error);
-      await this.loadData('lastTopInvestors').catch(console.error);
-      await this.loadData('lastTopPromoters').catch(console.error);
+    async loadHistory() {
+      await this.loadData("topPromoters").catch(console.error);
+      await this.loadData("topInvestors").catch(console.error);
+      await this.loadData("lastTopInvestors").catch(console.error);
+      await this.loadData("lastTopPromoters").catch(console.error);
       await this.loadNextRound().catch(console.error);
     },
   },

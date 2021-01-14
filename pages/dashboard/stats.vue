@@ -76,27 +76,27 @@ export default {
       loadPlayer: 'auth/loadPlayer',
       loadStats: 'stats/load',
     }),
-    async loadHistory(address) {
-      this.history = [];
-      let i = 0;
-      while (true) {
-        try {
-          const [amount, time] = await this.$contracts
-            .cyberTron()
-            .investments(address, i)
-            .call({
-              from: 'TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG',
-            });
-          this.history.push({
-            amount: this.$tronWeb().fromSun(parseInt(amount._hex), 'trx'),
-            time: new Date(parseInt(time) * 1000),
-          });
-          i++;
-        } catch (err) {
-          break;
-        }
-      }
-    },
+    // async loadHistory(address) {
+    //   this.history = [];
+    //   let i = 0;
+    //   while (true) {
+    //     try {
+    //       const [amount, time] = await this.$contracts
+    //         .cyberTron()
+    //         .investments(address, i)
+    //         .call({
+    //           from: 'TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG',
+    //         });
+    //       this.history.push({
+    //         amount: this.$tronWeb().fromSun(parseInt(amount._hex), 'trx'),
+    //         time: new Date(parseInt(time) * 1000),
+    //       });
+    //       i++;
+    //     } catch (err) {
+    //       break;
+    //     }
+    //   }
+    // },
   },
 };
 </script>

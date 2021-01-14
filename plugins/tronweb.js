@@ -1,4 +1,4 @@
-// import TronWeb from 'tronweb';
+import TronWeb from 'tronweb';
 import MTR from '~/build/contracts/MTR.json';
 import Megatron from '~/build/contracts/Megatron.json';
 
@@ -12,7 +12,6 @@ import Megatron from '~/build/contracts/Megatron.json';
 
 export default (ctx, inject) => {
   const contracts = {};
-  const TronWeb = require('tronweb');
   const fullNode = 'https://api.trongrid.io';
   const solidityNode = 'https://api.trongrid.io';
   const eventServer = 'https://api.trongrid.io/';
