@@ -216,15 +216,11 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 // import ICountUp from "vue-countup-v2";
-// import Countdown from "~/components/Countdown";
+import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
 
 import FaqSection from "@/components/FaqSection";
 import Transformer from "@/components/Transformer";
-
-const MINUTE = 60;
-const HOUR = MINUTE * 60;
-const DAY = HOUR * 24;
 
 const MESSAGES = {
   NO_TRONWEB: {
@@ -272,7 +268,7 @@ const MESSAGES = {
 
 export default {
   components: {
-    // Countdown,
+    Countdown,
     // ICountUp,
     Planets,
     FaqSection,
@@ -313,9 +309,6 @@ export default {
         this.loadPlayer(to);
       }
     },
-    initialTime(to) {
-      this.time = to;
-    },
   },
   async mounted() {
     this.loadStats();
@@ -334,12 +327,14 @@ export default {
     async handleDepositSubmit() {},
     async handleWithdrawSubmit() {},
     async invest(planId, amount) {
+      // Open popup
       await this.$contracts
         .megatron()
         .invest(this.$tronWeb().toSun(amount), planId)
         .send({
           from: this.address,
         });
+      // CLose popup
     },
     selectCode() {
       /* Select the text field */

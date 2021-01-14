@@ -91,7 +91,7 @@
                     <th scope="col">{{ $t("dashboard.investment") }}</th>
                     <th scope="col">{{ $t("dashboard.date") }}</th>
                     <th scope="col">{{ $t("dashboard.withdrawal") }}</th>
-                    <th scope="col">{{ $t("dashboard.date") }}</th>
+                    <th scope="col"></th>
                   </tr>
                 </thead>
                 <tbody>
