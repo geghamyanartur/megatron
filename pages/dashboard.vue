@@ -32,7 +32,7 @@
                     <td class="text-uppercase">{{ $t("dashboard.income") }}</td>
                     <td>
                       <span class="text-gradient-warning">
-                        10 MTR {{ $t("dashboard.per_day") }}
+                        {{ income }} MTR {{ $t("dashboard.per_day") }}
                       </span>
                     </td>
                   </tr>
@@ -40,7 +40,7 @@
                     <td class="text-uppercase">
                       {{ $t("dashboard.withdrawn") }}
                     </td>
-                    <td>5700 MTR</td>
+                    <td>{{ player.withdrawn }} MTR</td>
                   </tr>
                 </tbody>
               </table>
@@ -56,23 +56,23 @@
                     <td class="text-uppercase">{{ $t("dashboard.reffer") }}</td>
                     <td>
                       <span class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
+                        {{ player.referrer.slice(0, 6) }}....{{
+                          player.referrer.slice(-4, address.length)
                         }}
                       </span>
                     </td>
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.direct") }}</td>
-                    <td>3</td>
+                    <td>{{ player.directPartners }}</td>
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.total") }}</td>
-                    <td>4</td>
+                    <td>{{ player.totalTeamPartners }}</td>
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.volume") }}</td>
-                    <td>300 MTR</td>
+                    <td>{{ player.volumeOfDirects }} MTR</td>
                   </tr>
                 </tbody>
               </table>
@@ -153,6 +153,11 @@ export default {
       address: "auth/address",
       player: "auth/player",
     }),
+    income() {
+      return this.player.deposits
+        .map(({ roi, amount }) => (roi * amount) / 100)
+        .reduce((n, t) => n + t, 0);
+    },
   },
   watch: {
     address(to) {
@@ -160,6 +165,11 @@ export default {
         this.loadPlayer(to);
       }
     },
+  },
+  mounted() {
+    if (this.address) {
+      this.loadPlayer(this.address);
+    }
   },
   methods: {
     ...mapActions({

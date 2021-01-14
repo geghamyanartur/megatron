@@ -19,8 +19,6 @@ export const planets = [
     mtrPercent: 1,
     minInvest: 10,
     maxInvest: 25000,
-    fromMtr: "MTR –",
-    toMtr: "MTR",
   },
   {
     investAmount: 50000,
@@ -36,8 +34,6 @@ export const planets = [
     mtrPercent: 1.25,
     minInvest: 50000,
     maxInvest: 250000,
-    fromMtr: "MTR –",
-    toMtr: "MTR",
   },
   {
     investAmount: 500000,
@@ -53,8 +49,6 @@ export const planets = [
     mtrPercent: 1.5,
     minInvest: 500000,
     maxInvest: 1000000,
-    fromMtr: "MTR –",
-    toMtr: "MTR",
   },
   {
     investAmount: 1500000,
@@ -70,8 +64,6 @@ export const planets = [
     mtrPercent: 1.75,
     minInvest: 1500000,
     maxInvest: 3000000,
-    fromMtr: "MTR –",
-    toMtr: "MTR",
   },
   {
     investAmount: 5000000,

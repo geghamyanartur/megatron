@@ -19,7 +19,8 @@ export const state = () => {
       sponsorPoolIncome: 0,
       superIncome: 0,
       referralCount: 0,
-      referrer: null,
+      referrer: '',
+      deposits: [],
     },
   };
 };
@@ -75,13 +76,40 @@ export const actions = {
       }).then((r) => r.toNumber());
       const deposits = [];
       for (let i = 0; i < totalDepositsCount; i++) {
-        const deposit = await this.$contracts.megatron().getDeposit(address, i).call();
-        const plan = await this.$contracts.megatron().deposits(address, i).call();
-        deposits.push({ ...deposit, ...plan });
+        const deposit = await this.$contracts.megatron().getDeposit(address, i).call().then((r) => ({
+          amount: Number(this.$tronWeb().fromSun(r.amount)),
+          checkpoint: r.checkpoint.toNumber(),
+          roi: r.roi / 100,
+        }));
+        // const plan = await this.$contracts.megatron().deposits(address, i).call().then((r) => ({
+        //   amount: Number(this.$tronWeb().fromSun(r.amount)),
+        //   checkpoint: r.checkpoint.toNumber(),
+        //   maxInvest: this.$tronWeb().fromSun(r.maxInvest),
+        //   minInvest: this.$tronWeb().fromSun(r.maxInvest),
+        //   roi: r.roi / 100,
+        // }));
+        deposits.push({ ...deposit });
       }
-      const data = await this.$contracts.megatron().investors(address).call();
-      const info = await this.$contracts.megatron().investorInfo(address).call();
-      console.log(deposits);
+      const data = await this.$contracts.megatron().investors(address).call()
+        .then((r) => ({
+          dailyDirectReferralsCount: r.dailyDirectReferralsCount.toNumber(),
+          directPartners: r.directPartners.toNumber(),
+          directReferralReward: Number(this.$tronWeb().fromSun(r.directReferralReward)),
+          matchingReferralReward: Number(this.$tronWeb().fromSun(r.matchingReferralReward)),
+          referrer: this.$tronWeb().address.fromHex(r.referrer),
+          superBonus: r.superBonus,
+          totalInvested: Number(this.$tronWeb().fromSun(r.totalInvested)),
+          totalWithdraw: Number(this.$tronWeb().fromSun(r.totalWithdraw)),
+          volumeOfDirects: Number(this.$tronWeb().fromSun(r.volumeOfDirects)),
+        }));
+      const info = await this.$contracts.megatron().investorInfo(address).call()
+        .then((r) => ({
+          directPartners: r.directPartners.toNumber(),
+          invested: Number(this.$tronWeb().fromSun(r.invested)),
+          withdrawn: Number(this.$tronWeb().fromSun(r.withdrawn)),
+          totalTeamPartners: r.totalTeamPartners.toNumber(),
+        }));
+      console.log(data);
       commit('SET_PLAYER', { mtrAllowance, ...data, ...info, deposits });
     } catch (err) {
       console.error(err);
