@@ -31,7 +31,7 @@ export default (ctx, inject) => {
   };
 
   contracts.megatron = () => {
-    return tronWeb().contract(Megatron.entrys, 'TSbM1Pr5CxNEJbYcEpLYrjTi9obJPHVcaP');
+    return tronWeb().contract(Megatron.entrys, 'TYqfKwpKY7qWghwkp3FyVncfzCqWJCKD5Z');
   };
 
   ctx.$tronWeb = tronWeb;
