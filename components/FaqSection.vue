@@ -13,17 +13,6 @@
               {{ $t("faqSection.look_here") }}
             </h2>
           </div>
-          <form action="" class="position-relative">
-            <!-- <input
-              type="text"
-              class="form-control-secondary bg-dark"
-              placeholder="Note"
-            /> -->
-            <!-- <div class="search-block"> -->
-            <!-- <img src="~/assets/images/icon/search.svg" alt="search" /> -->
-            <!-- <span>Note</span> -->
-            <!-- </div> -->
-          </form>
           <img
             src="~/assets/images/megatron.png"
             alt=""

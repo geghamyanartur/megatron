@@ -1,5 +1,5 @@
 <template>
-  <section class="main">
+  <section class="main animate__animated animate__fadeInUp">
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
