@@ -29,7 +29,7 @@
                     <td class="text-uppercase">{{ $t("dashboard.income") }}</td>
                     <td>
                       <span class="text-gradient-warning">
-                        12.4 TRX + 10 MTR {{ $t("dashboard.per_day") }}
+                        10 MTR {{ $t("dashboard.per_day") }}
                       </span>
                     </td>
                   </tr>
@@ -37,7 +37,7 @@
                     <td class="text-uppercase">
                       {{ $t("dashboard.withdrawn") }}
                     </td>
-                    <td>1187.4 TRX + 5700 MTR</td>
+                    <td>5700 MTR</td>
                   </tr>
                 </tbody>
               </table>

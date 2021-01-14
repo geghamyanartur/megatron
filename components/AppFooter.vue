@@ -12,9 +12,6 @@
           </nuxt-link>
         </div>
         <div class="col-lg-4 text-center">
-          <nuxt-link class="navbar-brand mr-0" to="/">
-            {{ $t("footer.title") }}
-          </nuxt-link>
         </div>
         <div class="col-lg-4">
           <ul

@@ -1,5 +1,6 @@
 // import TronWeb from 'tronweb';
-import CyberTron from '~/build/contracts/CyberTron';
+import MTR from '~/build/contracts/MTR.json';
+import Megatron from '~/build/contracts/Megatron.json';
 
 // function sleep(time = 100) {
 //   return new Promise((resolve) => {
@@ -26,9 +27,16 @@ export default (ctx, inject) => {
     return window.tronWeb && window.tronWeb.ready ? window.tronWeb : tronWebT;
   };
 
-  contracts.cyberTron = () => {
-    return tronWeb().contract(CyberTron.abi, 'TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG');
+  contracts.mtr = () => {
+    return tronWeb().contract(MTR, 'TQ1SbKzV7nZDm5HoMxVSMQusrCEY9Z62Ca');
   };
+
+  contracts.megatron = () => {
+    return tronWeb().contract(Megatron.entrys, 'TLiiQURn6oUQJWn1F1dbLtE8khJEir49fi');
+  };
+
+  ctx.$tronWeb = tronWeb;
+  ctx.$contracts = contracts;
 
   inject('tronWeb', tronWeb);
   inject('contracts', contracts);

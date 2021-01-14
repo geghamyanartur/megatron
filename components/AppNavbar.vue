@@ -20,13 +20,23 @@
         >
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="/">{{ $t("home") }}</a>
+              <nuxt-link class="nav-link navbar-text" to="/">{{
+                $t("home")
+              }}</nuxt-link>
             </li>
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">{{ $t("about") }}</a>
+              <nuxt-link class="nav-link navbar-text" to="/">{{
+                $t("faq")
+              }}</nuxt-link>
             </li>
             <li class="nav-item">
-              <a class="nav-link navbar-text" href="#">{{ $t("contract") }}</a>
+              <a
+                class="nav-link navbar-text"
+                href="`https://tronscan.io/#/contract/TLiiQURn6oUQJWn1F1dbLtE8khJEir49fi/code`"
+                target="_blank"
+                rel="noopener noreferrer"
+                >{{ $t("contract") }}</a
+              >
             </li>
           </ul>
           <div
@@ -73,8 +83,6 @@
                 :class="{ show: isDropdownActive }"
                 aria-labelledby="dropdownMenuButton"
               >
-                <!-- <a class="dropdown-item" href="#">Ru</a>
-                <a class="dropdown-item" href="#">Arm</a> -->
                 <nuxt-link
                   v-for="locale of $i18n.locales"
                   :key="locale.code"
@@ -147,4 +155,3 @@ export default {
   },
 };
 </script>
-<style scoped></style>

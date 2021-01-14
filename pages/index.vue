@@ -24,7 +24,9 @@
               <p class="top-block-border-title">
                 {{ $t("header.title_invested") }}
               </p>
-              <div class="top-block-border first">1 219 689 219 MTR</div>
+              <div class="top-block-border first">
+                {{ stats.totalInvested.toLocaleString() }} MTR
+              </div>
             </div>
             <div
               class="mt-lg-0 order-2 mt-5 animate__animated animate__fadeInUp"
@@ -32,7 +34,9 @@
               <p class="top-block-border-title">
                 {{ $t("header.title_users") }}
               </p>
-              <div class="top-block-border third">2 389 289 382</div>
+              <div class="top-block-border third">
+                {{ stats.totalUsers.toLocaleString() }}
+              </div>
             </div>
           </div>
           <div class="top-block-content">
@@ -65,10 +69,7 @@
                 {{ $t("header.title_withdrawals") }}
               </p>
               <div class="top-block-border fourth">
-                7 689 219 TRX <br />
-                7 689 219 MTR
-                <!-- <div class="total-wtd">7 689 219 TRX</div> -->
-                <!-- <div class="total-wtd">7 689 219 MTR</div> -->
+                {{ stats.totalWithdraw.toLocaleString() }} MTR
               </div>
             </div>
           </div>
@@ -86,7 +87,7 @@
         <div class="row">
           <div class="col-12">
             <h3 class="title mb-lg-n5">{{ $t("title") }}</h3>
-            <planets :isAllVisible="isAllVisible"/>
+            <planets :onInvest="invest" :isAllVisible="isAllVisible" />
           </div>
         </div>
         <div class="d-block d-lg-none text-center mt-2">
@@ -218,7 +219,6 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import ICountUp from "vue-countup-v2";
-import GlobalStats from "~/components/GlobalStats";
 import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
 
@@ -275,7 +275,6 @@ const MESSAGES = {
 
 export default {
   components: {
-    GlobalStats,
     Countdown,
     ICountUp,
     Planets,
@@ -302,6 +301,7 @@ export default {
       address: "auth/address",
       isConnected: "auth/isConnected",
       player: "auth/player",
+      stats: "stats/data",
     }),
     messageTitle() {
       return MESSAGES[this.message]?.title;
@@ -341,63 +341,7 @@ export default {
       this.time = to;
     },
   },
-  async mounted() {
-    setInterval(() => {
-      this.time -= 1;
-    }, 1000);
-    this.referrer =
-      this.player?.referrer ||
-      (await this.$localForage.getItem("r")) ||
-      this.referrer;
-    try {
-      await this.login().catch(console.error);
-      if (this.address) {
-        this.loadPlayer(this.address);
-      }
-      await this.loadStats().catch(console.error);
-      await this.loadNextRound().catch(console.error);
-    } catch (err) {
-      console.error(err);
-    }
-    this.$contracts
-      .cyberTron()
-      .InvestmentEvent()
-      .watch((err, event) => {
-        if (err) {
-          return console.error('Error with "method" event:', err);
-        }
-        this.loadStats();
-        if (event) {
-          const { result } = event;
-          if (
-            this.$tronWeb().address.fromHex(result._playerAddress) ===
-            this.address
-          ) {
-            this.message = "INVESTED";
-            this.loadPlayer(this.address);
-          }
-        }
-      });
-    this.$contracts
-      .cyberTron()
-      .WithdrawEvent()
-      .watch((err, event) => {
-        if (err) {
-          return console.error('Error with "method" event:', err);
-        }
-        this.loadStats();
-        if (event) {
-          const { result } = event;
-          if (
-            this.$tronWeb().address.fromHex(result._playerAddress) ===
-            this.address
-          ) {
-            this.message = "WITHDRAWN";
-            this.loadPlayer(this.address);
-          }
-        }
-      });
-  },
+  async mounted() {},
   methods: {
     scroll() {
       let el = document.getElementById("investPacks");
@@ -408,69 +352,16 @@ export default {
       loadPlayer: "auth/loadPlayer",
       loadStats: "stats/load",
     }),
-    async loadNextRound() {
-      this.roundId = await this.$contracts.cyberTron().roundID().call({
-        from: "TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG",
-      });
-      this.nextRound = await this.$contracts
-        .cyberTron()
-        .round(this.roundId)
-        .call({
-          from: "TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG",
-        })
-        .then((r) => {
-          return {
-            startTime: parseInt(r.startTime._hex),
-            endTime: parseInt(r.endTime._hex),
-            pool: this.$tronWeb().fromSun(parseInt(r.pool._hex), "trx"),
-            ended: r.ended,
-          };
+    async loadNextRound() {},
+    async handleDepositSubmit() {},
+    async handleWithdrawSubmit() {},
+    async invest(planId, amount) {
+      await this.$contracts
+        .megatron()
+        .invest(this.$tronWeb().toSun(amount), planId)
+        .send({
+          from: this.address,
         });
-    },
-    async handleDepositSubmit() {
-      if (!this.isConnected) {
-        this.message = "NO_CONNECTION";
-        return;
-      }
-      if (!this.$contracts.cyberTron()) {
-        this.message = "WRONG_NETWORK";
-        return;
-      }
-      if (!this.address) {
-        this.message = "NO_TRONWEB";
-        return;
-      }
-      this.message = "CONFIRM";
-      try {
-        const referrer =
-          (await this.$localForage.getItem("r")) ||
-          (await this.$contracts.cyberTron().owner().call({
-            from: "TJQFcT7Wn4nwCp3fFqWij2brBARwGTGSuG",
-          }));
-        this.txid = await this.$contracts
-          .cyberTron()
-          .playGame(referrer)
-          .send({
-            callValue: this.$tronWeb().toSun(this.amount, "trx"),
-            address: this.address,
-          });
-        this.message = "WAIT";
-      } catch (err) {
-        console.error(err);
-        this.message = "CANCELLED";
-      }
-    },
-    async handleWithdrawSubmit() {
-      try {
-        this.message = "CONFIRM";
-        this.txid = await this.$contracts.cyberTron().withdrawIncome().send({
-          address: this.address,
-        });
-        this.message = "WAIT";
-      } catch (err) {
-        this.message = "CANCELLED";
-        console.error(err);
-      }
     },
     selectCode() {
       /* Select the text field */

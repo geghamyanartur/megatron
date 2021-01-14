@@ -13,13 +13,13 @@
                 class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
                 <span>{{ $t("transformer.card.referal_rewards") }}</span>
-                <span>0.00 TRX + 0.00 MTR</span>
+                <span>0.00 MTR</span>
               </div>
               <div
                 class="d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
                 <span>{{ $t("transformer.card.withdrawable") }}</span>
-                <span>0.00 TRX + 0.00 MTR</span>
+                <span>0.00 MTR</span>
               </div>
               <p class="text-muted smaller text-sm-left text-center">
                 {{ $t("transformer.card.referral_included") }}
@@ -74,7 +74,7 @@
                 <tbody>
                   <tr>
                     <td class="">
-                      1 {{ $t("transformer.card.ref") }}
+                      1st Level
                       <span class="smaller text-muted ml-2"
                         >5% {{ $t("transformer.card.ref_rewards") }}</span
                       >
@@ -83,18 +83,18 @@
                   </tr>
                   <tr>
                     <td>
-                      2 {{ $t("transformer.card.ref") }}
+                      2nd Level
                       <span class="smaller text-muted ml-2"
-                        >5% {{ $t("transformer.card.ref_rewards") }}</span
+                        >1% {{ $t("transformer.card.ref_rewards") }}</span
                       >
                     </td>
                     <td class="font-weight-bold">0</td>
                   </tr>
                   <tr>
                     <td>
-                      3 {{ $t("transformer.card.ref") }}
+                      3rd Level
                       <span class="smaller text-muted ml-2"
-                        >5% {{ $t("transformer.card.ref_rewards") }}</span
+                        >0.5% {{ $t("transformer.card.ref_rewards") }}</span
                       >
                     </td>
                     <td class="font-weight-bold">0</td>
@@ -111,7 +111,7 @@
               </div>
               <div class="d-sm-flex justify-content-between text-center">
                 <p class="small mb-0">{{ $t("transformer.card.payout") }}</p>
-                <p class="small mb-0">0.00 TRX + 0.00 MTR</p>
+                <p class="small mb-0">0.00 MTR</p>
               </div>
             </div>
           </statistics>

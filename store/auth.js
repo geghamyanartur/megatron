@@ -6,15 +6,13 @@ export const state = () => {
     isLoggedIn: false,
     isConnected: false,
     player: {
+      mtrAllowance: 0,
       totalInvestment: 0,
       totalWithdrawn: 0,
       totalWithdrawable: 0,
       totalVolumeTRX: 0,
-      eventVariable: 0,
       directReferralIncome: 0,
       roiReferralIncome: 0,
-      currentInvestedAmount: 0,
-      dailyIncome: 0,
       lastSettledTime: 0,
       incomeLimitLeft: 0,
       investorPoolIncome: 0,
@@ -69,61 +67,14 @@ export const actions = {
   },
   async loadPlayer({ commit }, address) {
     try {
-      const {
-        totalInvestment,
-        totalVolumeTRX,
-        eventVariable,
-        directReferralIncome,
-        roiReferralIncome,
-        currentInvestedAmount,
-        dailyIncome,
-        lastSettledTime,
-        incomeLimitLeft,
-        investorPoolIncome,
-        sponsorPoolIncome,
-        superIncome,
-        referralCount,
-        referrer,
-      } = await this.$contracts.cyberTron().player(address).call({
+      const mtrAllowance = await this.$contracts.mtr().allowance(address, this.$contracts.megatron().address).call({
         from: address,
-      });
-      const timeLeft = await this.$contracts
-        .cyberTron()
-        .getPlayerInfo(address)
-        .call({
-          from: address,
-        });
-      commit('SET_PLAYER', {
-        totalInvestment: Number(
-          this.$tronWeb().fromSun(totalInvestment, 'trx')
-        ),
-        totalVolumeTRX: Number(this.$tronWeb().fromSun(totalVolumeTRX, 'trx')),
-        eventVariable: Number(this.$tronWeb().fromSun(eventVariable, 'trx')),
-        directReferralIncome: Number(
-          this.$tronWeb().fromSun(directReferralIncome, 'trx')
-        ),
-        roiReferralIncome: Number(
-          this.$tronWeb().fromSun(roiReferralIncome, 'trx')
-        ),
-        currentInvestedAmount: Number(
-          this.$tronWeb().fromSun(currentInvestedAmount, 'trx')
-        ),
-        dailyIncome: Number(this.$tronWeb().fromSun(dailyIncome, 'trx')),
-        lastSettledTime: lastSettledTime.toNumber(),
-        incomeLimitLeft: Number(
-          this.$tronWeb().fromSun(incomeLimitLeft, 'trx')
-        ),
-        investorPoolIncome: Number(
-          this.$tronWeb().fromSun(investorPoolIncome, 'trx')
-        ),
-        sponsorPoolIncome: Number(
-          this.$tronWeb().fromSun(sponsorPoolIncome, 'trx')
-        ),
-        superIncome: Number(this.$tronWeb().fromSun(superIncome, 'trx')),
-        referralCount: referralCount.toNumber(),
-        referrer: this.$tronWeb().address.fromHex(referrer),
-        timeLeft: parseInt(timeLeft._hex),
-      });
+      }).then((r) => Number(this.$tronWeb().fromSun(r)));
+      const totalDeposits = this.$contracts.megatron().depositsCount().call({
+        from: address,
+      }).then((r) => r.toNumber());
+      console.log(totalDeposits);
+      commit('SET_PLAYER', { mtrAllowance });
     } catch (err) {
       console.error(err);
     }

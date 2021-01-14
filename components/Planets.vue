@@ -1,10 +1,11 @@
 <template>
   <div class="row">
-    <div
+    <form
       v-for="(planet, index) of planets"
       :key="index"
       class="col-sm-10 mx-auto"
       :class="index > 1 && !isAllVisible ? 'd-none d-lg-block' : ''"
+      @submit.prevent="onInvest(index, planets[index].investAmount)"
     >
       <div class="card" :class="planet.shadow">
         <div class="card-body">
@@ -30,7 +31,7 @@
                   <div class="text-center mr-sm-5">
                     <p>{{ $t("planets.profit") }}*</p>
                     <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.profit }} %/{{ $t("planets.day") }}
+                      {{ planet.profit }} % / {{ $t("planets.day") }}
                     </p>
                   </div>
                   <div class="text-center mr-sm-5">
@@ -47,39 +48,43 @@
                   </div>
                 </div>
                 <p class="mt-5 pl-3 small text-white">
-                  {{ $t("planets.invest") }} {{ planet.invest }}
-                  {{ planet.fromMtr }} {{ planet.balance }} {{ planet.toMtr }}
+                  {{ $t("planets.invest") }}
+                  {{ planet.minInvest.toLocaleString() }} {{ planet.fromMtr }}
+                  {{ planet.maxInvest.toLocaleString() }} {{ planet.toMtr }}
                 </p>
                 <div class="input-group mb-3">
                   <input
-                    type="text"
+                    type="number"
                     class="form-control mr-3"
+                    :min="planet.minInvest"
+                    :max="planet.maxInvest"
                     placeholder="0 MTR"
                     v-model="planet.investAmount"
                   />
                   <div class="input-group-button order-lg-2 order-3">
                     <button
+                      v-if="player.mtrAllowance > 0"
                       class="btn btn-sm font-weight-bold shadow-none border-0"
                       :class="planet.btnClass"
-                      type="button"
+                      type="submit"
                     >
                       {{ $t("planets.invest_button") }}
                     </button>
+                    <button
+                      v-else
+                      class="btn btn-sm font-weight-bold shadow-none border-0"
+                      :class="planet.btnClass"
+                      type="button"
+                      @click="approve"
+                    >
+                      Unlock MTR
+                    </button>
                   </div>
                   <div class="mr-auto pl-3 order-lg-3 order-2">
-                    <p
-                      class="smaller text-white mt-3"
-                      v-if="!planet.investAmount"
-                    >
-                      * {{ planet.trxPercent }}% {{ $t("planets.in") }} TRX
-                      {{ $t("planets.and") }} {{ planet.mtrPercent }}%
-                      {{ $t("planets.in") }} MTR
-                    </p>
-                    <p class="smaller text-white mt-3" v-else>
-                      *
-                      {{ dailyProfit(planet.percent, planet.investAmount) }} TRX
-                      +
-                      {{ dailyProfit(planet.percent, planet.investAmount) }} MTR
+                    <p class="smaller text-white mt-3">
+                      Estimated income:
+                      {{ dailyProfit(planet.percent, planet.investAmount).toLocaleString() }} MTR
+                      per day
                     </p>
                   </div>
                 </div>
@@ -88,7 +93,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </template>
 
@@ -98,12 +103,15 @@ import pluton from "@/assets/images/pluton.png";
 import earth from "@/assets/images/earth.png";
 import venera from "@/assets/images/venera.png";
 import neptun from "@/assets/images/neptun.png";
+
+import { mapGetters } from 'vuex';
+
 export default {
   data() {
     return {
       planets: [
         {
-          investAmount: null,
+          investAmount: 10,
           shadow: "shadow-warning",
           img: mars,
           title: "SOLARIS",
@@ -113,15 +121,14 @@ export default {
           profit: 2,
           days: 300,
           totalPercent: 600,
-          trxPercent: 1,
           mtrPercent: 1,
-          invest: 10,
-          balance: 25000,
+          minInvest: 10,
+          maxInvest: 25000,
           fromMtr: "MTR –",
           toMtr: "MTR",
         },
         {
-          investAmount: null,
+          investAmount: 50000,
           shadow: "shadow-primary",
           img: venera,
           title: "Caprica",
@@ -131,15 +138,14 @@ export default {
           profit: 2.5,
           days: 300,
           totalPercent: 750,
-          trxPercent: 1.25,
           mtrPercent: 1.25,
-          invest: 50000,
-          balance: 250000,
+          minInvest: 50000,
+          maxInvest: 250000,
           fromMtr: "MTR –",
           toMtr: "MTR",
         },
         {
-          investAmount: null,
+          investAmount: 500000,
           shadow: "shadow-slate",
           img: neptun,
           title: "GALLIFREY",
@@ -149,15 +155,14 @@ export default {
           profit: 3,
           days: 300,
           totalPercent: 900,
-          trxPercent: 1.5,
           mtrPercent: 1.5,
-          invest: 500000,
-          balance: 1000000,
+          minInvest: 500000,
+          maxInvest: 1000000,
           fromMtr: "MTR –",
           toMtr: "MTR",
         },
         {
-          investAmount: null,
+          investAmount: 1500000,
           shadow: "shadow-danger",
           img: pluton,
           title: "KRYPTON",
@@ -167,15 +172,14 @@ export default {
           profit: 3.5,
           days: 300,
           totalPercent: 1050,
-          trxPercent: 1.75,
           mtrPercent: 1.75,
-          invest: 1500000,
-          balance: 3000000,
+          minInvest: 1500000,
+          maxInvest: 3000000,
           fromMtr: "MTR –",
           toMtr: "MTR",
         },
         {
-          investAmount: null,
+          investAmount: 5000000,
           shadow: "shadow-info",
           img: earth,
           title: "TERRA PRIME",
@@ -185,20 +189,30 @@ export default {
           profit: 4,
           days: 300,
           totalPercent: 1200,
-          trxPercent: 2,
           mtrPercent: 2,
-          invest: 5000000,
-          balance: "",
+          minInvest: 5000000,
+          maxInvest: "",
           fromMtr: "MTR",
           toMtr: this.$t("planets.plus_above"),
         },
       ],
     };
   },
-  props: ["isAllVisible"],
+  props: ["isAllVisible", "onInvest"],
+  computed: {
+    ...mapGetters({
+      player: "auth/player",
+      address: "auth/address",
+    }),
+  },
   methods: {
     dailyProfit(percent, investAmount) {
       return (percent * investAmount) / 100;
+    },
+    async approve() {
+      await this.$contracts.mtr().approve(this.$contracts.megatron().address, '100000000000000000').send({
+        from: this.address,
+      });
     },
   },
 };
