@@ -127,12 +127,19 @@ export default {
       return (percent * investAmount) / 100;
     },
     async approve() {
-      await this.$contracts
-        .mtr()
-        .approve(this.$contracts.megatron().address, "100000000000000000")
-        .send({
-          from: this.address,
-        });
+      if (!this.address) {
+        this.$nuxt.$emit("openPopup");
+      }
+      try {
+        await this.$contracts
+          .mtr()
+          .approve(this.$contracts.megatron().address, "100000000000000000")
+          .send({
+            from: this.address,
+          });
+      } catch (e) {
+        console.error(e);
+      }
     },
   },
 };
