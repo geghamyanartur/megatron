@@ -5,6 +5,7 @@ require("dotenv").config();
 
 module.exports = {
   mode: "spa",
+  components: true,
   /*
    ** Headers of the page
    */

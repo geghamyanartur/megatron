@@ -5,6 +5,8 @@
     <app-footer />
 
     <unlock-wallet v-model="isPopupOpen" :open="openPopup" />
+
+    <waiting-popup v-model="isWaiting" :open="openWaitingPopup" />
   </div>
 </template>
 
@@ -26,6 +28,7 @@ export default {
       interval: null,
       isDropdownActive: false,
       isPopupOpen: false,
+      isWaiting: false,
     };
   },
 
@@ -72,12 +75,16 @@ export default {
     this.$nuxt.$on("openPopup", () => {
       this.isPopupOpen = !this.isPopupOpen;
     });
+    this.$nuxt.$on("openWaitingPopup", () => {
+      this.isWaiting = !this.isWaiting;
+    });
   },
   beforeDestroy() {
     if (this.interval) {
       clearInterval(this.interval);
     }
     this.$nuxt.$off("openPopup");
+    this.$nuxt.$off("openWaitingPopup");
   },
 
   methods: {
@@ -86,6 +93,9 @@ export default {
     }),
     openPopup() {
       this.isPopupOpen = true;
+    },
+    openWaitingPopup() {
+      this.isWaiting = true;
     },
   },
 };
