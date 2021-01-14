@@ -42,7 +42,7 @@ export default {
   data() {
     return {
       menuItems: [],
-      projectName: process.env.APP_NAME,
+      // projectName: process.env.APP_NAME,
     };
   },
   computed: {

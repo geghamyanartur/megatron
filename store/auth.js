@@ -45,7 +45,7 @@ export const actions = {
     if (this.$tronWeb()) {
       this.$tronWeb()
         .isConnected()
-        .then((r) => {
+        .then(() => {
           commit('SET_CONNECTED');
           const address = this.$tronWeb().defaultAddress.base58;
           if (address) {
@@ -76,12 +76,13 @@ export const actions = {
       const deposits = [];
       for (let i = 0; i < totalDepositsCount; i++) {
         const deposit = await this.$contracts.megatron().getDeposit(address, i).call();
-        console.log(deposit);
-        deposits.push(deposit);
+        const plan = await this.$contracts.megatron().deposits(address, i).call();
+        deposits.push({ ...deposit, ...plan });
       }
       const data = await this.$contracts.megatron().investors(address).call();
       const info = await this.$contracts.megatron().investorInfo(address).call();
-      commit('SET_PLAYER', { mtrAllowance, ...data, ...info });
+      console.log(deposits);
+      commit('SET_PLAYER', { mtrAllowance, ...data, ...info, deposits });
     } catch (err) {
       console.error(err);
     }

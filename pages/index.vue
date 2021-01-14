@@ -215,8 +215,8 @@
 </template>
 <script>
 import { mapGetters, mapActions } from "vuex";
-import ICountUp from "vue-countup-v2";
-import Countdown from "~/components/Countdown";
+// import ICountUp from "vue-countup-v2";
+// import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
 
 import FaqSection from "@/components/FaqSection";
@@ -272,8 +272,8 @@ const MESSAGES = {
 
 export default {
   components: {
-    Countdown,
-    ICountUp,
+    // Countdown,
+    // ICountUp,
     Planets,
     FaqSection,
     Transformer,
