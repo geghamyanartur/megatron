@@ -23,7 +23,7 @@
               </div>
               <h5 class="planet-block-title">{{ planet.title }}</h5>
               <p class="planet-block-text">{{ $t("planets.daily") }}</p>
-              <h3 class="planet-block-percent">{{ planet.percent }} %</h3>
+              <h3 class="planet-block-percent">{{ planet.roi }} %</h3>
             </div>
             <div class="col-lg-7 pr-lg-5">
               <div class="planet-block-border">
@@ -31,7 +31,7 @@
                   <div class="text-center mr-sm-5">
                     <p>{{ $t("planets.profit") }}*</p>
                     <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.profit }} % / {{ $t("planets.day") }}
+                      {{ planet.roi }} % / {{ $t("planets.day") }}
                     </p>
                   </div>
                   <div class="text-center mr-sm-5">
@@ -43,7 +43,7 @@
                   <div class="text-center">
                     <p>{{ $t("planets.total") }}</p>
                     <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.totalPercent }} %
+                      {{ planet.roi * 150 }} %
                     </p>
                   </div>
                 </div>
@@ -51,7 +51,7 @@
                   {{ $t("planets.invest") }}
                   {{ planet.minInvest.toLocaleString() }} {{ planet.fromMtr }}
                   <span v-if="planet.maxInvest"
-                    >{{ planet.maxInvest.toLocaleString() }} MTR</span
+                    >- {{ planet.maxInvest.toLocaleString() }} MTR</span
                   >
                   <span v-else>{{ $t("planets.plus_above") }}</span>
                 </p>
@@ -88,7 +88,7 @@
                       {{ $t("planets.estimated_income") }}:
                       {{
                         dailyProfit(
-                          planet.percent,
+                          planet.roi,
                           planet.investAmount
                         ).toLocaleString()
                       }}
