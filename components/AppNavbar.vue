@@ -20,26 +20,20 @@
         >
           <ul class="navbar-nav">
             <li class="nav-item">
-              <nuxt-link class="nav-link navbar-text" to="/">{{
-                $t("home")
-              }}</nuxt-link>
+              <nuxt-link class="nav-link navbar-text" to="/"
+                @click.native="handleNavBar"
+              >
+                {{ $t("home") }}
+              </nuxt-link>
             </li>
             <li class="nav-item">
               <nuxt-link
                 class="nav-link navbar-text"
-                :to="{ path: '/' }"
-                v-scroll-to="{
-                  el: '#faq',
-                  container: '#__nuxt',
-                  duration: 2000,
-                  onStart: function(){
-                    handleNavBar(false)
-                  },
-                }"
+                :to="{ path: '/', hash: 'faq' }"
+                @click.native="handleNavBar"
               >
                 {{ $t("faq") }}
               </nuxt-link>
-
             </li>
             <li class="nav-item">
               <a
@@ -114,7 +108,7 @@
           type="button"
           data-toggle="collapse"
           data-target="#collapsibleNavbar"
-          @click="handleNavBar(true)"
+          @click="handleNavBar"
         >
           <span class="navbar-toggler-icon"></span>
           <span class="navbar-toggler-icon"></span>
@@ -142,6 +136,7 @@ export default {
       address: "auth/address",
     }),
   },
+
   methods: {
     langDropdown() {
       this.isDropdownActive = false;
@@ -154,10 +149,15 @@ export default {
     handleUnlock() {
       this.$nuxt.$emit("openUnlockPopup");
     },
-    handleNavBar(toggle) {
-      this.isNavbarOpen = toggle ? !this.isNavbarOpen : false;
-
-      if (this.isNavbarOpen) {
+    handleNavBar(e) {
+      this.isNavbarOpen = !this.isNavbarOpen;
+      if (e.target.hash) {
+        let element = document.getElementById("faq");
+        if (element) {
+          element.scrollIntoView(true);
+        }
+      }
+      if (this.isNavbarOpen && e.target.classList.contains('navbar-toggler')) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
       } else {

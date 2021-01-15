@@ -317,6 +317,7 @@ export default {
     this.login();
     this.loadStats();
     this.loadPlayer(this.address);
+    this.scrollToFAQ();
   },
   methods: {
     ...mapActions({
@@ -349,6 +350,14 @@ export default {
       this.selectCode();
       /* Copy the text inside the text field */
       document.execCommand("copy");
+    },
+    scrollToFAQ() {
+      if (location.hash == "#faq") {
+        let element = document.getElementById("faq");
+        setTimeout(function () {
+          element.scrollIntoView(true);
+        }, 1000);
+      }
     },
   },
 };
