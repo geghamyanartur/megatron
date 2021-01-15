@@ -87,7 +87,7 @@
                   <tr>
                     <th style="width: 25px"></th>
                     <th scope="col">{{ $t("dashboard.package") }}</th>
-                    <th scope="col">ROI</th>
+                    <th scope="col">{{ $t("dashboard.roi") }}</th>
                     <th scope="col">{{ $t("dashboard.investment") }}</th>
                     <th scope="col">{{ $t("dashboard.date") }}</th>
                     <th scope="col">{{ $t("dashboard.withdrawal") }}</th>

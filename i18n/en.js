@@ -1,6 +1,7 @@
 export default {
   home: "Home",
   about: "About",
+  faq: "Faq",
   contract: "Contract",
   unlock_wallet: "Unlock Wallet",
 
@@ -84,6 +85,7 @@ export default {
 
     title_investment: "Investment",
     package: "Package",
+    roi: "Roi",
     investment: "Investment",
     date: "date",
     withdrawal: "Withdrawal",
@@ -138,10 +140,12 @@ export default {
     total: "Total",
     invest: "Invest:",
     invest_button: "INVEST",
+    unlock_button: "Unlock",
     in: "in",
     and: "and",
-    per_day: "PER DAY",
     plus_above: "plus above MTR",
+    per_day: "per day",
+    estimated_income: "Estimated income",
   },
   footer: {
     title: "Contact",

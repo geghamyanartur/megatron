@@ -80,19 +80,19 @@
                       type="button"
                       @click="approve"
                     >
-                      Unlock MTR
+                      {{ $t("planets.unlock_button") }} MTR
                     </button>
                   </div>
                   <div class="mr-auto pl-3 order-lg-3 order-2">
                     <p class="smaller text-white mt-3">
-                      Estimated income:
+                      {{ $t("planets.estimated_income") }}:
                       {{
                         dailyProfit(
                           planet.percent,
                           planet.investAmount
                         ).toLocaleString()
                       }}
-                      MTR per day
+                      MTR {{ $t("planets.per_day") }}
                     </p>
                   </div>
                 </div>

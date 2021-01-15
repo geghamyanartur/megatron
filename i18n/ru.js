@@ -1,6 +1,7 @@
 export default {
   home: "",
   about: "",
+  faq: "",
   contract: "",
   unlock_wallet: " ",
 
@@ -81,6 +82,7 @@ export default {
 
     title_investment: "",
     package: "",
+    roi: "",
     investment: "",
     date: "",
     withdrawal: "",
@@ -130,9 +132,11 @@ export default {
     total: "",
     invest: "",
     invest_button: "",
+    unlock_button: "",
     in: "",
     and: "",
     per_day: "",
+    estimated_income: "",
     plus_above: "",
   },
   footer: {
