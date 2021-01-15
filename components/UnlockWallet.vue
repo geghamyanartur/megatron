@@ -81,6 +81,7 @@ export default {
 // Animation
 .show {
   display: block;
+  z-index: 9999;
 }
 
 .modal-dialog {
