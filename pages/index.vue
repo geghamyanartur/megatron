@@ -5,7 +5,7 @@
         <div class="text-center">
           <h1 class="top-block-title animate__animated animate__fadeInUp">
             {{ $t("header.get") }}
-            <span class="text-gradient-warning"> 2% - 4% </span>
+            <span class="text-gradient-warning"> 1.5% - 4% </span>
             {{ $t("header.per_day") }}
           </h1>
           <p class="top-block-text animate__animated animate__fadeInUp">
