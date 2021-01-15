@@ -28,7 +28,14 @@
               <nuxt-link
                 class="nav-link navbar-text"
                 :to="{ path: '/' }"
-                v-scroll-to="{ el: '#faq', container: '#__nuxt', duration: 2000,}"
+                v-scroll-to="{
+                  el: '#faq',
+                  container: '#__nuxt',
+                  duration: 2000,
+                  onStart: function(){
+                    handleNavBar(false)
+                  },
+                }"
               >
                 {{ $t("faq") }}
               </nuxt-link>
@@ -107,7 +114,7 @@
           type="button"
           data-toggle="collapse"
           data-target="#collapsibleNavbar"
-          @click="handleNavBar"
+          @click="handleNavBar(true)"
         >
           <span class="navbar-toggler-icon"></span>
           <span class="navbar-toggler-icon"></span>
@@ -147,8 +154,9 @@ export default {
     handleUnlock() {
       this.$nuxt.$emit("openUnlockPopup");
     },
-    handleNavBar() {
-      this.isNavbarOpen = !this.isNavbarOpen;
+    handleNavBar(toggle) {
+      this.isNavbarOpen = toggle ? !this.isNavbarOpen : false;
+
       if (this.isNavbarOpen) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
