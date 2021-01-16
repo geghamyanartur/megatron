@@ -40,7 +40,7 @@
                     <td class="text-uppercase">
                       {{ $t("dashboard.withdrawn") }}
                     </td>
-                    <td>{{ player.withdrawn }} MTR</td>
+                    <td>{{ player.withdrawn }} MTR / {{player.incomeLimit.toFixed(2)}} MTR</td>
                   </tr>
                 </tbody>
               </table>

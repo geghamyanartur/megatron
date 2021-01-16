@@ -106,6 +106,7 @@ export const actions = {
           totalInvestment: Number(this.$tronWeb().fromSun(r.totalInvested)),
           totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdrawn)),
           volumeOfDirects: Number(this.$tronWeb().fromSun(r.volumeOfDirects)),
+          incomeLimit: Number(this.$tronWeb().fromSun(r.incomeLimit)) / 86400,
         }));
       const info = await this.$contracts.megatron().investorInfo(address).call()
         .then((r) => ({
