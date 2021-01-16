@@ -73,6 +73,38 @@
 
         <div class="col-lg-7">
           <statistics
+            class="transformer-card"
+            v-if="address"
+            icon="ticket"
+            :title="$t('partners.title_link')"
+          >
+            <input
+              class="tron-link position-absolute"
+              style="opacity: 0"
+              type="text"
+              :value="refLink"
+            />
+            <div class="d-sm-flex text-center align-items-center p-4">
+              <p class="mb-sm-0 pr-2 small">
+                <u ref="refId">
+                  {{ refLink }}
+                </u>
+              </p>
+              <div class="tooltip-container ml-auto">
+                <button
+                  class="btn btn-outline-danger px-4 py-1 text-uppercase smaller copy-btn font-weight-bold"
+                  @click="copyLink"
+                >
+                  {{ $t("partners.copy") }}
+                </button>
+                <span class="tooltip tron-tooltip" v-html="tooltipText">
+                  {{ $t("partners.copy") }}
+                </span>
+              </div>
+            </div>
+          </statistics>
+
+          <statistics
             icon="user"
             :title="$t('transformer.card.ref_program')"
             class="transformer-card"
@@ -80,15 +112,16 @@
             <div
               class="card-header rounded-0 border-bottom d-flex justify-content-between"
             >
-              <p class="mb-0 small">{{ $t("transformer.card.link") }}</p>
-              <p class="mb-0 small">
-                <u
-                  >{{ address.slice(0, 6) }}....{{
-                    address.slice(-4, address.length)
-                  }}</u
-                >
+              <p class="small mb-0">{{ $t("transformer.card.payout") }}</p>
+              <p class="small mb-0">
+                <i-count-up
+                  :delay="3000"
+                  :end-val="Number(player.totalTeamPartners)"
+                  :options="{ separator: ',' }"
+                />
               </p>
             </div>
+
             <div class="card-body">
               <table class="table table-noborder mb-4">
                 <tbody>
@@ -99,7 +132,11 @@
                         >(10% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold">0</td>
+                    <td class="font-weight-bold"><i-count-up
+                        :delay="3000"
+                        :end-val="0"
+                        :options="{ separator: ',' }"
+                      /></td>
                   </tr>
                   <tr>
                     <td>
@@ -108,7 +145,11 @@
                         >(3% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold">0</td>
+                    <td class="font-weight-bold"><i-count-up
+                        :delay="3000"
+                        :end-val="0"
+                        :options="{ separator: ',' }"
+                      /></td>
                   </tr>
                   <tr>
                     <td>
@@ -117,7 +158,11 @@
                         >(3% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold">0</td>
+                    <td class="font-weight-bold"><i-count-up
+                        :delay="3000"
+                        :end-val="0"
+                        :options="{ separator: ',' }"
+                      /></td>
                   </tr>
                 </tbody>
               </table>
@@ -128,10 +173,6 @@
                 >
                   {{ $t("transformer.card.view_all") }}
                 </nuxt-link>
-              </div>
-              <div class="d-sm-flex justify-content-between text-center">
-                <p class="small mb-0">{{ $t("transformer.card.payout") }}</p>
-                <p class="small mb-0">{{ player.totalTeamPartners }}</p>
               </div>
             </div>
           </statistics>
@@ -144,16 +185,40 @@
 <script>
 import { mapGetters } from "vuex";
 import Statistics from "~/components/Statistics";
+import ICountUp from "vue-countup-v2";
+
 
 export default {
   components: {
     Statistics,
+    ICountUp,
   },
   computed: {
     ...mapGetters({
       address: "auth/address",
       player: "auth/player",
     }),
+    refLink() {
+      return `${window.location.origin}/?r=${this.address}`;
+    }
   },
+  methods: {
+    copyLink() {
+      let textToCopy = document.querySelector(".tron-link");
+      textToCopy.select();
+
+      try {
+        document.execCommand("copy");
+        this.tooltipText = "Copied";
+      } catch (err) {
+        alert("Oops, unable to copy");
+      }
+    },
+  },
+  data() {
+    return {
+      tooltipText: "copy",
+    }
+  }
 };
 </script>

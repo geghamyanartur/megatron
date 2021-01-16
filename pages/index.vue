@@ -28,7 +28,13 @@
                 {{ $t("header.title_invested") }}
               </p>
               <div class="top-block-border first">
-                {{ stats.totalInvestment.toLocaleString() }} MTR
+                <i-count-up
+                  :delay="3000"
+                  :end-val="stats.totalInvestment"
+                  :options="{ separator: ',' }"
+                />
+                MTR
+                <!-- {{stats.totalInvestment.toLocaleString()}}-->
               </div>
             </div>
             <div
@@ -38,7 +44,12 @@
                 {{ $t("header.title_users") }}
               </p>
               <div class="top-block-border third">
-                {{ stats.totalUsers.toLocaleString() }}
+                <i-count-up
+                  :delay="3000"
+                  :end-val="stats.totalUsers"
+                  :options="{ separator: ',' }"
+                />
+                <!-- {{ stats.totalUsers.toLocaleString() }} -->
               </div>
             </div>
           </div>
@@ -69,7 +80,13 @@
                 {{ $t("header.title_withdrawals") }}
               </p>
               <div class="top-block-border fourth">
-                {{ stats.totalWithdrawn.toLocaleString() }} MTR
+                <i-count-up
+                  :delay="3000"
+                  :end-val="stats.totalWithdrawn"
+                  :options="{ separator: ',' }"
+                />
+                MTR
+                <!-- {{ stats.totalWithdrawn.toLocaleString() }} -->
               </div>
             </div>
           </div>
@@ -116,11 +133,26 @@
                   <h4 class="hero-block-title">{{ $t("card.investments") }}</h4>
                   <div class="hero-block-text-content">
                     <p>{{ $t("card.my_total") }}</p>
-                    <p>{{ player.totalInvestment }} MTR</p>
+                    <p>
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="player.totalInvestment"
+                        :options="{ separator: ',' }"
+                      />
+                      MTR
+                    </p>
+                    <!-- {{ player.totalInvestment }} -->
                   </div>
                   <div class="hero-block-text-content mb-md-5">
                     <p>{{ $t("card.total_dividends") }}</p>
-                    <p>{{ player.totalWithdrawn }} MTR</p>
+                    <p>
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="player.totalWithdrawn"
+                        :options="{ separator: ',' }"
+                      />
+                      MTR
+                    </p>
                   </div>
                 </div>
               </div>
@@ -219,12 +251,13 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import player from "~/mixins/player";
-// import ICountUp from "vue-countup-v2";
 import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
 
 import FaqSection from "@/components/FaqSection";
 import Transformer from "@/components/Transformer";
+
+import ICountUp from "vue-countup-v2";
 
 const MESSAGES = {
   NO_TRONWEB: {
@@ -273,7 +306,7 @@ const MESSAGES = {
 export default {
   components: {
     Countdown,
-    // ICountUp,
+    ICountUp,
     Planets,
     FaqSection,
     Transformer,

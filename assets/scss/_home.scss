@@ -394,13 +394,13 @@
     width: 30%;
     height: 100px;
     background-image: radial-gradient(
-        11px circle at calc(100% - 15px) 94px,
+        12px circle at calc(100% - 6px) 94px,
         #a54011d9 40%,
         transparent 50.2%
       ),
       linear-gradient(to right, #a540117d 72%, rgba(255, 255, 255, 0) -8%),
       linear-gradient(#a54011a6 56%, #ffffff00 -8%);
-    background-position: bottom, top, calc(100% - 11px);
+    background-position: bottom, top, calc(100% - 4px);
     background-size: auto, 24px 1px, 1px 26px;
     background-repeat: no-repeat, repeat-x, repeat-y;
     transform: skew(35deg);
