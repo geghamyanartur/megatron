@@ -6,6 +6,7 @@ export const state = () => {
     isLoggedIn: false,
     isConnected: false,
     player: {
+      mtrBalance: 0,
       mtrAllowance: 0,
       totalInvestment: 0,
       totalWithdrawn: 0,
@@ -71,6 +72,9 @@ export const actions = {
       const mtrAllowance = await this.$contracts.mtr().allowance(address, this.$contracts.tokenPool().address).call({
         from: address,
       }).then((r) => Number(this.$tronWeb().fromSun(r)));
+      const mtrBalance = await this.$contracts.mtr().balanceOf(address).call({
+        from: address,
+      }).then((r) => Number(this.$tronWeb().fromSun(r)));
       const totalDepositsCount = await this.$contracts.megatron().depositsCount(address).call({
         from: address,
       }).then((r) => r.toNumber());
@@ -90,16 +94,16 @@ export const actions = {
         });
         deposits.push({ ...deposit });
       }
+      console.log(totalDepositsCount);
       const data = await this.$contracts.megatron().investors(address).call()
         .then((r) => ({
-          dailyDirectReferralsCount: r.dailyDirectReferralsCount.toNumber(),
           directPartners: r.directPartners.toNumber(),
           directReferralReward: Number(this.$tronWeb().fromSun(r.directReferralReward)),
           matchingReferralReward: Number(this.$tronWeb().fromSun(r.matchingReferralReward)),
           referrer: this.$tronWeb().address.fromHex(r.referrer),
           superBonus: r.superBonus,
           totalInvestment: Number(this.$tronWeb().fromSun(r.totalInvested)),
-          totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdraw)),
+          totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdrawn)),
           volumeOfDirects: Number(this.$tronWeb().fromSun(r.volumeOfDirects)),
         }));
       const info = await this.$contracts.megatron().investorInfo(address).call()
@@ -109,8 +113,7 @@ export const actions = {
           withdrawn: Number(this.$tronWeb().fromSun(r.withdrawn)),
           totalTeamPartners: r.totalTeamPartners.toNumber(),
         }));
-      console.log(data);
-      commit('SET_PLAYER', { mtrAllowance, ...data, ...info, deposits });
+      commit('SET_PLAYER', { mtrAllowance, mtrBalance, ...data, ...info, deposits });
     } catch (err) {
       console.error(err);
     }

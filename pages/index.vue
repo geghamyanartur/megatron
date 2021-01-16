@@ -331,13 +331,14 @@ export default {
         }
       }
       if (!referrer) {
-        referrer = 'TDNRCdFmyubzoDxjNsmQht2vxo7omyfXs2';
+        referrer = 'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb';
       }
       try {
         await this.$contracts
-          .megatron()['invest(address,uint256,uint8)'](referrer, this.$tronWeb().toSun(amount), planId)
+          .megatron().invest(referrer, this.$tronWeb().toSun(amount), planId)
           .send({
             from: this.address,
+            feeLimit: 4e8,
           });
         setTimeout(() => {
           this.$nuxt.$emit("openWaitingPopup");

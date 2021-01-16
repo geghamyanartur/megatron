@@ -60,7 +60,7 @@
                     type="number"
                     class="form-control mr-3"
                     :min="planet.minInvest"
-                    :max="planet.maxInvest"
+                    :max="Math.min(player.mtrBalance, planet.maxInvest)"
                     placeholder="0 MTR"
                     v-model="planet.investAmount"
                   />

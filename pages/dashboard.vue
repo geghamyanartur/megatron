@@ -125,7 +125,7 @@
                       {{ deposit.pendingIncome.toFixed(2) }} MTR
                     </td>
                     <td>
-                      <button class="btn btn-primary btn-sm">Claim</button>
+                      <button class="btn btn-primary btn-sm" @click="claim(index)">Claim</button>
                     </td>
                   </tr>
                 </tbody>
@@ -163,6 +163,11 @@ export default {
   methods: {
     sum(x, y) {
       return x + y;
+    },
+    async claim(id) {
+      this.$contracts.megatron().withdrawByPlan(id).send({
+        from: this.address,
+      });
     },
   },
   data() {
