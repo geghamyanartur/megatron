@@ -40,7 +40,7 @@ export default {
     card: {
       title: "Dividents",
       referal_rewards: "Referral rewards:",
-      withdrawable: "Withdrawable:",
+      withdrawable: "Total Withdrawable:",
       referral_included: "Referral rewards included",
       transaction: "You should have ~10 TRX for the transaction fee",
       claim_all: "Claim All",

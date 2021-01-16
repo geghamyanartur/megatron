@@ -113,7 +113,8 @@ export const actions = {
           withdrawn: Number(this.$tronWeb().fromSun(r.withdrawn)),
           totalTeamPartners: r.totalTeamPartners.toNumber(),
         }));
-      commit('SET_PLAYER', { mtrAllowance, mtrBalance, ...data, ...info, deposits });
+      const totalIncome = deposits.map(({ pendingIncome }) => pendingIncome).reduce((n, t) => n + t, 0);
+      commit('SET_PLAYER', { mtrAllowance, totalIncome, mtrBalance, ...data, ...info, deposits });
     } catch (err) {
       console.error(err);
     }

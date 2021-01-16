@@ -12,14 +12,32 @@
               <div
                 class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
+                <span>Passive income:</span>
+                <span>{{ player.totalIncome.toFixed(2) }} MTR</span>
+              </div>
+              <div
+                class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
+              >
                 <span>{{ $t("transformer.card.referal_rewards") }}</span>
-                <span>0.00 MTR</span>
+                <span
+                  >{{
+                    player.directReferralReward + player.matchingReferralReward
+                  }}
+                  MTR</span
+                >
               </div>
               <div
                 class="d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
                 <span>{{ $t("transformer.card.withdrawable") }}</span>
-                <span>0.00 MTR</span>
+                <span
+                  >{{
+                    (player.directReferralReward +
+                    player.matchingReferralReward +
+                    player.totalIncome).toFixed(2)
+                  }}
+                  MTR</span
+                >
               </div>
               <p class="text-muted smaller text-sm-left text-center">
                 {{ $t("transformer.card.referral_included") }}
