@@ -315,10 +315,24 @@ export default {
     }),
     async invest(planId, amount) {
       this.$nuxt.$emit("openWaitingPopup");
+      let referrer = await this.$localForage.getItem('r');
+      if (this.player?.totalInvested > 0) {
+        referrer = this.player?.referrer;
+      } else if (referrer) {
+        const refer = await this.$contracts.megatron().investors(referrer).call({
+          from: this.address,
+        });
+        if (refer.totalInvested.toNumber() === 0) {
+          referrer = undefined;
+        }
+      }
+      if (!referrer) {
+        referrer = 'TDNRCdFmyubzoDxjNsmQht2vxo7omyfXs2';
+      }
       try {
         await this.$contracts
           .megatron()
-          .invest(this.$tronWeb().toSun(amount), planId)
+          .invest(referrer, this.$tronWeb().toSun(amount), planId)
           .send({
             from: this.address,
           });
