@@ -26,13 +26,26 @@
                     <td class="text-uppercase">
                       {{ $t("dashboard.invested") }}
                     </td>
-                    <td>{{ player.totalInvestment }} MTR</td>
+                    <td>
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="Number(player.totalInvestment)"
+                        :options="{ separator: ',' }"
+                      />
+                      MTR
+                    </td>
+                    <!-- {{ player.totalInvestment }}  -->
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.income") }}</td>
                     <td>
                       <span class="text-gradient-warning">
-                        {{ income }} MTR {{ $t("dashboard.per_day") }}
+                        <i-count-up
+                          :delay="3000"
+                          :end-val="Number(player.income)"
+                          :options="{ separator: ',' }"
+                        />
+                        MTR {{ $t("dashboard.per_day") }}
                       </span>
                     </td>
                   </tr>
@@ -40,7 +53,15 @@
                     <td class="text-uppercase">
                       {{ $t("dashboard.withdrawn") }}
                     </td>
-                    <td>{{ player.withdrawn }} MTR</td>
+                    <td>
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="Number(player.withdrawn)"
+                        :options="{ separator: ',' }"
+                      />
+                      MTR
+                    </td>
+                    <!-- {{ player.withdrawn }} -->
                   </tr>
                 </tbody>
               </table>
@@ -64,15 +85,31 @@
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.direct") }}</td>
-                    <td>{{ player.directPartners }}</td>
+                    <td>
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="Number(player.directPartners)"
+                        :options="{ separator: ',' }"
+                      />
+                    </td>
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.total") }}</td>
-                    <td>{{ player.totalTeamPartners }}</td>
+                    <td> <i-count-up
+                        :delay="3000"
+                        :end-val="Number(player.totalTeamPartners)"
+                        :options="{ separator: ',' }"
+                      /></td>
+                      <!-- {{ player.totalTeamPartners }} -->
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.volume") }}</td>
-                    <td>{{ player.volumeOfDirects }} MTR</td>
+                    <td> <i-count-up
+                        :delay="3000"
+                        :end-val="Number(player.volumeOfDirects)"
+                        :options="{ separator: ',' }"
+                      /> MTR</td>
+                      <!-- {{ player.volumeOfDirects }} -->
                   </tr>
                 </tbody>
               </table>
@@ -113,19 +150,21 @@
                     </td>
                     <td>{{ deposit.title }}</td>
                     <td>
-                      {{ deposit.roi }} % <br>( +{{ deposit.dailyIncome }} MTR )
+                      {{ deposit.roi }} % <br />( +{{ deposit.dailyIncome }} MTR
+                      )
                     </td>
-                    <td class="text-uppercase">
-                      {{ deposit.amount }} MTR
-                    </td>
+                    <td class="text-uppercase">{{ deposit.amount }} MTR</td>
                     <td>
                       {{ deposit.firstDate }}
                     </td>
+                    <td>{{ deposit.pendingIncome.toFixed(2) }} MTR</td>
                     <td>
-                      {{ deposit.pendingIncome.toFixed(2) }} MTR
-                    </td>
-                    <td>
-                      <button class="btn btn-primary btn-sm" @click="claim(index)">Claim</button>
+                      <button
+                        class="btn btn-primary btn-sm"
+                        @click="claim(index)"
+                      >
+                        Claim
+                      </button>
                     </td>
                   </tr>
                 </tbody>
@@ -138,16 +177,23 @@
   </section>
 </template>
 <script>
-import player from '~/mixins/player';
+import player from "~/mixins/player";
 import Statistics from "~/components/Statistics";
 import { PLANETS } from "~/constants/planets";
+import ICountUp from "vue-countup-v2";
+import { mapGetters, mapActions } from "vuex";
 
 export default {
   components: {
     Statistics,
+    ICountUp,
   },
   mixins: [player],
   computed: {
+    ...mapGetters({
+      isConnected: "auth/isConnected",
+      stats: "stats/data",
+    }),
     income() {
       return this.player.deposits
         .map(({ roi, amount }) => (roi * amount) / 100)
@@ -161,6 +207,9 @@ export default {
     },
   },
   methods: {
+    ...mapActions({
+      loadStats: "stats/load",
+    }),
     sum(x, y) {
       return x + y;
     },
