@@ -305,7 +305,11 @@ export default {
       return MESSAGES[this.message]?.closeable;
     },
   },
-  mounted() {
+  async mounted() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('r')) {
+      await this.$localForage.setItem('r', urlParams.get('r'));
+    }
     this.loadStats();
     this.scrollToFAQ();
   },
