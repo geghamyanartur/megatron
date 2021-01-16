@@ -21,6 +21,7 @@ export const state = () => {
       sponsorPoolIncome: 0,
       superIncome: 0,
       referralCount: 0,
+      incomeLimit: 0,
       referrer: '',
       deposits: [],
     },
