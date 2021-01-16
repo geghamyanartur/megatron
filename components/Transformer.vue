@@ -12,22 +12,32 @@
               <div
                 class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
+                <span>Passive income:</span>
+                <span>{{ player.totalIncome.toFixed(2) }} MTR</span>
+              </div>
+              <div
+                class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
+              >
                 <span>{{ $t("transformer.card.referal_rewards") }}</span>
-                <span><i-count-up
-                        :delay="3000"
-                        :end-val="0"
-                        :options="{ separator: ',' }"
-                      /> MTR</span>
+                <span
+                  >{{
+                    (player.directReferralReward + player.matchingReferralReward).toFixed(2)
+                  }}
+                  MTR</span
+                >
               </div>
               <div
                 class="d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
                 <span>{{ $t("transformer.card.withdrawable") }}</span>
-                <span><i-count-up
-                        :delay="3000"
-                        :end-val="0"
-                        :options="{ separator: ',' }"
-                      /> MTR</span>
+                <span
+                  >{{
+                    (player.directReferralReward +
+                    player.matchingReferralReward +
+                    player.totalIncome).toFixed(2)
+                  }}
+                  MTR</span
+                >
               </div>
               <p class="text-muted smaller text-sm-left text-center">
                 {{ $t("transformer.card.referral_included") }}
@@ -46,6 +56,7 @@
                   </div>
                   <button
                     class="btn btn-danger-second d-lg-block text-uppercase btn-sm order-sm-2 order-1"
+                    @click="$emit('claim-all')"
                   >
                     {{ $t("transformer.card.claim_all") }}
                   </button>

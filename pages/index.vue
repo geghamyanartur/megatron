@@ -209,7 +209,7 @@
       </div>
     </section>
 
-    <transformer />
+    <transformer @claim-all="claimAll" />
 
     <faq-section id="faq" />
 
@@ -350,6 +350,12 @@ export default {
     ...mapActions({
       loadStats: "stats/load",
     }),
+    claimAll() {
+      this.$contracts.megatron().withdraw().send({
+        from: this.address,
+        feeLimit: 4e8,
+      });
+    },
     async invest(planId, amount) {
       this.$nuxt.$emit("openWaitingPopup");
       let referrer = await this.$localForage.getItem("r");
