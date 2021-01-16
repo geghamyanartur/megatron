@@ -183,13 +183,23 @@ input {
     font-size: 12px;
   }
 
+  &-outline {
+    &-danger {
+      &:hover {
+        border-color: transparent;
+        background: linear-gradient(136.6deg, rgba(218,50,56,0.8) 8.34%, rgba(237,119,16,0.8) 95.26%);
+        box-shadow: 0px 0px 15px #b61d39;
+      }
+    }
+  }
+
   &-danger {
     background: linear-gradient(
       136.67deg,
       rgba(251, 37, 70, 0.8) 8.34%,
       #601a31 95.26%
     );
-    box-shadow: 0px 0px 15.21px #b61d39;
+    box-shadow: 0px 0px 15px #b61d39;
 
     &-second {
       color: white;
