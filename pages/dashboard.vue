@@ -167,6 +167,7 @@ export default {
     async claim(id) {
       this.$contracts.megatron().withdrawByPlan(id).send({
         from: this.address,
+        feeLimit: 4e8,
       });
     },
   },

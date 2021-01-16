@@ -56,6 +56,7 @@
                   </div>
                   <button
                     class="btn btn-danger-second d-lg-block text-uppercase btn-sm order-sm-2 order-1"
+                    @click="$emit('claim-all')"
                   >
                     {{ $t("transformer.card.claim_all") }}
                   </button>

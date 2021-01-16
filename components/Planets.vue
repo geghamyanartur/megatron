@@ -55,7 +55,7 @@
                   >
                   <span v-else>{{ $t("planets.plus_above") }}</span>
                 </p>
-                <div class="input-group mb-3">
+                <div class="input-group mb-3" v-if="player.mtrBalance >= planet.minInvest">
                   <input
                     type="number"
                     class="form-control mr-3"
@@ -95,6 +95,16 @@
                       MTR {{ $t("planets.per_day") }}
                     </p>
                   </div>
+                </div>
+                <div class="input-group mb-3" v-else>
+                  <input
+                    type="text"
+                    value="Not enough MTR balance"
+                    class="form-control mr-3"
+                    :min="planet.minInvest"
+                    :max="planet.maxInvest ? Math.min(player.mtrBalance, planet.maxInvest) : player.mtrBalance"
+                    disabled
+                  />
                 </div>
               </div>
             </div>
