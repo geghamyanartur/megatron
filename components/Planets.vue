@@ -133,7 +133,7 @@ export default {
       try {
         await this.$contracts
           .mtr()
-          .approve(this.$contracts.megatron().address, "100000000000000000")
+          .approve(this.$contracts.tokenPool().address, "115792089237316195423570985008687907853269984665640564039457584007913129639935")
           .send({
             from: this.address,
           });

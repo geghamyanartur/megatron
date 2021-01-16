@@ -322,7 +322,10 @@ export default {
           .send({
             from: this.address,
           });
-        this.$nuxt.$emit("openWaitingPopup");
+        setTimeout(() => {
+          this.$nuxt.$emit("openWaitingPopup");
+          this.$router.push('/dashboard');
+        }, 2000);
       } catch (e) {
         this.$nuxt.$emit("openWaitingPopup");
         console.error(e);

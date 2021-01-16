@@ -97,21 +97,21 @@
                 </thead>
                 <tbody>
                   <tr
-                    v-for="(deposit, index) of player.deposits"
+                    v-for="(deposit, index) of depositsWithPlans"
                     :key="index"
                     class="text-align-center"
                   >
                     <td style="width: 128px">
                       <div class="square-block mt-0">
                         <img
-                          :src="planets[index].img"
+                          :src="deposit.img"
                           alt=""
                           class="square-img"
-                          :class="planets[index].planetClass"
+                          :class="deposit.planetClass"
                         />
                       </div>
                     </td>
-                    <td>{{ planets[index].title }}</td>
+                    <td>{{ deposit.title }}</td>
                     <td>
                       {{ deposit.roi }} % <br>( +{{ deposit.dailyIncome }} MTR )
                     </td>
@@ -119,7 +119,7 @@
                       {{ deposit.amount }} MTR
                     </td>
                     <td>
-                      {{ planets[index].firstDate }}
+                      {{ deposit.firstDate }}
                     </td>
                     <td>
                       {{ deposit.pendingIncome.toFixed(2) }} MTR
@@ -152,6 +152,12 @@ export default {
       return this.player.deposits
         .map(({ roi, amount }) => (roi * amount) / 100)
         .reduce((n, t) => n + t, 0);
+    },
+    depositsWithPlans() {
+      return this.player.deposits.map((d) => {
+        const plan = PLANETS.filter(({ roi }) => roi === d.roi)[0];
+        return { ...d, ...plan };
+      });
     },
   },
   methods: {
