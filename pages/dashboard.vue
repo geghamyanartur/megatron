@@ -53,15 +53,7 @@
                     <td class="text-uppercase">
                       {{ $t("dashboard.withdrawn") }}
                     </td>
-                    <td>
-                      <i-count-up
-                        :delay="3000"
-                        :end-val="Number(player.withdrawn)"
-                        :options="{ separator: ',' }"
-                      />
-                      MTR
-                    </td>
-                    <!-- {{ player.withdrawn }} -->
+                    <td>{{ player.withdrawn }} MTR / {{player.incomeLimit.toFixed(2)}} MTR</td>
                   </tr>
                 </tbody>
               </table>

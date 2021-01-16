@@ -382,7 +382,7 @@
   background-position: -35px 0, left top, calc(100% - 35px) 61%;
   background-repeat: no-repeat, no-repeat, no-repeat;
   @include media-breakpoint-up(lg) {
-    background-size: auto, auto, 570px;
+    background-size: 450px, auto, 570px;
     background-position: 5% 200px, left top, calc(100% - 35px) 61%;
   }
 
