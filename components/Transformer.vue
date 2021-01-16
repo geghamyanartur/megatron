@@ -12,14 +12,32 @@
               <div
                 class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
+                <span>Passive income:</span>
+                <span>{{ player.totalIncome.toFixed(2) }} MTR</span>
+              </div>
+              <div
+                class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
+              >
                 <span>{{ $t("transformer.card.referal_rewards") }}</span>
-                <span>0.00 MTR</span>
+                <span
+                  >{{
+                    (player.directReferralReward + player.matchingReferralReward).toFixed(2)
+                  }}
+                  MTR</span
+                >
               </div>
               <div
                 class="d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
                 <span>{{ $t("transformer.card.withdrawable") }}</span>
-                <span>0.00 MTR</span>
+                <span
+                  >{{
+                    (player.directReferralReward +
+                    player.matchingReferralReward +
+                    player.totalIncome).toFixed(2)
+                  }}
+                  MTR</span
+                >
               </div>
               <p class="text-muted smaller text-sm-left text-center">
                 {{ $t("transformer.card.referral_included") }}
@@ -38,6 +56,7 @@
                   </div>
                   <button
                     class="btn btn-danger-second d-lg-block text-uppercase btn-sm order-sm-2 order-1"
+                    @click="$emit('claim-all')"
                   >
                     {{ $t("transformer.card.claim_all") }}
                   </button>
@@ -94,7 +113,13 @@
               class="card-header rounded-0 border-bottom d-flex justify-content-between"
             >
               <p class="small mb-0">{{ $t("transformer.card.payout") }}</p>
-              <p class="small mb-0">{{ player.totalTeamPartners }}</p>
+              <p class="small mb-0">
+                <i-count-up
+                  :delay="3000"
+                  :end-val="Number(player.totalTeamPartners)"
+                  :options="{ separator: ',' }"
+                />
+              </p>
             </div>
 
             <div class="card-body">
@@ -107,7 +132,11 @@
                         >(10% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold">0</td>
+                    <td class="font-weight-bold"><i-count-up
+                        :delay="3000"
+                        :end-val="0"
+                        :options="{ separator: ',' }"
+                      /></td>
                   </tr>
                   <tr>
                     <td>
@@ -116,7 +145,11 @@
                         >(3% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold">0</td>
+                    <td class="font-weight-bold"><i-count-up
+                        :delay="3000"
+                        :end-val="0"
+                        :options="{ separator: ',' }"
+                      /></td>
                   </tr>
                   <tr>
                     <td>
@@ -125,7 +158,11 @@
                         >(3% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold">0</td>
+                    <td class="font-weight-bold"><i-count-up
+                        :delay="3000"
+                        :end-val="0"
+                        :options="{ separator: ',' }"
+                      /></td>
                   </tr>
                 </tbody>
               </table>
@@ -148,10 +185,13 @@
 <script>
 import { mapGetters } from "vuex";
 import Statistics from "~/components/Statistics";
+import ICountUp from "vue-countup-v2";
+
 
 export default {
   components: {
     Statistics,
+    ICountUp,
   },
   computed: {
     ...mapGetters({

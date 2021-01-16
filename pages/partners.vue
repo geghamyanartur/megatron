@@ -6,7 +6,12 @@
           <statistics icon="add-user" :title="$t('partners.title_ref')">
             <div class="text-center p-4 small">
               <u v-if="player">
-                {{ player.referrer }}
+                <i-count-up
+                  :delay="3000"
+                  :end-val="Number(player.referrer)"
+                  :options="{ separator: ',' }"
+                />
+                <!-- {{ player.referrer }} -->
               </u>
               <button
                 v-else
@@ -96,9 +101,20 @@
                   >
                     <td class="font-weight-bold text-center">#{{ n }}</td>
                     <td class="text-uppercase font-weight-bold text-center">
-                      0
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="0"
+                        :options="{ separator: ',' }"
+                      />
                     </td>
-                    <td class="text-uppercase text-center">0 mtr</td>
+                    <td class="text-uppercase text-center">
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="0"
+                        :options="{ separator: ',' }"
+                      />
+                      mtr
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -110,18 +126,20 @@
   </section>
 </template>
 <script>
-import player from '~/mixins/player';
+import player from "~/mixins/player";
 import Statistics from "~/components/Statistics";
+import ICountUp from "vue-countup-v2";
 
 export default {
   mixins: [player],
   components: {
     Statistics,
+    ICountUp,
   },
   computed: {
     refLink() {
       return `${window.location.origin}/?r=${this.address}`;
-    }
+    },
   },
   methods: {
     copyLink() {
