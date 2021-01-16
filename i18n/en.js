@@ -38,7 +38,7 @@ export default {
 
   transformer: {
     card: {
-      title: "Dividents",
+      title: "Dividends",
       referal_rewards: "Referral rewards:",
       withdrawable: "Total Withdrawable:",
       referral_included: "Referral rewards included",
