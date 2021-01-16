@@ -336,6 +336,21 @@
         {
             "inputs": [
                 {
+                    "name": "_amount",
+                    "type": "uint256"
+                },
+                {
+                    "name": "_plan",
+                    "type": "uint8"
+                }
+            ],
+            "name": "invest",
+            "stateMutability": "Nonpayable",
+            "type": "Function"
+        },
+        {
+            "inputs": [
+                {
                     "name": "_referrer",
                     "type": "address"
                 },

@@ -28,11 +28,11 @@
               class="tron-link position-absolute"
               style="opacity: 0"
               type="text"
-              :value="address.slice(0, 30)"
+              :value="refLink"
             />
             <div class="d-sm-flex text-center align-items-center p-4">
               <p class="mb-sm-0 pr-2 small">
-                <u>
+                <u ref="refId">
                   {{ refLink }}
                 </u>
               </p>

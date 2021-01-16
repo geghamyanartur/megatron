@@ -335,8 +335,7 @@ export default {
       }
       try {
         await this.$contracts
-          .megatron()
-          .invest(referrer, this.$tronWeb().toSun(amount), planId)
+          .megatron()['invest(address,uint256,uint8)'](referrer, this.$tronWeb().toSun(amount), planId)
           .send({
             from: this.address,
           });
@@ -348,14 +347,6 @@ export default {
         this.$nuxt.$emit("openWaitingPopup");
         console.error(e);
       }
-    },
-    selectCode() {
-      this.$refs.refId.select();
-      this.$refs.refId.setSelectionRange(0, 99999);
-    },
-    copyCode() {
-      this.selectCode();
-      document.execCommand("copy");
     },
     scrollToFAQ() {
       if (location.hash == "#faq") {
