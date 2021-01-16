@@ -6,6 +6,7 @@ export const state = () => {
     isLoggedIn: false,
     isConnected: false,
     player: {
+      totalIncome: 0,
       mtrBalance: 0,
       mtrAllowance: 0,
       totalInvestment: 0,

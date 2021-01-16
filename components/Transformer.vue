@@ -21,7 +21,7 @@
                 <span>{{ $t("transformer.card.referal_rewards") }}</span>
                 <span
                   >{{
-                    player.directReferralReward + player.matchingReferralReward
+                    (player.directReferralReward + player.matchingReferralReward).toFixed(2)
                   }}
                   MTR</span
                 >
