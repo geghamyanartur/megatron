@@ -5,7 +5,7 @@
         <div class="text-center">
           <h1 class="top-block-title animate__animated animate__fadeInUp">
             {{ $t("header.get") }}
-            <span class="text-gradient-warning"> 2% - 4% </span>
+            <span class="text-gradient-warning"> 1.5% - 4% </span>
             {{ $t("header.per_day") }}
           </h1>
           <p class="top-block-text animate__animated animate__fadeInUp">
@@ -28,7 +28,7 @@
                 {{ $t("header.title_invested") }}
               </p>
               <div class="top-block-border first">
-                {{ stats.totalInvested.toLocaleString() }} MTR
+                {{ stats.totalInvestment.toLocaleString() }} MTR
               </div>
             </div>
             <div
@@ -116,11 +116,11 @@
                   <h4 class="hero-block-title">{{ $t("card.investments") }}</h4>
                   <div class="hero-block-text-content">
                     <p>{{ $t("card.my_total") }}</p>
-                    <p>{{ player.totalInvested }} MTR</p>
+                    <p>{{ player.totalInvestment }} MTR</p>
                   </div>
                   <div class="hero-block-text-content mb-md-5">
                     <p>{{ $t("card.total_dividends") }}</p>
-                    <p>000.0 MTR</p>
+                    <p>{{ player.totalWithdrawn }} MTR</p>
                   </div>
                 </div>
               </div>
@@ -218,6 +218,7 @@
 </template>
 <script>
 import { mapGetters, mapActions } from "vuex";
+import player from '~/mixins/player';
 // import ICountUp from "vue-countup-v2";
 import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
@@ -277,6 +278,7 @@ export default {
     FaqSection,
     Transformer,
   },
+  mixins: [player],
   data() {
     return {
       isAllVisible: false,
@@ -288,12 +290,9 @@ export default {
       referrer: "TAKAT24Bgi9pczxPkPXLnmrtQNcB2yEakW",
     };
   },
-
   computed: {
     ...mapGetters({
-      address: "auth/address",
       isConnected: "auth/isConnected",
-      player: "auth/player",
       stats: "stats/data",
     }),
     messageTitle() {
@@ -306,50 +305,49 @@ export default {
       return MESSAGES[this.message]?.closeable;
     },
   },
-  watch: {
-    address(to) {
-      if (to) {
-        this.loadPlayer(to);
-      }
-    },
-  },
-  mounted() {
-    this.login();
+  async mounted() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('r')) {
+      await this.$localForage.setItem('r', urlParams.get('r'));
+    }
     this.loadStats();
-    this.loadPlayer(this.address);
     this.scrollToFAQ();
   },
   methods: {
     ...mapActions({
-      login: "auth/login",
-      loadPlayer: "auth/loadPlayer",
       loadStats: "stats/load",
     }),
     async invest(planId, amount) {
       this.$nuxt.$emit("openWaitingPopup");
+      let referrer = await this.$localForage.getItem('r');
+      if (this.player?.totalInvested > 0) {
+        referrer = this.player?.referrer;
+      } else if (referrer) {
+        const refer = await this.$contracts.megatron().investors(referrer).call({
+          from: this.address,
+        });
+        if (refer.totalInvested.toNumber() === 0) {
+          referrer = undefined;
+        }
+      }
+      if (!referrer) {
+        referrer = 'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb';
+      }
       try {
         await this.$contracts
-          .megatron()
-          .invest(this.$tronWeb().toSun(amount), planId)
+          .megatron().invest(referrer, this.$tronWeb().toSun(amount), planId)
           .send({
             from: this.address,
+            feeLimit: 4e8,
           });
-        this.$nuxt.$emit("openWaitingPopup");
+        setTimeout(() => {
+          this.$nuxt.$emit("openWaitingPopup");
+          this.$router.push('/dashboard');
+        }, 2000);
       } catch (e) {
         this.$nuxt.$emit("openWaitingPopup");
         console.error(e);
       }
-    },
-
-    selectCode() {
-      /* Select the text field */
-      this.$refs.refId.select();
-      this.$refs.refId.setSelectionRange(0, 99999); /* For mobile devices */
-    },
-    copyCode() {
-      this.selectCode();
-      /* Copy the text inside the text field */
-      document.execCommand("copy");
     },
     scrollToFAQ() {
       if (location.hash == "#faq") {

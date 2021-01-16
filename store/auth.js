@@ -6,6 +6,7 @@ export const state = () => {
     isLoggedIn: false,
     isConnected: false,
     player: {
+      mtrBalance: 0,
       mtrAllowance: 0,
       totalInvestment: 0,
       totalWithdrawn: 0,
@@ -68,7 +69,10 @@ export const actions = {
   },
   async loadPlayer({ commit }, address) {
     try {
-      const mtrAllowance = await this.$contracts.mtr().allowance(address, this.$contracts.megatron().address).call({
+      const mtrAllowance = await this.$contracts.mtr().allowance(address, this.$contracts.tokenPool().address).call({
+        from: address,
+      }).then((r) => Number(this.$tronWeb().fromSun(r)));
+      const mtrBalance = await this.$contracts.mtr().balanceOf(address).call({
         from: address,
       }).then((r) => Number(this.$tronWeb().fromSun(r)));
       const totalDepositsCount = await this.$contracts.megatron().depositsCount(address).call({
@@ -76,30 +80,30 @@ export const actions = {
       }).then((r) => r.toNumber());
       const deposits = [];
       for (let i = 0; i < totalDepositsCount; i++) {
-        const deposit = await this.$contracts.megatron().getDeposit(address, i).call().then((r) => ({
-          amount: Number(this.$tronWeb().fromSun(r.amount)),
-          checkpoint: r.checkpoint.toNumber(),
-          roi: r.roi / 100,
-        }));
-        // const plan = await this.$contracts.megatron().deposits(address, i).call().then((r) => ({
-        //   amount: Number(this.$tronWeb().fromSun(r.amount)),
-        //   checkpoint: r.checkpoint.toNumber(),
-        //   maxInvest: this.$tronWeb().fromSun(r.maxInvest),
-        //   minInvest: this.$tronWeb().fromSun(r.maxInvest),
-        //   roi: r.roi / 100,
-        // }));
+        const deposit = await this.$contracts.megatron().getDeposit(address, i).call().then((r) => {
+          const roi = r.roi / 100;
+          const amount = Number(this.$tronWeb().fromSun(r.amount));
+          const dailyIncome = amount * roi / 100; 
+          return {
+            amount,
+            checkpoint: r.checkpoint.toNumber(),
+            pendingIncome: (Math.floor(Date.now() / 1000) - r.checkpoint.toNumber()) * dailyIncome / 86400,
+            roi,
+            dailyIncome,
+          };
+        });
         deposits.push({ ...deposit });
       }
+      console.log(totalDepositsCount);
       const data = await this.$contracts.megatron().investors(address).call()
         .then((r) => ({
-          dailyDirectReferralsCount: r.dailyDirectReferralsCount.toNumber(),
           directPartners: r.directPartners.toNumber(),
           directReferralReward: Number(this.$tronWeb().fromSun(r.directReferralReward)),
           matchingReferralReward: Number(this.$tronWeb().fromSun(r.matchingReferralReward)),
           referrer: this.$tronWeb().address.fromHex(r.referrer),
           superBonus: r.superBonus,
-          totalInvested: Number(this.$tronWeb().fromSun(r.totalInvested)),
-          totalWithdraw: Number(this.$tronWeb().fromSun(r.totalWithdraw)),
+          totalInvestment: Number(this.$tronWeb().fromSun(r.totalInvested)),
+          totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdrawn)),
           volumeOfDirects: Number(this.$tronWeb().fromSun(r.volumeOfDirects)),
         }));
       const info = await this.$contracts.megatron().investorInfo(address).call()
@@ -109,8 +113,7 @@ export const actions = {
           withdrawn: Number(this.$tronWeb().fromSun(r.withdrawn)),
           totalTeamPartners: r.totalTeamPartners.toNumber(),
         }));
-      console.log(data);
-      commit('SET_PLAYER', { mtrAllowance, ...data, ...info, deposits });
+      commit('SET_PLAYER', { mtrAllowance, mtrBalance, ...data, ...info, deposits });
     } catch (err) {
       console.error(err);
     }
@@ -126,21 +129,7 @@ export const mutations = {
     state.isLoggedIn = true;
   },
   SET_PLAYER(state, player) {
-    const totalWithdrawable =
-      player.dailyIncome +
-      player.directReferralIncome +
-      player.roiReferralIncome +
-      player.investorPoolIncome +
-      player.sponsorPoolIncome +
-      player.superIncome;
-    const daysPassed = Math.floor(
-      (Date.now() / 1000 - player.lastSettledTime) / (24 * 60 * 60)
-    );
-    const dailyROI = player.totalInvestment / 50;
-    let totalWithdrawn = player.totalInvestment * 3 - player.incomeLimitLeft;
-    totalWithdrawn -= totalWithdrawable;
-    player.dailyIncome += Number((dailyROI * daysPassed).toFixed(0));
-    state.player = { ...player, totalWithdrawn, totalWithdrawable };
+    state.player = { ...player };
   },
   SET_CONNECTED(state, isConnected = true) {
     state.isConnected = isConnected;

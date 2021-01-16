@@ -23,7 +23,7 @@
               </div>
               <h5 class="planet-block-title">{{ planet.title }}</h5>
               <p class="planet-block-text">{{ $t("planets.daily") }}</p>
-              <h3 class="planet-block-percent">{{ planet.percent }} %</h3>
+              <h3 class="planet-block-percent">{{ planet.roi }} %</h3>
             </div>
             <div class="col-lg-7 pr-lg-5">
               <div class="planet-block-border">
@@ -31,19 +31,19 @@
                   <div class="text-center mr-sm-5">
                     <p>{{ $t("planets.profit") }}*</p>
                     <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.profit }} % / {{ $t("planets.day") }}
+                      {{ planet.roi }} % / {{ $t("planets.day") }}
                     </p>
                   </div>
                   <div class="text-center mr-sm-5">
                     <p>{{ $t("planets.period") }}</p>
                     <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.days }} {{ $t("planets.days") }}
+                      150 {{ $t("planets.days") }}
                     </p>
                   </div>
                   <div class="text-center">
                     <p>{{ $t("planets.total") }}</p>
                     <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.totalPercent }} %
+                      {{ planet.roi * 150 }} %
                     </p>
                   </div>
                 </div>
@@ -51,7 +51,7 @@
                   {{ $t("planets.invest") }}
                   {{ planet.minInvest.toLocaleString() }} {{ planet.fromMtr }}
                   <span v-if="planet.maxInvest"
-                    >{{ planet.maxInvest.toLocaleString() }} MTR</span
+                    >- {{ planet.maxInvest.toLocaleString() }} MTR</span
                   >
                   <span v-else>{{ $t("planets.plus_above") }}</span>
                 </p>
@@ -60,7 +60,7 @@
                     type="number"
                     class="form-control mr-3"
                     :min="planet.minInvest"
-                    :max="planet.maxInvest"
+                    :max="Math.min(player.mtrBalance, planet.maxInvest)"
                     placeholder="0 MTR"
                     v-model="planet.investAmount"
                   />
@@ -88,7 +88,7 @@
                       {{ $t("planets.estimated_income") }}:
                       {{
                         dailyProfit(
-                          planet.percent,
+                          planet.roi,
                           planet.investAmount
                         ).toLocaleString()
                       }}
@@ -106,13 +106,13 @@
 </template>
 
 <script>
-import { planets } from "@/constants/planets.js";
+import { PLANETS } from "@/constants/planets.js";
 import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
-      planets,
+      planets: PLANETS,
     };
   },
   props: ["isAllVisible", "onInvest"],
@@ -133,7 +133,7 @@ export default {
       try {
         await this.$contracts
           .mtr()
-          .approve(this.$contracts.megatron().address, "100000000000000000")
+          .approve(this.$contracts.tokenPool().address, "115792089237316195423570985008687907853269984665640564039457584007913129639935")
           .send({
             from: this.address,
           });

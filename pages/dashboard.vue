@@ -26,7 +26,7 @@
                     <td class="text-uppercase">
                       {{ $t("dashboard.invested") }}
                     </td>
-                    <td>{{ player.totalInvested }} MTR</td>
+                    <td>{{ player.totalInvestment }} MTR</td>
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.income") }}</td>
@@ -87,48 +87,45 @@
                   <tr>
                     <th style="width: 25px"></th>
                     <th scope="col">{{ $t("dashboard.package") }}</th>
-                    <th scope="col">{{ $t("dashboard.roi") }}</th>
+                    <th scope="col">Daily ROI</th>
                     <th scope="col">{{ $t("dashboard.investment") }}</th>
-                    <th scope="col">{{ $t("dashboard.date") }}</th>
-                    <th scope="col">{{ $t("dashboard.withdrawal") }}</th>
-                    <th scope="col"></th>
+                    <th scope="col">Withdrawn</th>
+                    <th scope="col" class="text-left" colspan="2">
+                      Pending Income
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr
-                    v-for="(deposit, index) of player.deposits"
+                    v-for="(deposit, index) of depositsWithPlans"
                     :key="index"
                     class="text-align-center"
                   >
-                    <td style="width: 25px"></td>
-                    <td>
+                    <td style="width: 128px">
                       <div class="square-block mt-0">
                         <img
-                          :src="
-                            require(`~/assets/images/${planets[index].img}.png`)
-                          "
+                          :src="deposit.img"
                           alt=""
                           class="square-img"
-                          :class="planets[index].planetClass"
+                          :class="deposit.planetClass"
                         />
                       </div>
                     </td>
-                    <td class="font-weight-bold">{{ deposit.roi / 100 }} %</td>
+                    <td>{{ deposit.title }}</td>
+                    <td>
+                      {{ deposit.roi }} % <br>( +{{ deposit.dailyIncome }} MTR )
+                    </td>
                     <td class="text-uppercase">
-                      {{ planets[index].investment }} MTR
+                      {{ deposit.amount }} MTR
                     </td>
                     <td>
-                      {{ planets[index].firstDate }}
+                      {{ deposit.firstDate }}
                     </td>
                     <td>
-                      {{
-                        (planets[index].percent * planets[index].investment) /
-                        100
-                      }}
-                      %
+                      {{ deposit.pendingIncome.toFixed(2) }} MTR
                     </td>
                     <td>
-                      {{ planets[index].lastDate }}
+                      <button class="btn btn-primary btn-sm" @click="claim(index)">Claim</button>
                     </td>
                   </tr>
                 </tbody>
@@ -141,72 +138,41 @@
   </section>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import player from '~/mixins/player';
 import Statistics from "~/components/Statistics";
+import { PLANETS } from "~/constants/planets";
 
 export default {
   components: {
     Statistics,
   },
+  mixins: [player],
   computed: {
-    ...mapGetters({
-      address: "auth/address",
-      player: "auth/player",
-    }),
     income() {
       return this.player.deposits
         .map(({ roi, amount }) => (roi * amount) / 100)
         .reduce((n, t) => n + t, 0);
     },
-  },
-  watch: {
-    address(to) {
-      if (to) {
-        this.loadPlayer(to);
-      }
+    depositsWithPlans() {
+      return this.player.deposits.map((d) => {
+        const plan = PLANETS.filter(({ roi }) => roi === d.roi)[0];
+        return { ...d, ...plan };
+      });
     },
   },
-  mounted() {
-    if (this.address) {
-      this.loadPlayer(this.address);
-    }
-  },
   methods: {
-    ...mapActions({
-      loadPlayer: "auth/loadPlayer",
-    }),
     sum(x, y) {
       return x + y;
+    },
+    async claim(id) {
+      this.$contracts.megatron().withdrawByPlan(id).send({
+        from: this.address,
+      });
     },
   },
   data() {
     return {
-      planets: [
-        {
-          img: "mars",
-          investment: 20,
-          percent: 2,
-          firstDate: "28/10/2020",
-          lastDate: "02/12/2020",
-          planetClass: "",
-        },
-        {
-          img: "earth",
-          investment: 20,
-          percent: 4,
-          firstDate: "28/10/2020",
-          lastDate: "02/12/2020",
-          planetClass: "ovaled",
-        },
-        {
-          img: "pluton",
-          investment: 20,
-          percent: 3.5,
-          firstDate: "28/10/2020",
-          lastDate: "02/12/2020",
-          planetClass: "",
-        },
-      ],
+      planets: PLANETS,
     };
   },
 };

@@ -3,11 +3,7 @@
         {
             "inputs": [
                 {
-                    "name": "_MTRToken",
-                    "type": "address"
-                },
-                {
-                    "name": "_marketingAddress",
+                    "name": "_tokenPool",
                     "type": "address"
                 }
             ],
@@ -96,7 +92,7 @@
                     "type": "uint256"
                 }
             ],
-            "name": "WithdrawDirectRewards",
+            "name": "WithdrawDirectReward",
             "type": "Event"
         },
         {
@@ -111,7 +107,37 @@
                     "type": "uint256"
                 }
             ],
-            "name": "WithdrawMatchingROIRewards",
+            "name": "WithdrawMatchingROIReward",
+            "type": "Event"
+        },
+        {
+            "inputs": [
+                {
+                    "indexed": true,
+                    "name": "_investor",
+                    "type": "address"
+                },
+                {
+                    "name": "_amount",
+                    "type": "uint256"
+                }
+            ],
+            "name": "WithdrawTopInvestorReward",
+            "type": "Event"
+        },
+        {
+            "inputs": [
+                {
+                    "indexed": true,
+                    "name": "_investor",
+                    "type": "address"
+                },
+                {
+                    "name": "_amount",
+                    "type": "uint256"
+                }
+            ],
+            "name": "WithdrawTopPromoterReward",
             "type": "Event"
         },
         {
@@ -120,18 +146,17 @@
             "type": "Fallback"
         },
         {
-            "outputs": [
+            "inputs": [
                 {
+                    "name": "_investor",
                     "type": "address"
+                },
+                {
+                    "name": "_amount",
+                    "type": "uint256"
                 }
             ],
-            "constant": true,
-            "name": "MTRToken",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "name": "close",
+            "name": "ROIMatchingBonus",
             "stateMutability": "Nonpayable",
             "type": "Function"
         },
@@ -142,29 +167,7 @@
                 }
             ],
             "constant": true,
-            "name": "dailyInvestmentAmount",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "outputs": [
-                {
-                    "type": "uint256"
-                }
-            ],
-            "constant": true,
             "name": "dailyPool",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "outputs": [
-                {
-                    "type": "uint256"
-                }
-            ],
-            "constant": true,
-            "name": "dailyWithdrawalAmount",
             "stateMutability": "View",
             "type": "Function"
         },
@@ -254,6 +257,21 @@
             "type": "Function"
         },
         {
+            "inputs": [
+                {
+                    "name": "_investor",
+                    "type": "address"
+                },
+                {
+                    "name": "_amount",
+                    "type": "uint256"
+                }
+            ],
+            "name": "directReferralCommissions",
+            "stateMutability": "Nonpayable",
+            "type": "Function"
+        },
+        {
             "name": "distributeDailyRewards",
             "stateMutability": "Nonpayable",
             "type": "Function"
@@ -328,19 +346,21 @@
             "type": "Function"
         },
         {
-            "payable": true,
-            "inputs": [
+            "outputs": [
                 {
-                    "name": "_amount",
+                    "name": "amount",
                     "type": "uint256"
-                },
-                {
-                    "name": "_plan",
-                    "type": "uint8"
                 }
             ],
-            "name": "invest",
-            "stateMutability": "Payable",
+            "constant": true,
+            "inputs": [
+                {
+                    "name": "_address",
+                    "type": "address"
+                }
+            ],
+            "name": "incomeByPlan",
+            "stateMutability": "View",
             "type": "Function"
         },
         {
@@ -403,6 +423,37 @@
         {
             "outputs": [
                 {
+                    "name": "investment",
+                    "type": "uint256"
+                },
+                {
+                    "name": "refVolume",
+                    "type": "uint256"
+                }
+            ],
+            "constant": true,
+            "inputs": [
+                {
+                    "type": "address"
+                },
+                {
+                    "type": "uint256"
+                },
+                {
+                    "type": "uint8"
+                }
+            ],
+            "name": "investorRounds",
+            "stateMutability": "View",
+            "type": "Function"
+        },
+        {
+            "outputs": [
+                {
+                    "name": "id",
+                    "type": "uint256"
+                },
+                {
                     "name": "referrer",
                     "type": "address"
                 },
@@ -419,10 +470,6 @@
                     "type": "uint256"
                 },
                 {
-                    "name": "dailyDirectReferralsCount",
-                    "type": "uint256"
-                },
-                {
                     "name": "superBonus",
                     "type": "uint256"
                 },
@@ -435,7 +482,19 @@
                     "type": "uint256"
                 },
                 {
-                    "name": "totalWithdraw",
+                    "name": "totalWithdrawn",
+                    "type": "uint256"
+                },
+                {
+                    "name": "incomeLimit",
+                    "type": "uint256"
+                },
+                {
+                    "name": "topInvestorReward",
+                    "type": "uint256"
+                },
+                {
+                    "name": "topPromoterReward",
                     "type": "uint256"
                 }
             ],
@@ -537,17 +596,6 @@
             "type": "Function"
         },
         {
-            "outputs": [
-                {
-                    "type": "address"
-                }
-            ],
-            "constant": true,
-            "name": "marketingAddress",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
             "inputs": [
                 {
                     "name": "newMegatron",
@@ -620,6 +668,17 @@
             ],
             "constant": true,
             "name": "stats",
+            "stateMutability": "View",
+            "type": "Function"
+        },
+        {
+            "outputs": [
+                {
+                    "type": "address"
+                }
+            ],
+            "constant": true,
+            "name": "tokenPool",
             "stateMutability": "View",
             "type": "Function"
         },
@@ -707,7 +766,7 @@
                 }
             ],
             "constant": true,
-            "name": "totalWithdrawAmount",
+            "name": "totalWithdrawnAmount",
             "stateMutability": "View",
             "type": "Function"
         },
@@ -757,6 +816,28 @@
                 }
             ],
             "name": "withdrawMatchingReferralReward",
+            "stateMutability": "Nonpayable",
+            "type": "Function"
+        },
+        {
+            "inputs": [
+                {
+                    "name": "_investor",
+                    "type": "address"
+                }
+            ],
+            "name": "withdrawTopInvestorReward",
+            "stateMutability": "Nonpayable",
+            "type": "Function"
+        },
+        {
+            "inputs": [
+                {
+                    "name": "_investor",
+                    "type": "address"
+                }
+            ],
+            "name": "withdrawTopPromoterReward",
             "stateMutability": "Nonpayable",
             "type": "Function"
         }

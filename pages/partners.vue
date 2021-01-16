@@ -5,10 +5,8 @@
         <div class="col-lg-6">
           <statistics icon="add-user" :title="$t('partners.title_ref')">
             <div class="text-center p-4 small">
-              <u v-if="address">
-                {{ address.slice(0, 20) }}....{{
-                  address.slice(-115, address.length)
-                }}
+              <u v-if="player">
+                {{ player.referrer }}
               </u>
               <button
                 v-else
@@ -30,12 +28,12 @@
               class="tron-link position-absolute"
               style="opacity: 0"
               type="text"
-              :value="address.slice(0, 30)"
+              :value="refLink"
             />
             <div class="d-sm-flex text-center align-items-center p-4">
               <p class="mb-sm-0 pr-2 small">
-                <u>
-                  {{ address.slice(0, 30) }}
+                <u ref="refId">
+                  {{ refLink }}
                 </u>
               </p>
               <div class="tooltip-container ml-auto">
@@ -92,7 +90,7 @@
                 </thead>
                 <tbody>
                   <tr
-                    v-for="(n, index) in 14"
+                    v-for="(n, index) in 30"
                     :key="index"
                     class="text-align-center"
                   >
@@ -112,17 +110,18 @@
   </section>
 </template>
 <script>
-import { mapGetters } from "vuex";
+import player from '~/mixins/player';
 import Statistics from "~/components/Statistics";
 
 export default {
+  mixins: [player],
   components: {
     Statistics,
   },
   computed: {
-    ...mapGetters({
-      address: "auth/address",
-    }),
+    refLink() {
+      return `${window.location.origin}/?r=${this.address}`;
+    }
   },
   methods: {
     copyLink() {
