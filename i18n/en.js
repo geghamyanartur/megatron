@@ -24,6 +24,7 @@ export default {
     investments: "MY INVESTMENTS",
     my_total: "My total investment:",
     total_dividends: "Total dividends so far:",
+    dashboard:"Dashboard",
 
     title_projects: "Safe and reliable project",
     title_projects_text:

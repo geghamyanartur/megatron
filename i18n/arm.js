@@ -24,6 +24,7 @@ export default {
     investments: "",
     my_total: " ",
     total_dividends: "",
+    dashboard: "",
 
     title_projects: "",
     title_projects_text: "",

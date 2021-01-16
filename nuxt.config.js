@@ -110,7 +110,7 @@ module.exports = {
     "nuxt-babel",
     // '@nuxtjs/axios',
     "@nuxtjs/dotenv",
-    'vue-scrollto/nuxt',
+    "vue-scrollto/nuxt",
     [
       "nuxt-i18n",
       {

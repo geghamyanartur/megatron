@@ -95,21 +95,26 @@
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.total") }}</td>
-                    <td> <i-count-up
+                    <td>
+                      <i-count-up
                         :delay="3000"
                         :end-val="Number(player.totalTeamPartners)"
                         :options="{ separator: ',' }"
-                      /></td>
-                      <!-- {{ player.totalTeamPartners }} -->
+                      />
+                    </td>
+                    <!-- {{ player.totalTeamPartners }} -->
                   </tr>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.volume") }}</td>
-                    <td> <i-count-up
+                    <td>
+                      <i-count-up
                         :delay="3000"
                         :end-val="Number(player.volumeOfDirects)"
                         :options="{ separator: ',' }"
-                      /> MTR</td>
-                      <!-- {{ player.volumeOfDirects }} -->
+                      />
+                      MTR
+                    </td>
+                    <!-- {{ player.volumeOfDirects }} -->
                   </tr>
                 </tbody>
               </table>
@@ -220,6 +225,7 @@ export default {
       });
     },
   },
+
   data() {
     return {
       planets: PLANETS,
