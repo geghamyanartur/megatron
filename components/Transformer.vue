@@ -44,9 +44,21 @@
               </p>
               <div class="mt-5">
                 <div
-                  class="d-flex justify-content-center flex-wrap justify-content-sm-end align-items-center flex-sm-row flex-column mb-4"
+                  class="d-flex justify-content-center justify-content-sm-end align-items-center flex-sm-row flex-column mb-4"
                 >
-                  <div class="order-sm-1 order-3">
+                  <p
+                    class="text-muted smaller text-center text-sm-right mt-4 mr-sm-3"
+                  >
+                    {{ $t("transformer.card.transaction") }}
+                  </p>
+                  <button
+                    class="btn btn-danger-second d-lg-block text-nowrap text-uppercase btn-sm"
+                    @click="$emit('claim-all')"
+                  >
+                    {{ $t("transformer.card.claim_all") }}
+                  </button>
+                </div>
+                  <div class="text-center">
                     <nuxt-link
                       to="/dashboard"
                       class="text-gradient-warning-border text-capitalize mr-sm-5 pb-1"
@@ -54,18 +66,6 @@
                       {{ $t("transformer.card.details") }}
                     </nuxt-link>
                   </div>
-                  <button
-                    class="btn btn-danger-second d-lg-block text-uppercase btn-sm order-sm-2 order-1"
-                    @click="$emit('claim-all')"
-                  >
-                    {{ $t("transformer.card.claim_all") }}
-                  </button>
-                  <p
-                    class="text-muted smaller w-100 order-lg-3 order-2 pr-lg-2 text-center text-sm-right mt-4"
-                  >
-                    {{ $t("transformer.card.transaction") }}
-                  </p>
-                </div>
               </div>
             </div>
           </statistics>
@@ -84,18 +84,20 @@
               type="text"
               :value="refLink"
             />
-            <div class="d-sm-flex text-center align-items-center p-4">
-              <p class="mb-sm-0 pr-2 small">
+            <div class="d-xl-flex text-center align-items-center p-4">
+              <p class="mb-xl-0 pr-xl-2 small">
                 <u ref="refId">
                   {{ refLink }}
                 </u>
               </p>
               <div class="tooltip-container ml-auto">
                 <button
-                  class="btn btn-outline-danger px-4 py-1 text-uppercase smaller copy-btn font-weight-bold"
+                  class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
                   @click="copyLink"
                 >
-                  {{ $t("partners.copy") }}
+                  <span class="btn-outline-danger-text px-4 py-1 ">
+                    {{ $t("partners.copy") }}
+                  </span>
                 </button>
                 <span class="tooltip tron-tooltip" v-html="tooltipText">
                   {{ $t("partners.copy") }}

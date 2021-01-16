@@ -35,18 +35,20 @@
               type="text"
               :value="refLink"
             />
-            <div class="d-sm-flex text-center align-items-center p-4">
-              <p class="mb-sm-0 pr-2 small">
+            <div class="d-xl-flex text-center align-items-center p-4">
+              <p class="mb-xl-0 pr-2 small">
                 <u ref="refId">
                   {{ refLink }}
                 </u>
               </p>
               <div class="tooltip-container ml-auto">
                 <button
-                  class="btn btn-outline-danger px-4 py-1 text-uppercase smaller copy-btn font-weight-bold"
+                  class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
                   @click="copyLink"
                 >
-                  {{ $t("partners.copy") }}
+                  <span class="btn-outline-danger-text px-4 py-1 ">
+                    {{ $t("partners.copy") }}
+                  </span>
                 </button>
                 <span class="tooltip tron-tooltip" v-html="tooltipText">
                   {{ $t("partners.copy") }}

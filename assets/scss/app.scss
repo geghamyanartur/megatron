@@ -185,10 +185,18 @@ input {
 
   &-outline {
     &-danger {
-      &:hover {
-        border-color: transparent;
-        background: linear-gradient(136.6deg, rgba(218,50,56,0.8) 8.34%, rgba(237,119,16,0.8) 95.26%);
-        box-shadow: 0px 0px 15px #b61d39;
+      border-color: transparent;
+      padding: 1px;
+      border-radius: 4px;
+      background: linear-gradient($danger-gradient);
+      &-text {
+        background: $dark;
+        display: block;
+        border-radius: 4px;
+        &:hover {
+          background: transparent;
+          box-shadow: 0px 0px 15px #b61d39;
+        }
       }
     }
   }
@@ -300,7 +308,7 @@ input {
 
 .text-gradient {
   &-danger {
-    background: linear-gradient(#fb2546 -70%, #601a31 95%);
+    background: linear-gradient($danger-gradient);
   }
 
   &-secondary {
@@ -340,7 +348,6 @@ input {
   height: auto;
   color: rgba(134, 141, 162);
   @include media-breakpoint-up(lg) {
-    background: rgba(230, 251, 255, 0.1);
     border-radius: 2px;
     border: 0;
     height: auto;
@@ -364,6 +371,10 @@ input {
     width: 100%;
     padding: 16px;
     padding-left: 40px;
+  }
+  &:disabled,
+  &[readonly] {
+    background: rgba(230, 251, 255, 0.1);
   }
 }
 
