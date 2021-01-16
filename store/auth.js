@@ -76,18 +76,19 @@ export const actions = {
       }).then((r) => r.toNumber());
       const deposits = [];
       for (let i = 0; i < totalDepositsCount; i++) {
-        const deposit = await this.$contracts.megatron().getDeposit(address, i).call().then((r) => ({
-          amount: Number(this.$tronWeb().fromSun(r.amount)),
-          checkpoint: r.checkpoint.toNumber(),
-          roi: r.roi / 100,
-        }));
-        // const plan = await this.$contracts.megatron().deposits(address, i).call().then((r) => ({
-        //   amount: Number(this.$tronWeb().fromSun(r.amount)),
-        //   checkpoint: r.checkpoint.toNumber(),
-        //   maxInvest: this.$tronWeb().fromSun(r.maxInvest),
-        //   minInvest: this.$tronWeb().fromSun(r.maxInvest),
-        //   roi: r.roi / 100,
-        // }));
+        const deposit = await this.$contracts.megatron().getDeposit(address, i).call().then((r) => {
+          const roi = r.roi / 100;
+          const amount = Number(this.$tronWeb().fromSun(r.amount));
+          const dailyIncome = amount * roi / 100; 
+          return {
+            amount,
+            checkpoint: r.checkpoint.toNumber(),
+            pendingIncome: (Math.floor(Date.now() / 1000) - r.checkpoint.toNumber()) * dailyIncome / 86400,
+            roi,
+            dailyIncome,
+          };
+        });
+        console.log(deposit);
         deposits.push({ ...deposit });
       }
       const data = await this.$contracts.megatron().investors(address).call()
@@ -98,8 +99,8 @@ export const actions = {
           matchingReferralReward: Number(this.$tronWeb().fromSun(r.matchingReferralReward)),
           referrer: this.$tronWeb().address.fromHex(r.referrer),
           superBonus: r.superBonus,
-          totalInvested: Number(this.$tronWeb().fromSun(r.totalInvested)),
-          totalWithdraw: Number(this.$tronWeb().fromSun(r.totalWithdraw)),
+          totalInvestment: Number(this.$tronWeb().fromSun(r.totalInvested)),
+          totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdraw)),
           volumeOfDirects: Number(this.$tronWeb().fromSun(r.volumeOfDirects)),
         }));
       const info = await this.$contracts.megatron().investorInfo(address).call()
@@ -126,21 +127,7 @@ export const mutations = {
     state.isLoggedIn = true;
   },
   SET_PLAYER(state, player) {
-    const totalWithdrawable =
-      player.dailyIncome +
-      player.directReferralIncome +
-      player.roiReferralIncome +
-      player.investorPoolIncome +
-      player.sponsorPoolIncome +
-      player.superIncome;
-    const daysPassed = Math.floor(
-      (Date.now() / 1000 - player.lastSettledTime) / (24 * 60 * 60)
-    );
-    const dailyROI = player.totalInvestment / 50;
-    let totalWithdrawn = player.totalInvestment * 3 - player.incomeLimitLeft;
-    totalWithdrawn -= totalWithdrawable;
-    player.dailyIncome += Number((dailyROI * daysPassed).toFixed(0));
-    state.player = { ...player, totalWithdrawn, totalWithdrawable };
+    state.player = { ...player };
   },
   SET_CONNECTED(state, isConnected = true) {
     state.isConnected = isConnected;

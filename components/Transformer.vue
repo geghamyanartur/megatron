@@ -35,14 +35,15 @@
                     >
                       {{ $t("transformer.card.details") }}
                     </nuxt-link>
-                    
                   </div>
                   <button
-                    class="btn btn-danger-second  d-lg-block text-uppercase btn-sm order-sm-2 order-1"
+                    class="btn btn-danger-second d-lg-block text-uppercase btn-sm order-sm-2 order-1"
                   >
                     {{ $t("transformer.card.claim_all") }}
                   </button>
-                  <p class="text-muted smaller w-100 order-lg-3 order-2 pr-lg-2 text-center text-sm-right mt-4">
+                  <p
+                    class="text-muted smaller w-100 order-lg-3 order-2 pr-lg-2 text-center text-sm-right mt-4"
+                  >
                     {{ $t("transformer.card.transaction") }}
                   </p>
                 </div>
@@ -111,7 +112,7 @@
               </div>
               <div class="d-sm-flex justify-content-between text-center">
                 <p class="small mb-0">{{ $t("transformer.card.payout") }}</p>
-                <p class="small mb-0">0.00 MTR</p>
+                <p class="small mb-0">{{ player.totalTeamPartners }}</p>
               </div>
             </div>
           </statistics>
@@ -132,6 +133,7 @@ export default {
   computed: {
     ...mapGetters({
       address: "auth/address",
+      player: "auth/player",
     }),
   },
 };

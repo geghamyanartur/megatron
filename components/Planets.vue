@@ -37,7 +37,7 @@
                   <div class="text-center mr-sm-5">
                     <p>{{ $t("planets.period") }}</p>
                     <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.days }} {{ $t("planets.days") }}
+                      150 {{ $t("planets.days") }}
                     </p>
                   </div>
                   <div class="text-center">
@@ -106,13 +106,13 @@
 </template>
 
 <script>
-import { planets } from "@/constants/planets.js";
+import { PLANETS } from "@/constants/planets.js";
 import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
-      planets,
+      planets: PLANETS,
     };
   },
   props: ["isAllVisible", "onInvest"],

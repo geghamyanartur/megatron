@@ -1,6 +1,6 @@
 export const state = () => {
   return {
-    totalInvested: 0,
+    totalInvestment: 0,
     totalWithdrawn: 0,
     totalUsers: 0,
     secsUntilRewards: 0,
@@ -13,7 +13,7 @@ export const actions = {
       const data = await this.$contracts.megatron().stats().call({
         from: 'TVjdfD5dNTW4aGpabTWtfqHwVsN6rz4ciN',
       }).then((r) => ({
-        totalInvested: Number(this.$tronWeb().fromSun(r.totalInvested)),
+        totalInvestment: Number(this.$tronWeb().fromSun(r.totalInvested)),
         totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdraw)),
         totalUsers: r.totalUsers.toNumber(),
         secsUntilRewards: Math.floor(r.secUntilRoundEnd.toNumber() - (Date.now() / 1000)),

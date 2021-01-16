@@ -4,7 +4,7 @@ import earth from "@/assets/images/earth.png";
 import venera from "@/assets/images/venera.png";
 import neptun from "@/assets/images/neptun.png";
 
-export const planets = [
+export const PLANETS = [
   {
     investAmount: 10,
     shadow: "shadow-warning",

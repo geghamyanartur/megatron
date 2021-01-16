@@ -38,7 +38,7 @@
             <li class="nav-item">
               <a
                 class="nav-link navbar-text"
-                href="`https://tronscan.io/#/contract/TLiiQURn6oUQJWn1F1dbLtE8khJEir49fi/code`"
+                :href="`https://tronscan.io/#/contract/${$contracts.megatron().address}/code`"
                 target="_blank"
                 rel="noopener noreferrer"
                 >{{ $t("contract") }}</a

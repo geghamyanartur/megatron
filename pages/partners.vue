@@ -110,38 +110,20 @@
   </section>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import player from '~/mixins/player';
 import Statistics from "~/components/Statistics";
 
 export default {
+  mixins: [player],
   components: {
     Statistics,
   },
   computed: {
-    ...mapGetters({
-      address: "auth/address",
-      player: "auth/player",
-    }),
     refLink() {
       return `${window.location.origin}/?r=${this.address}`;
     }
   },
-  watch: {
-    address(to) {
-      if (to) {
-        this.loadPlayer(to);
-      }
-    },
-  },
-  mounted() {
-    if (this.address) {
-      this.loadPlayer(this.address);
-    }
-  },
   methods: {
-    ...mapActions({
-      loadPlayer: "auth/loadPlayer",
-    }),
     copyLink() {
       let textToCopy = document.querySelector(".tron-link");
       textToCopy.select();

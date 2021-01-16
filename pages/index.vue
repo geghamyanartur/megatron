@@ -28,7 +28,7 @@
                 {{ $t("header.title_invested") }}
               </p>
               <div class="top-block-border first">
-                {{ stats.totalInvested.toLocaleString() }} MTR
+                {{ stats.totalInvestment.toLocaleString() }} MTR
               </div>
             </div>
             <div
@@ -116,11 +116,11 @@
                   <h4 class="hero-block-title">{{ $t("card.investments") }}</h4>
                   <div class="hero-block-text-content">
                     <p>{{ $t("card.my_total") }}</p>
-                    <p>{{ player.totalInvested }} MTR</p>
+                    <p>{{ player.totalInvestment }} MTR</p>
                   </div>
                   <div class="hero-block-text-content mb-md-5">
                     <p>{{ $t("card.total_dividends") }}</p>
-                    <p>000.0 MTR</p>
+                    <p>{{ player.totalWithdrawn }} MTR</p>
                   </div>
                 </div>
               </div>
@@ -218,6 +218,7 @@
 </template>
 <script>
 import { mapGetters, mapActions } from "vuex";
+import player from '~/mixins/player';
 // import ICountUp from "vue-countup-v2";
 import Countdown from "~/components/Countdown";
 import Planets from "~/components/Planets";
@@ -277,6 +278,7 @@ export default {
     FaqSection,
     Transformer,
   },
+  mixins: [player],
   data() {
     return {
       isAllVisible: false,
@@ -288,12 +290,9 @@ export default {
       referrer: "TAKAT24Bgi9pczxPkPXLnmrtQNcB2yEakW",
     };
   },
-
   computed: {
     ...mapGetters({
-      address: "auth/address",
       isConnected: "auth/isConnected",
-      player: "auth/player",
       stats: "stats/data",
     }),
     messageTitle() {
@@ -306,23 +305,12 @@ export default {
       return MESSAGES[this.message]?.closeable;
     },
   },
-  watch: {
-    address(to) {
-      if (to) {
-        this.loadPlayer(to);
-      }
-    },
-  },
   mounted() {
-    this.login();
     this.loadStats();
-    this.loadPlayer(this.address);
     this.scrollToFAQ();
   },
   methods: {
     ...mapActions({
-      login: "auth/login",
-      loadPlayer: "auth/loadPlayer",
       loadStats: "stats/load",
     }),
     async invest(planId, amount) {
@@ -340,15 +328,12 @@ export default {
         console.error(e);
       }
     },
-
     selectCode() {
-      /* Select the text field */
       this.$refs.refId.select();
-      this.$refs.refId.setSelectionRange(0, 99999); /* For mobile devices */
+      this.$refs.refId.setSelectionRange(0, 99999);
     },
     copyCode() {
       this.selectCode();
-      /* Copy the text inside the text field */
       document.execCommand("copy");
     },
     scrollToFAQ() {
