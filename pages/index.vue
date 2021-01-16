@@ -154,6 +154,14 @@
                       MTR
                     </p>
                   </div>
+                  <div>
+                    <nuxt-link
+                      to="/dashboard"
+                      class="text-gradient-warning-border text-capitalize pb-1"
+                    >
+                      {{ $t("card.dashboard") }}
+                    </nuxt-link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -346,6 +354,7 @@ export default {
     this.loadStats();
     this.scrollToFAQ();
   },
+
   methods: {
     ...mapActions({
       loadStats: "stats/load",
