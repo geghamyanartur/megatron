@@ -101,9 +101,16 @@
         top: 100%;
       }
     }
+    & .total-invest {
+      width: 235px;
+      display: inline-block;
+      @include media-breakpoint-up(sm) {
+        width: 260px;
+      }
+    }
     & .line {
       position: absolute;
-      bottom: 35%;
+      bottom: 43px;
       left: 0px;
       right: 0px;
       z-index: 1;
@@ -131,6 +138,7 @@
     }
     &.second {
       padding: 0px;
+      text-decoration: none;
       @include media-breakpoint-up(sm) {
         padding: 0;
       }
@@ -229,7 +237,7 @@
       &:before {
         right: 102%;
         width: 192px;
-        height: 165px;
+        height: 128px;
         bottom: 20%;
         top: auto;
         background-image: radial-gradient(
@@ -247,7 +255,7 @@
         background-repeat: no-repeat, repeat-x, repeat-y;
         @media (min-width: 992px) and (max-width: 1200px){
           width: 144px;
-          height: 180px;
+          height: 145px;
         }
       }
     }

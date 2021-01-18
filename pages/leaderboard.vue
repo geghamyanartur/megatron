@@ -2,53 +2,55 @@
   <section class="animate__animated animate__fadeInUp">
     <section class="top-block-section">
       <div class="container">
-        <div class="top-block justify-content-center">
-          <div class="top-block-content">
-            <div
-              class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2"
-            >
-              <p class="top-block-border-title">
-                {{ $t("header.title_until") }}
-              </p>
-              <div class="top-block-border second">
-                <div class="line"></div>
-                <div class="top-block-border second-body">
-                  <countdown :initial-time="stats.secsUntilRewards" />
-                </div>
-                <div
-                  class="top-block-border second-footer text-gradient-warning"
-                >
-                  {{ $t("header.time") }}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="top-block-content">
-            <div class="order-1">
-              <p class="top-block-border-title">
-                {{ $t("header.title_invested") }}
-              </p>
-              <div class="top-block-border first p-0">
-                <div class="line"></div>
-                <div class="top-block-border second-body py-0">
-                  <i-count-up
-                    :delay="3000"
-                    :end-val="stats.totalInvestment"
-                    :options="{ separator: ',' }"
-                  />
-                  MTR
-                </div>
-                <div
-                  class="top-block-border second-footer text-gradient-warning"
-                >
-                  459 479 MTR each pool
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
         <div class="row">
           <div class="col-12">
+            <div class="top-block justify-content-center">
+              <div class="top-block-content">
+                <div
+                  class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2"
+                >
+                  <p class="top-block-border-title">
+                    {{ $t("header.title_until") }}
+                  </p>
+                  <div class="top-block-border second">
+                    <div class="line"></div>
+                    <div class="top-block-border second-body">
+                      <countdown :initial-time="stats.secsUntilRewards" />
+                    </div>
+                    <div
+                      class="top-block-border second-footer text-gradient-warning"
+                    >
+                      {{ $t("header.time") }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="top-block-content">
+                <div class="order-1">
+                  <p class="top-block-border-title">
+                    {{ $t("header.title_invested") }}
+                  </p>
+                  <div class="top-block-border first p-0">
+                    <div class="line"></div>
+                    <div class="top-block-border second-body py-0 d-flex">
+                      <div class="total-invest">
+                        <i-count-up
+                          :delay="3000"
+                          :end-val="stats.totalInvestment"
+                          :options="{ separator: ',' }"
+                        />
+                        MTR
+                      </div>
+                    </div>
+                    <div
+                      class="top-block-border second-footer text-gradient-warning"
+                    >
+                      459 479 MTR per pool
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div
               v-for="(planet, index) of planets"
               :key="index"
@@ -205,18 +207,27 @@ export default {
         @include media-breakpoint-up(lg) {
           margin-right: 75px;
         }
-        @include media-breakpoint-up(xl) {
+        @include media-breakpoint-up(xxl) {
           margin-right: 175px;
         }
       }
     }
     &-border {
+      & .total-invest {
+      width: 235px;
+      display: inline-block;
+      @include media-breakpoint-up(sm) {
+        width: 400px;
+      }
+    }
       &.second {
         margin-bottom: 50px;
         @include media-breakpoint-up(md) {
+          min-width: 425px;
           margin-bottom: 112px;
         }
         &:before {
+          content: none;
           right: 100%;
           bottom: 50%;
           left: auto;
@@ -235,6 +246,9 @@ export default {
             linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
 
           background-position: top, bottom, 15px;
+          @include media-breakpoint-up(xxl) {
+            content: '';
+          } 
         }
       }
       &.first {
@@ -243,6 +257,7 @@ export default {
           text-align-last: initial;
         }
         &:before {
+          content: none;
           width: 70px;
           height: 131px;
           left: 105%;
@@ -258,6 +273,9 @@ export default {
             linear-gradient(#a54011 56%, rgba(231, 230, 230, 0) -8%);
           background-position: bottom right, 100% calc(100% - 11px),
             calc(100% - 7px);
+          @include media-breakpoint-up(xxl) {
+            content: '';
+          } 
         }
       }
     }
