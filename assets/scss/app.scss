@@ -528,6 +528,38 @@ input {
 
 .table {
   font-size: 14px;
+  border-color: $table-border-color;
+ 
+  td,
+  th {
+    border-color: $table-border-color;
+    text-align: center;
+    vertical-align: middle;
+    border-top: 0;
+    white-space: nowrap;
+  }
+  
+  th {
+    text-transform: uppercase;
+  }
+
+  tr {
+    th,
+    &:not(:last-child) td {
+      border-bottom: 1px solid $table-border-color;
+    }
+    td {
+      text-align-last: justify;
+
+      &:last-child {
+        text-align: right;
+      }
+      &:first-child {
+        text-align: left;
+      }
+    }
+  }
+
   &-statistics {
     thead {
       background-color: rgba(255, 255, 255, 0.1);
@@ -557,24 +589,10 @@ input {
       border: 0 !important;
     }
   }
-  td,
-  th {
-    text-align: center;
-    vertical-align: middle;
-    border-top: 0;
-  }
-  tr {
-    th,
-    &:not(:last-child) td {
-      border-bottom: 1px solid #adb6cc66;
-    }
-    td {
-      &:last-child {
-        text-align: right;
-      }
-      &:first-child {
-        text-align: left;
-      }
+
+  &-bordered {
+    th {
+      border-top: 1px solid $table-border-color;
     }
   }
 }
