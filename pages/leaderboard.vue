@@ -16,7 +16,7 @@
                       <countdown :initial-time="stats.secsUntilRewards" />
                     </div>
                     <div
-                      class="top-block-border second-footer text-gradient-warning"
+                      class="top-block-border second-footer text-gradient-warning w-100"
                     >
                       {{ $t("header.time") }}
                     </div>
@@ -26,7 +26,7 @@
               <div class="top-block-content">
                 <div class="order-1">
                   <p class="top-block-border-title">
-                    {{ $t("header.title_invested") }}
+                    {{ $t("header.reward_pool") }}
                   </p>
                   <div class="top-block-border first p-0">
                     <div class="line"></div>
@@ -52,93 +52,85 @@
             <div
               v-for="(planet, index) of planets"
               :key="index"
-              class="table-responsive mb-5"
+              class="mb-5 bg-dark table"
             >
-              <table class="table table-bordered border bg-dark mb-0">
-                <tbody>
-                  <tr>
-                    <th
-                      rowspan="4"
-                      class="text-center shadow-none p-0"
-                      :class="planet.shadow"
+              <div class="d-lg-flex">
+                <div
+                  class="border shadow-none text-center p-3 h-100"
+                  :class="planet.shadow"
+                >
+                  <div class="square-block m-auto" style="width: 127px">
+                    <img
+                      :src="planet.img"
+                      class="square-img"
+                      :class="planet.planetClass"
+                    />
+                  </div>
+                  <p class="planet-block-title">{{ planet.title }}</p>
+                </div>
+                <div class="w-lg-50 border border-left-lg-0">
+                  <h5 class="title m-0 p-3">Top Sponsors</h5>
+                  <div class="table-responsive">
+                    <div
+                      class="d-flex align-items-center justify-content-between p-32 border-top"
+                      v-for="n in 3"
+                      :key="n"
                     >
-                      <div class="m-auto" style="width: 95px">
-                        <div class="square-block">
-                          <img
-                            :src="planet.img"
-                            alt=""
-                            class="square-img"
-                            :class="planet.planetClass"
-                          />
-                        </div>
-                        <p class="planet-block-title">{{ planet.title }}</p>
-                      </div>
-                    </th>
-                    <th>Top Sponsors</th>
-                    <th>Top investors</th>
-                  </tr>
-                  <tr>
-                    <td>
                       <span v-if="address" class="text-gradient-warning-border">
                         {{ address.slice(0, 6) }}....{{
                           address.slice(-4, address.length)
                         }}
                       </span>
-                      <span class="mx-4">3</span>
-                      1900MTR
-                    </td>
-                    <td>
+                      <span class="mx-4">
+                        <i-count-up
+                          :delay="3000"
+                          :end-val="n + 2"
+                          :options="{ separator: ',' }"
+                        />
+                      </span>
+                      <span class="text-nowrap">
+                        <i-count-up
+                          :delay="3000"
+                          :end-val="1900"
+                          :options="{ separator: ',' }"
+                        />
+                        MTR
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-lg-50 border border-left-lg-0">
+                  <h5 class="title m-0 p-3">top investors</h5>
+                  <div class="table-responsive">
+                    <div
+                      class="d-flex align-items-center justify-content-between p-32 border-top"
+                      v-for="n in 3"
+                      :key="n"
+                    >
                       <span v-if="address" class="text-gradient-warning-border">
                         {{ address.slice(0, 6) }}....{{
                           address.slice(-4, address.length)
                         }}
                       </span>
-                      <span class="mx-4">3</span>
-                      1900MTR
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span v-if="address" class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
-                        }}
+                      <span class="mx-4">
+                        <i-count-up
+                          :delay="3000"
+                          :end-val="n + 2"
+                          :options="{ separator: ',' }"
+                        />
                       </span>
-                      <span class="mx-4">4</span>
-                      1900MTR
-                    </td>
-                    <td>
-                      <span v-if="address" class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
-                        }}
-                      </span>
-                      <span class="mx-4">4</span>
-                      1900MTR
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span v-if="address" class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
-                        }}
-                      </span>
-                      <span class="mx-4">6</span>
-                      1900MTR
-                    </td>
-                    <td>
-                      <span v-if="address" class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
-                        }}
-                      </span>
-                      <span class="mx-4">6</span>
-                      1900MTR
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+                      <span class="text-nowrap"
+                        ><i-count-up
+                          :delay="3000"
+                          :end-val="1900"
+                          :options="{ separator: ',' }"
+                        />
+                        MTR</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -183,21 +175,29 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.w-lg-50 {
+  @include media-breakpoint-up(lg) {
+    width: 50%;
+  }
+}
+.border {
+  &-left {
+    &-lg-0 {
+      @include media-breakpoint-up(lg) {
+        border-left: 0 !important;
+      }
+    }
+  }
+  &,
+  &-top {
+    border-color: $table-border-color !important;
+  }
+}
 .planet-block-title {
   font-size: 14px;
 }
-
-.table {
-  th,
-  td {
-    padding: 11px 32px;
-  }
-  th {
-    font-size: 18px;
-  }
-  td {
-    text-align-last: justify;
-  }
+.p-32 {
+  padding: 11px 32px;
 }
 
 .top-block {

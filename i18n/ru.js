@@ -10,6 +10,7 @@ export default {
     per_day: "",
     title: "",
     button: "",
+    reward_pool: "",
     title_invested: "",
     title_users: "",
     title_until: "",

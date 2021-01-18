@@ -11,6 +11,7 @@ export default {
     title: "Decentralized & Secure Smart Contract Fund.",
     button: "Invest Now!",
     title_invested: "Total invested",
+    reward_pool: "reward pool",
     title_users: "Total users",
     title_until: "Until Reward Distribution",
     title_withdrawals: "Total WITHDRAWALS",

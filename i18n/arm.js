@@ -11,6 +11,7 @@ export default {
     title: "",
     button: "",
     title_invested: "",
+    reward_pool: "",
     title_users: "",
     title_until: "",
     title_withdrawals: "",
