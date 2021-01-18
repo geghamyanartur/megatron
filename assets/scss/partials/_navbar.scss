@@ -64,8 +64,7 @@ header .navbar {
     background: $dark;
     z-index: 9999;
     transition: 0.5s;
-    background-image:
-      url("~assets/images/stars.png");
+    background-image: url("~assets/images/stars.png");
     background-size: cover;
     @include media-breakpoint-up(lg) {
       flex-direction: row;
@@ -108,7 +107,6 @@ header .navbar {
         }
       }
     }
-
   }
 }
 
@@ -119,4 +117,27 @@ header .navbar {
 
 .drop-toggle {
   color: #6f6c99;
+}
+.dropdown {
+  
+  &-addres {
+    background-color: #232435 !important;
+    width: 300px;
+    padding: 26px 20px;
+    text-align: left !important;
+    left: -70px !important;
+    font-size: 15px;
+    border-radius: 15px;
+
+    ::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      border: 15px solid;
+      border-color: transparent transparent #232435 transparent;
+    }
+  }
 }
