@@ -6,6 +6,17 @@ import neptun from "@/assets/images/neptun.png";
 
 export const PLANETS = [
   {
+    investAmount: 50000,
+    shadow: "shadow-primary",
+    img: venera,
+    title: "Caprica",
+    roi: 2,
+    btnClass: "btn-primary",
+    planetClass: "ovaled",
+    minInvest: 50000,
+    maxInvest: 250000,
+  },
+  {
     investAmount: 10,
     shadow: "shadow-warning",
     img: mars,
@@ -16,17 +27,6 @@ export const PLANETS = [
     mtrPercent: 1,
     minInvest: 10,
     maxInvest: 25000,
-  },
-  {
-    investAmount: 50000,
-    shadow: "shadow-primary",
-    img: venera,
-    title: "Caprica",
-    roi: 2,
-    btnClass: "btn-primary",
-    planetClass: "ovaled",
-    minInvest: 50000,
-    maxInvest: 250000,
   },
   {
     investAmount: 500000,

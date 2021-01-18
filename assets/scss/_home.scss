@@ -101,6 +101,14 @@
         top: 100%;
       }
     }
+    & .line {
+      position: absolute;
+      bottom: 35%;
+      left: 0px;
+      right: 0px;
+      z-index: 1;
+      border-top: 1px solid #adb6cc;
+    }
     &.first {
       &:before {
         right: -20px;
@@ -126,14 +134,7 @@
       @include media-breakpoint-up(sm) {
         padding: 0;
       }
-      & .line {
-          position: absolute;
-          bottom: 35%;
-          left: 0px;
-          right: 0px;
-          z-index: 1;
-          border-top: 1px solid #adb6cc;
-      }
+      
       &-body,
       &-footer {
         border: 0;
