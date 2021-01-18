@@ -71,6 +71,7 @@ export default {
   },
 
   dashboard: {
+    info:"You have XXX MTR matching bonus ",
     title_statistics: "PERSONAL STATISTICS",
     address: "Address",
     invested: "invested",
@@ -84,12 +85,12 @@ export default {
     total: "Total team",
     volume: "volume of directs",
 
-    title_investment: "Investment",
     package: "Package",
     roi: "Roi",
     investment: "Investment",
-    date: "date",
+    last:"LAST",
     withdrawal: "Withdrawal",
+    date: "date",
   },
 
   faqSection: {

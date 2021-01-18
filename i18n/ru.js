@@ -81,12 +81,14 @@ export default {
     total: "",
     volume: "",
 
-    title_investment: "",
     package: "",
     roi: "",
     investment: "",
-    date: "",
+    last:"",
     withdrawal: "",
+    date: "",
+
+   
   },
 
   faqSection: {
