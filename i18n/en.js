@@ -24,7 +24,7 @@ export default {
     investments: "MY INVESTMENTS",
     my_total: "My total investment:",
     total_dividends: "Total dividends so far:",
-    dashboard:"Dashboard",
+    dashboard: "Dashboard",
 
     title_projects: "Safe and reliable project",
     title_projects_text:
@@ -71,6 +71,7 @@ export default {
   },
 
   dashboard: {
+    info: "You have XXX MTR matching bonus ",
     title_statistics: "PERSONAL STATISTICS",
     address: "Address",
     invested: "invested",
@@ -84,12 +85,13 @@ export default {
     total: "Total team",
     volume: "volume of directs",
 
-    title_investment: "Investment",
+    title_investment: "INVESTMENT",
     package: "Package",
     roi: "Roi",
     investment: "Investment",
-    date: "date",
+    last: "LAST",
     withdrawal: "Withdrawal",
+    date: "date",
   },
 
   faqSection: {

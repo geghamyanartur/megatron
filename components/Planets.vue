@@ -37,7 +37,12 @@
                   <div class="text-center mr-sm-5">
                     <p>{{ $t("planets.period") }}</p>
                     <p class="planet-block-border-text font-weight-bold">
-                      150 {{ $t("planets.days") }}
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="150"
+                        :options="{ separator: ',' }"
+                      />
+                      {{ $t("planets.days") }}
                     </p>
                   </div>
                   <div class="text-center">
@@ -49,18 +54,38 @@
                 </div>
                 <p class="mt-5 pl-3 small text-white">
                   {{ $t("planets.invest") }}
-                  {{ planet.minInvest.toLocaleString() }} {{ planet.fromMtr }}
+                  <i-count-up
+                    :delay="3000"
+                    :end-val="Number(planet.minInvest)"
+                    :options="{ separator: ',' }"
+                  />
+                  <!-- {{ planet.minInvest.toLocaleString() }}  -->
+                  {{ planet.fromMtr }}
                   <span v-if="planet.maxInvest"
-                    >- {{ planet.maxInvest.toLocaleString() }} MTR</span
+                    >-
+                    <i-count-up
+                      :delay="3000"
+                      :end-val="Number(planet.maxInvest)"
+                      :options="{ separator: ',' }"
+                    />
+                    <!-- {{ planet.maxInvest.toLocaleString() }}  -->
+                    MTR</span
                   >
                   <span v-else>{{ $t("planets.plus_above") }}</span>
                 </p>
-                <div class="input-group mb-3" v-if="player.mtrBalance >= planet.minInvest">
+                <div
+                  class="input-group mb-3"
+                  v-if="player.mtrBalance >= planet.minInvest"
+                >
                   <input
                     type="number"
                     class="form-control mr-3"
                     :min="planet.minInvest"
-                    :max="planet.maxInvest ? Math.min(player.mtrBalance, planet.maxInvest) : player.mtrBalance"
+                    :max="
+                      planet.maxInvest
+                        ? Math.min(player.mtrBalance, planet.maxInvest)
+                        : player.mtrBalance
+                    "
                     placeholder="0 MTR"
                     v-model="planet.investAmount"
                   />
@@ -102,7 +127,11 @@
                     value="Not enough MTR balance"
                     class="form-control mr-3"
                     :min="planet.minInvest"
-                    :max="planet.maxInvest ? Math.min(player.mtrBalance, planet.maxInvest) : player.mtrBalance"
+                    :max="
+                      planet.maxInvest
+                        ? Math.min(player.mtrBalance, planet.maxInvest)
+                        : player.mtrBalance
+                    "
                     disabled
                   />
                 </div>
@@ -118,8 +147,12 @@
 <script>
 import { PLANETS } from "@/constants/planets.js";
 import { mapGetters } from "vuex";
+import ICountUp from "vue-countup-v2";
 
 export default {
+  components: {
+    ICountUp,
+  },
   data() {
     return {
       planets: PLANETS,
@@ -143,7 +176,10 @@ export default {
       try {
         await this.$contracts
           .mtr()
-          .approve(this.$contracts.tokenPool().address, "115792089237316195423570985008687907853269984665640564039457584007913129639935")
+          .approve(
+            this.$contracts.tokenPool().address,
+            "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+          )
           .send({
             from: this.address,
           });

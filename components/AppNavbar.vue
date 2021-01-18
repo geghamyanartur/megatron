@@ -20,7 +20,9 @@
         >
           <ul class="navbar-nav">
             <li class="nav-item">
-              <nuxt-link class="nav-link navbar-text" to="/"
+              <nuxt-link
+                class="nav-link navbar-text"
+                to="/"
                 @click.native="handleNavBar"
               >
                 {{ $t("home") }}
@@ -38,7 +40,9 @@
             <li class="nav-item">
               <a
                 class="nav-link navbar-text"
-                :href="`https://tronscan.io/#/contract/${$contracts.megatron().address}/code`"
+                :href="`https://tronscan.io/#/contract/${
+                  $contracts.megatron().address
+                }/code`"
                 target="_blank"
                 rel="noopener noreferrer"
                 >{{ $t("contract") }}</a
@@ -53,12 +57,40 @@
               to="/dashboard"
               class="text-gradient-warning-border mb-0"
             >
-              <small>
+              <small @click.prevent="isAddresActive = !isAddresActive">
                 {{ address.slice(0, 6) }}....{{
                   address.slice(-4, address.length)
                 }}
               </small>
+
+              <div
+                class="dropdown-menu shadow-primary dropdown-addres cut"
+                :class="{ show: isAddresActive }"
+              >
+                <div class="mb-3">
+                  <img
+                    src="~/assets/images/icon/layout-module.svg"
+                    class="ml-1 mr-3"
+                  />
+                  <nuxt-link
+                    to="/dashboard"
+                    class="text-gradient-secondary pb-1"
+                  >
+                    Dashboard
+                  </nuxt-link>
+                </div>
+                <div>
+                  <img
+                    src="~/assets/images/icon/messenger.svg"
+                    class="ml-1 mr-2"
+                  />
+                  <nuxt-link to="/" class="text-gradient-secondary pb-1">
+                    Partner Statistics
+                  </nuxt-link>
+                </div>
+              </div>
             </nuxt-link>
+
             <button
               v-else
               class="btn btn-danger-second btn-unlock-wallet rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
@@ -126,6 +158,7 @@ export default {
   data() {
     return {
       menuItems: [],
+      isAddresActive: false,
       isDropdownActive: false,
       isNavbarOpen: false,
       isModalOpen: false,
@@ -139,6 +172,7 @@ export default {
 
   methods: {
     langDropdown() {
+      this.isAddresActive = false;
       this.isDropdownActive = false;
       this.isNavbarOpen = false;
       document.getElementById("__nuxt").style.overflow = "auto";
@@ -157,7 +191,7 @@ export default {
           element.scrollIntoView(true);
         }
       }
-      if (this.isNavbarOpen && e.target.classList.contains('navbar-toggler')) {
+      if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
       } else {
@@ -165,6 +199,7 @@ export default {
         document.getElementById("__nuxt").style.touchAction = "auto";
       }
     },
+  
   },
 };
 </script>

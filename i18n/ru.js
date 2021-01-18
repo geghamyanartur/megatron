@@ -85,8 +85,9 @@ export default {
     package: "",
     roi: "",
     investment: "",
-    date: "",
+    last: "",
     withdrawal: "",
+    date: "",
   },
 
   faqSection: {
