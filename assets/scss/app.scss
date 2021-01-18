@@ -549,8 +549,6 @@ input {
       border-bottom: 1px solid $table-border-color;
     }
     td {
-      text-align-last: justify;
-
       &:last-child {
         text-align: right;
       }

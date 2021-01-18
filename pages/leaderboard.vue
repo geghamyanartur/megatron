@@ -6,9 +6,7 @@
           <div class="col-12">
             <div class="top-block justify-content-center">
               <div class="top-block-content">
-                <div
-                  class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2"
-                >
+                <div class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2">
                   <p class="top-block-border-title">
                     {{ $t("header.title_until") }}
                   </p>
@@ -64,7 +62,7 @@
                       class="text-center shadow-none p-0"
                       :class="planet.shadow"
                     >
-                      <div class="m-auto " style="width: 95px">
+                      <div class="m-auto" style="width: 95px">
                         <div class="square-block">
                           <img
                             :src="planet.img"
@@ -185,99 +183,103 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-  .planet-block-title {
-    font-size: 14px;
-  }
+.planet-block-title {
+  font-size: 14px;
+}
 
-  .table {
-    th {
-      font-size: 18px;
-    }
-    th,td {
-      padding: 11px 32px;
-    }
+.table {
+  th,
+  td {
+    padding: 11px 32px;
   }
+  th {
+    font-size: 18px;
+  }
+  td {
+    text-align-last: justify;
+  }
+}
 
-  .top-block {
-    background-image: initial;
-    min-height: auto;
-    margin-bottom: 0;
-    &-content {
-      &:first-child {
-        @include media-breakpoint-up(lg) {
-          margin-right: 75px;
-        }
-        @include media-breakpoint-up(xxl) {
-          margin-right: 175px;
-        }
+.top-block {
+  background-image: initial;
+  min-height: auto;
+  margin-bottom: 0;
+  &-content {
+    &:first-child {
+      @include media-breakpoint-up(lg) {
+        margin-right: 75px;
+      }
+      @include media-breakpoint-up(xxl) {
+        margin-right: 175px;
       }
     }
-    &-border {
-      & .total-invest {
+  }
+  &-border {
+    & .total-invest {
       width: 235px;
       display: inline-block;
       @include media-breakpoint-up(sm) {
         width: 400px;
       }
     }
-      &.second {
-        margin-bottom: 50px;
-        @include media-breakpoint-up(md) {
-          min-width: 425px;
-          margin-bottom: 112px;
-        }
-        &:before {
-          content: none;
-          right: 100%;
-          bottom: 50%;
-          left: auto;
-          top: auto;
-          width: 97px;
-          height: 140px;
-          background-image: radial-gradient(
-              30px circle at 15px 15px,
-              #adb6cc 13%,
-              black 17%,
-              black 41%,
-              #adb6cc 47%,
-              transparent 50.2%
-            ),
-            linear-gradient(to right, #adb6cc 50%, rgba(255, 255, 255, 0) -8%),
-            linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
+    &.second {
+      margin-bottom: 50px;
+      @include media-breakpoint-up(md) {
+        min-width: 425px;
+        margin-bottom: 112px;
+      }
+      &:before {
+        content: none;
+        right: 100%;
+        bottom: 50%;
+        left: auto;
+        top: auto;
+        width: 97px;
+        height: 140px;
+        background-image: radial-gradient(
+            30px circle at 15px 15px,
+            #adb6cc 13%,
+            black 17%,
+            black 41%,
+            #adb6cc 47%,
+            transparent 50.2%
+          ),
+          linear-gradient(to right, #adb6cc 50%, rgba(255, 255, 255, 0) -8%),
+          linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
 
-          background-position: top, bottom, 15px;
-          @include media-breakpoint-up(xxl) {
-            content: '';
-          } 
+        background-position: top, bottom, 15px;
+        @include media-breakpoint-up(xxl) {
+          content: "";
         }
       }
-      &.first {
-        margin-bottom: 112px;
-        & .second-footer {
-          text-align-last: initial;
-        }
-        &:before {
-          content: none;
-          width: 70px;
-          height: 131px;
-          left: 105%;
-          transform: skew(-15deg);
-          bottom: 50%;
-          top: auto;
-          background-image: radial-gradient(
-              13px circle at calc(100% - 7px) 7px,
-              rgba(165, 64, 17) 40%,
-              transparent 50.2%
-            ),
-            linear-gradient(to right, #a54011 72%, rgba(255, 255, 255, 0) -8%),
-            linear-gradient(#a54011 56%, rgba(231, 230, 230, 0) -8%);
-          background-position: bottom right, 100% calc(100% - 11px),
-            calc(100% - 7px);
-          @include media-breakpoint-up(xxl) {
-            content: '';
-          } 
+    }
+    &.first {
+      margin-bottom: 112px;
+      & .second-footer {
+        text-align-last: initial;
+      }
+      &:before {
+        content: none;
+        width: 70px;
+        height: 131px;
+        left: 105%;
+        transform: skew(-15deg);
+        bottom: 50%;
+        top: auto;
+        background-image: radial-gradient(
+            13px circle at calc(100% - 7px) 7px,
+            rgba(165, 64, 17) 40%,
+            transparent 50.2%
+          ),
+          linear-gradient(to right, #a54011 72%, rgba(255, 255, 255, 0) -8%),
+          linear-gradient(#a54011 56%, rgba(231, 230, 230, 0) -8%);
+        background-position: bottom right, 100% calc(100% - 11px),
+          calc(100% - 7px);
+        @include media-breakpoint-up(xxl) {
+          content: "";
         }
       }
     }
   }
+}
 </style>
