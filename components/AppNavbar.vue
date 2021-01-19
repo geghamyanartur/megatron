@@ -1,5 +1,5 @@
 <template>
-  <header ref="header">
+  <header id="header">
     <div class="navbar navbar-expand-lg">
       <div class="container mb-3">
         <nuxt-link
@@ -203,10 +203,10 @@ export default {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
         setTimeout(() => {
-          this.$refs.header.classList.add('fixed-top')
+          document.getElementById('header').classList.add('fixed-top')
         }, 500);
       } else {
-        this.$refs.header.classList.remove('fixed-top')
+        document.getElementById('header').classList.remove('fixed-top')
         document.getElementById("__nuxt").style.overflow = "auto";
         document.getElementById("__nuxt").style.touchAction = "auto";
       }

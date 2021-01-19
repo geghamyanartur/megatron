@@ -53,7 +53,7 @@ header .navbar {
   }
 
   &-collapse {
-    overflow-y: scroll;
+    overflow: auto;
     display: flex !important;
     flex-direction: column;
     justify-content: start !important;
@@ -67,7 +67,9 @@ header .navbar {
     transition: 0.5s;
     background-image: url("~assets/images/stars.png");
     background-size: cover;
+    
     @include media-breakpoint-up(lg) {
+      overflow: hidden;
       flex-direction: row;
       position: static;
       background-image: none;
