@@ -56,7 +56,7 @@
                         :end-val="Number(player.totalInvestment)"
                         :options="{ separator: ',' }"
                       />
-                      TRX
+                      MTR
                     </td>
                     <!-- {{ player.totalInvestment }}  -->
                   </tr>
@@ -69,7 +69,7 @@
                           :end-val="Number(player.income)"
                           :options="{ separator: ',' }"
                         />
-                        TRX {{ $t("dashboard.per_day") }}
+                        MTR {{ $t("dashboard.per_day") }}
                       </span>
                     </td>
                   </tr>
@@ -84,14 +84,14 @@
                         :options="{ separator: ',' }"
                       />
                       <!-- {{ player.withdrawn }}  -->
-                      TRX /
+                      MTR /
                       <i-count-up
                         :delay="3000"
                         :end-val="Number(player.incomeLimit.toFixed(2))"
                         :options="{ separator: ',' }"
                       />
                       <!-- {{ player.incomeLimit.toFixed(2) }}  -->
-                      TRX
+                      MTR
                     </td>
                   </tr>
                 </tbody>
@@ -143,7 +143,7 @@
                         :end-val="Number(player.volumeOfDirects)"
                         :options="{ separator: ',' }"
                       />
-                      TRX
+                      MTR
                     </td>
                     <!-- {{ player.volumeOfDirects }} -->
                   </tr>

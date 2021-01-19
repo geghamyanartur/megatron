@@ -32,7 +32,7 @@
                         :end-val="Number(player.totalInvestment)"
                         :options="{ separator: ',' }"
                       />
-                      TRX
+                      MTR
                     </td>
                     <!-- {{ player.totalInvestment }}  -->
                   </tr>
@@ -45,7 +45,7 @@
                           :end-val="Number(player.income)"
                           :options="{ separator: ',' }"
                         />
-                        TRX {{ $t("dashboard.per_day") }}
+                        MTR {{ $t("dashboard.per_day") }}
                       </span>
                     </td>
                   </tr>
@@ -60,14 +60,14 @@
                         :options="{ separator: ',' }"
                       />
                       <!-- {{ player.withdrawn }}  -->
-                      TRX /
+                      MTR /
                       <i-count-up
                         :delay="3000"
                         :end-val="Number(player.incomeLimit.toFixed(2))"
                         :options="{ separator: ',' }"
                       />
                       <!-- {{ player.incomeLimit.toFixed(2) }}  -->
-                      TRX
+                      MTR
                     </td>
                   </tr>
                 </tbody>
@@ -118,7 +118,7 @@
                         :end-val="Number(player.volumeOfDirects)"
                         :options="{ separator: ',' }"
                       />
-                      TRX
+                      MTR
                     </td>
                     <!-- {{ player.volumeOfDirects }} -->
                   </tr>
@@ -261,28 +261,28 @@ export default {
       planets: [
         {
           img: "mars",
-          investment: "20 TRX",
+          investment: "20 MTR",
           percent: "8.7",
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX",
+          withdrawal: "0 MTR",
           lastDate: "02/12/2020",
           planetClass: "",
         },
         {
           img: "earth",
-          investment: "20 TRX",
+          investment: "20 MTR",
           percent: "7.7",
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX",
+          withdrawal: "0 MTR",
           lastDate: "02/12/2020",
           planetClass: "ovaled",
         },
         {
           img: "pluton",
-          investment: "20 TRX",
+          investment: "20 MTR",
           percent: "7.7",
           firstDate: "28/10/2020",
-          withdrawal: "0 TRX",
+          withdrawal: "0 MTR",
           lastDate: "02/12/2020",
           planetClass: "",
         },
