@@ -67,12 +67,12 @@ header .navbar {
     transition: 0.5s;
     background-image: url("~assets/images/stars.png");
     background-size: cover;
-    
     @include media-breakpoint-up(lg) {
       overflow: initial;
       flex-direction: row;
       position: static;
       background-image: none;
+      background: none;
     }
 
     &.show {

@@ -469,7 +469,7 @@ input {
   }
 
   .btn {
-    border: none;
+    border-radius: unset;
     @include media-breakpoint-up(lg) {
       padding-top: 0;
       padding-bottom: 0;
