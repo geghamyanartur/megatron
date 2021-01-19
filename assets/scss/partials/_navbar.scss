@@ -53,6 +53,7 @@ header .navbar {
   }
 
   &-collapse {
+    overflow-y: scroll;
     display: flex !important;
     flex-direction: column;
     justify-content: start !important;
