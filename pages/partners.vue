@@ -86,8 +86,8 @@
         </div>
         <div class="col-lg-6">
           <statistics icon="users" :title="$t('partners.title_team')">
-            <div class="table-responsive ">
-              <table class="table table-statistics text-align-center mb-0">
+            <div class="table-responsive">
+              <table class="table table-statistics text-align-center">
                 <thead>
                   <tr>
                     <th scope="col">{{ $t("partners.level") }}</th>

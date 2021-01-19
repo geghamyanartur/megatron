@@ -69,6 +69,9 @@ export default {
     level: "Level",
     count: "count",
     amount: "amount",
+    joined_at: "joined at",
+    last_withdrawals: 'last 20 withdrawals',
+    investments: "Investments",
   },
 
   dashboard: {
