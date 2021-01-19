@@ -18,7 +18,9 @@
                     <div
                       class="top-block-border second-footer text-gradient-warning w-100"
                     >
-                      {{ $t("header.time") }}
+                      <span class="time-item">{{ $t("header.time.hour") }}</span>
+                      <span class="time-item">{{ $t("header.time.min") }}</span>
+                      <span class="time-item">{{ $t("header.time.sec") }}</span>
                     </div>
                   </div>
                 </div>
@@ -30,7 +32,7 @@
                   </p>
                   <div class="top-block-border first p-0">
                     <div class="line"></div>
-                    <div class="top-block-border second-body py-0 d-flex">
+                    <div class="top-block-border second-body d-flex">
                       <div class="total-invest">
                         <i-count-up
                           :delay="3000"
@@ -78,7 +80,7 @@
                         :key="n"
                       >
                         <div class="w-100">
-                          <span v-if="address" class="text-gradient-warning-border">
+                          <span class="text-gradient-warning-border">
                             {{ address.slice(0, 6) }}....{{
                               address.slice(-4, address.length)
                             }}
@@ -230,6 +232,19 @@ export default {
   }
 
   &-border {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 115px;
+    max-width: 500px;
+    margin: auto;
+    &.second-body,
+    &.second-footer {
+      margin: 0;
+      height: auto;
+      max-width: initial;
+      width: 100%;
+    }
     & .total-invest {
       width: 235px;
       display: inline-block;

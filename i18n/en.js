@@ -15,7 +15,11 @@ export default {
     title_users: "Total users",
     title_until: "Until Reward Distribution",
     title_withdrawals: "Total WITHDRAWALS",
-    time: "Hours Mins Secs",
+    time: {
+      hour: "Hours",
+      min: "Mins",
+      sec: "Secs",
+    },
   },
 
   title: "investment packs",

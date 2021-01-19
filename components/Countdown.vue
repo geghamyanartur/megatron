@@ -1,9 +1,9 @@
 <template>
   <div class="d-flex justify-content-between align-items-center">
     <p class="time-item">{{ hours }}</p>
-    <p class="time-item">:</p>
+    <p class="time-item time-item-point">:</p>
     <p class="time-item">{{ minutes }}</p>
-    <p class="time-item">:</p>
+    <p class="time-item time-item-point">:</p>
     <p class="time-item">{{ seconds }}</p>
   </div>
 </template>
@@ -71,16 +71,3 @@ export default {
   },
 };
 </script>
-
-<style lang="scss" scoped>
-.time-item {
-  display: inline-block;
-  width: 45px;
-  text-align: center;
-  margin-bottom: 0;
-
-  @include media-breakpoint-up(lg) {
-    margin-bottom: -16px;
-  }
-}
-</style>

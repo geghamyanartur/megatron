@@ -4,7 +4,8 @@
       <div class="col-lg-11 p-0 m-auto">
         <div class="row">
           <div class="col-lg-6">
-            <statistics class="mr-lg-1"
+            <statistics
+              class="mr-lg-1"
               icon="messenger"
               :title="$t('dashboard.title_statistics')"
             >
@@ -38,7 +39,9 @@
                       <!-- {{ player.totalInvestment }}  -->
                     </tr>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.income") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.income") }}
+                      </td>
                       <td>
                         <span class="text-gradient-warning">
                           <i-count-up
@@ -76,12 +79,18 @@
               </div>
             </statistics>
 
-          <statistics class="mr-lg-1" icon="messenger" :title="$t('dashboard.title_reffer')">
+            <statistics
+              class="mr-lg-1"
+              icon="messenger"
+              :title="$t('dashboard.title_reffer')"
+            >
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
                   <tbody>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.reffer") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.reffer") }}
+                      </td>
                       <td>
                         <span class="text-gradient-warning-border">
                           {{ player.referrer.slice(0, 6) }}....{{
@@ -91,7 +100,9 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.direct") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.direct") }}
+                      </td>
                       <td>
                         <i-count-up
                           :delay="3000"
@@ -101,7 +112,9 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.total") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.total") }}
+                      </td>
                       <td>
                         <i-count-up
                           :delay="3000"
@@ -112,7 +125,9 @@
                       <!-- {{ player.totalTeamPartners }} -->
                     </tr>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.volume") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.volume") }}
+                      </td>
                       <td>
                         <i-count-up
                           :delay="3000"
@@ -127,8 +142,12 @@
                 </table>
               </div>
             </statistics>
-          
-            <statistics class="mr-lg-1" icon="users" :title="$t('partners.title_partners')">
+
+            <statistics
+              class="mr-lg-1"
+              icon="users"
+              :title="$t('partners.title_partners')"
+            >
               <div class="table-responsive">
                 <table class="table table-statistics p-2 mb-0">
                   <thead>
@@ -139,32 +158,30 @@
                       <th scope="col">{{ $t("partners.joined_at") }}</th>
                     </tr>
                   </thead>
-                  <tbody v-if="!isPartnersAre" class="text-center">
-                    <tr>
-                      <td colspan="4" class="text-center py-4">
-                        {{ $t("partners.text") }}
-                      </td>
-                    </tr>
-                  </tbody>
-                  <tbody v-else>
+                  <tbody v-if="isPartnersAre">
                     <tr>
                       <td>#1</td>
                       <td>
-                        <span class="text-uppercase text-gradient-warning-border">
+                        <span
+                          class="text-uppercase text-gradient-warning-border"
+                        >
                           {{ address.slice(0, 6) }}....{{
                             address.slice(-4, address.length)
                           }}
                         </span>
                       </td>
-                      <td class="text-uppercase font-weight-bold">
-                        1000 MTR
-                      </td>
+                      <td class="text-uppercase font-weight-bold">1000 MTR</td>
                       <td class="text-uppercase small">
                         <span class="pr-3"> 28/10/2020, 14:78 </span>
                       </td>
                     </tr>
                   </tbody>
                 </table>
+              </div>
+              <div v-if="!isPartnersAre" class="text-center">
+                <p class="text-center text-uppercase py-4">
+                  {{ $t("partners.text") }}
+                </p>
               </div>
             </statistics>
           </div>
@@ -187,15 +204,16 @@
                         />
                         mtr
                       </td>
-                      <td class="text-uppercase">
-                        29/10/2020, 14:78
-                      </td>
+                      <td class="text-uppercase">29/10/2020, 14:78</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </statistics>
-            <statistics class="ml-lg-1" :title="$t('partners.last_withdrawals')">
+            <statistics
+              class="ml-lg-1"
+              :title="$t('partners.last_withdrawals')"
+            >
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
                   <tbody>
@@ -213,9 +231,7 @@
                         />
                         mtr
                       </td>
-                      <td class="text-uppercase">
-                        29/10/2020, 14:78
-                      </td>
+                      <td class="text-uppercase">29/10/2020, 14:78</td>
                     </tr>
                   </tbody>
                 </table>

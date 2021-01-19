@@ -207,7 +207,7 @@
                 </table>
               </div>
               <div class="text-center my-5">
-                <button v-if="depositsWithPlans != 0" class="btn btn-danger-second px-5 py-2 rounded text-uppercase" @click="claim(index)">
+                <button v-if="depositsWithPlans != 0" class="btn btn-danger-second px-5 py-2 font-helvetica-book rounded text-uppercase" @click="claim(index)">
                   Claim income
                 </button>
                 <div v-else>

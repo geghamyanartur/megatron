@@ -51,7 +51,6 @@
                   :end-val="stats.totalUsers"
                   :options="{ separator: ',' }"
                 />
-                <!-- {{ stats.totalUsers.toLocaleString() }} -->
               </div>
             </div>
           </div>
@@ -70,10 +69,11 @@
                 <div
                   class="top-block-border second-footer text-gradient-warning"
                 >
-                  {{ $t("header.time") }}
+                  <span class="time-item">{{ $t("header.time.hour") }}</span>
+                  <span class="time-item">{{ $t("header.time.min") }}</span>
+                  <span class="time-item">{{ $t("header.time.sec") }}</span>
                 </div>
               </nuxt-link>
-              <!-- <div class="top-block-border second">Hours Mins Secs</div> -->
             </div>
             <div
               class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__fadeInUp"
