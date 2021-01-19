@@ -76,19 +76,19 @@
                       v-for="n in 3"
                       :key="n"
                     >
-                      <span v-if="address" class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
-                        }}
-                      </span>
-                      <span class="mx-4">
-                        <i-count-up
+                      <div class="w-30">
+                        <span v-if="address" class="text-gradient-warning-border">
+                          {{ address.slice(0, 6) }}....{{
+                            address.slice(-4, address.length)
+                          }}
+                        </span>
+                      </div>
+                        <i-count-up class="mx-3 w-30 text-center"
                           :delay="3000"
                           :end-val="n + 2"
                           :options="{ separator: ',' }"
                         />
-                      </span>
-                      <span class="text-nowrap">
+                      <span class="text-nowrap w-30 text-right">
                         <i-count-up
                           :delay="3000"
                           :end-val="1900"
@@ -107,26 +107,26 @@
                       v-for="n in 3"
                       :key="n"
                     >
-                      <span v-if="address" class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
-                        }}
-                      </span>
-                      <span class="mx-4">
-                        <i-count-up
+                      <div class="w-100">
+                        <span v-if="address" class="text-gradient-warning-border">
+                          {{ address.slice(0, 6) }}....{{
+                            address.slice(-4, address.length)
+                          }}
+                        </span>
+                      </div>
+                        <i-count-up class="mx-3 w-100 text-center"
                           :delay="3000"
                           :end-val="n + 2"
                           :options="{ separator: ',' }"
                         />
-                      </span>
-                      <span class="text-nowrap"
-                        ><i-count-up
+                      <span class="text-nowrap w-100 text-right">
+                        <i-count-up
                           :delay="3000"
                           :end-val="1900"
                           :options="{ separator: ',' }"
                         />
-                        MTR</span
-                      >
+                        MTR
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -175,9 +175,14 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-.w-lg-50 {
-  @include media-breakpoint-up(lg) {
-    width: 50%;
+.w {
+  &-lg-50 {
+    @include media-breakpoint-up(lg) {
+      width: 50%;
+    }
+  }
+  &-30 {
+    width: calc(100% / 3);
   }
 }
 .border {

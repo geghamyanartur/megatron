@@ -1,5 +1,5 @@
 <template>
-  <section class="main animate__animated animate__fadeInUp">
+  <section class="main mt-md-n4 animate__animated animate__fadeInUp">
     <div class="container">
       <div
         class="alert d-flex flex-row p-0"

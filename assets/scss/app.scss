@@ -481,6 +481,28 @@ input {
       box-shadow: none;
     }
   }
+
+  &-addres {
+    background-color: #232435 !important;
+    width: 300px;
+    padding: 26px 20px;
+    text-align: left !important;
+    left: -105px !important;
+    font-size: 15px;
+    border-radius: 15px;
+    top: 175%;
+    margin-top: 0;
+    &:before {
+      content: "";
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      border: 15px solid;
+      border-color: transparent transparent #232435 transparent;
+    }
+  }
 }
 
 .accordion {
