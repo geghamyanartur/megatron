@@ -30,7 +30,7 @@
             :title="$t('dashboard.title_statistics')"
           >
             <div class="table-responsive">
-              <table class="table table-statistics">
+              <table class="table table-statistics mb-0">
                 <tbody>
                   <tr>
                     <td class="text-uppercase">
@@ -88,7 +88,7 @@
         <div class="col-lg-6">
           <statistics icon="messenger" :title="$t('dashboard.title_reffer')">
             <div class="table-responsive">
-              <table class="table table-statistics">
+              <table class="table table-statistics mb-0">
                 <tbody>
                   <tr>
                     <td class="text-uppercase">{{ $t("dashboard.reffer") }}</td>
@@ -141,7 +141,7 @@
         <div class="col-12">
           <statistics icon="download" :title="$t('dashboard.title_investment')">
             <div class="table-responsive">
-              <table class="table table-statistics text-align-center">
+              <table class="table table-statistics text-align-center mb-0">
                 <thead>
                   <tr>
                     <th scope="col">{{ $t("dashboard.package") }}</th>
