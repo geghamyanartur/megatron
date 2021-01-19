@@ -203,7 +203,7 @@ export default {
   }
 }
 .planet-block-title {
-  font-size: 14px;
+  font-size: 20px;
 }
 .p-32 {
   padding: 11px 32px;
@@ -212,7 +212,12 @@ export default {
 .top-block {
   background-image: initial;
   min-height: auto;
+  margin-top: 0;
   margin-bottom: 0;
+  @include media-breakpoint-up(xxl) {
+    margin-top: 60px;
+  }
+
   &-content {
     &:first-child {
       @include media-breakpoint-up(lg) {
@@ -223,6 +228,7 @@ export default {
       }
     }
   }
+
   &-border {
     & .total-invest {
       width: 235px;

@@ -183,7 +183,7 @@
         transform: rotate(180deg);
       }
       &:before {
-        left: -68px;
+        left: -136px;
         width: 350px;
         height: 303px;
         background-image: radial-gradient(
@@ -197,10 +197,10 @@
           linear-gradient(to right, #adb6cc 50%, rgba(255, 255, 255, 0) -8%),
           linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
         background-position: bottom left, 100% calc(100% - 15px), right;
-        background-size: auto, 24px 1px, 1px 34px;
+        background-size: auto, 23px 1px, 1px 34px;
         background-repeat: no-repeat, repeat-x, repeat-y;
         @media (min-width: 992px) and (max-width: 1200px) {
-          left: -29px;
+          left: -85px;
           width: 298px;
         }
       }
@@ -236,7 +236,7 @@
     &.fourth {
       &:before {
         right: 102%;
-        width: 150px;
+        width: 182px;
         height: 128px;
         bottom: 20%;
         top: auto;
@@ -254,7 +254,7 @@
         background-size: auto, 25px 1px, 1px 24px;
         background-repeat: no-repeat, repeat-x, repeat-y;
         @media (min-width: 992px) and (max-width: 1200px) {
-          width: 102px;
+          width: 125px;
           height: 145px;
         }
       }
@@ -552,6 +552,7 @@
     }
   }
 }
+
 .input-group {
   @include media-breakpoint-down(md) {
     display: flex;
@@ -566,10 +567,14 @@
 }
 .dashboard-alert {
   &-text {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
     color: #959cb2;
-    padding: 25px 25px;
+    padding: 25px 15px;
+    @include media-breakpoint-up(sm) {
+      padding: 25px;
+      font-size: 14px;
+    }
   }
   &-button {
     padding: 25px 20px;

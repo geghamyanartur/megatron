@@ -9,16 +9,14 @@
               class="image-content-img"
             />
           </div>
-          <div
-            class="d-flex flex-md-row flex-column align-items-center border-left w-100"
-          >
+          <div class="d-flex flex-md-row align-items-center border-left w-100">
             <div class="d-flex dashboard-alert">
               <span class="dashboard-alert-text">
                 You have XXX MTR matching bonus
               </span>
             </div>
             <button
-              class="btn btn-danger-second btn-sm text-uppercase No shadow ml-md-auto mr-4 mb-4 mb-md-0"
+              class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
               @click="claim(index)"
             >
               Claim
@@ -59,10 +57,11 @@
                         />
                         MTR
                       </td>
-                      <!-- {{ player.totalInvestment }}  -->
                     </tr>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.income") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.income") }}
+                      </td>
                       <td>
                         <span class="text-gradient-warning">
                           <i-count-up
@@ -84,14 +83,12 @@
                           :end-val="Number(player.withdrawn)"
                           :options="{ separator: ',' }"
                         />
-                        <!-- {{ player.withdrawn }}  -->
                         MTR /
                         <i-count-up
                           :delay="3000"
                           :end-val="Number(player.incomeLimit.toFixed(2))"
                           :options="{ separator: ',' }"
                         />
-                        <!-- {{ player.incomeLimit.toFixed(2) }}  -->
                         MTR
                       </td>
                     </tr>
@@ -106,7 +103,9 @@
                 <table class="table table-statistics mb-0">
                   <tbody>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.reffer") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.reffer") }}
+                      </td>
                       <td>
                         <span class="text-gradient-warning-border">
                           {{ player.referrer.slice(0, 6) }}....{{
@@ -116,7 +115,9 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.direct") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.direct") }}
+                      </td>
                       <td>
                         <i-count-up
                           :delay="3000"
@@ -126,7 +127,9 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.total") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.total") }}
+                      </td>
                       <td>
                         <i-count-up
                           :delay="3000"
@@ -134,10 +137,11 @@
                           :options="{ separator: ',' }"
                         />
                       </td>
-                      <!-- {{ player.totalTeamPartners }} -->
                     </tr>
                     <tr>
-                      <td class="text-uppercase">{{ $t("dashboard.volume") }}</td>
+                      <td class="text-uppercase">
+                        {{ $t("dashboard.volume") }}
+                      </td>
                       <td>
                         <i-count-up
                           :delay="3000"
@@ -146,7 +150,6 @@
                         />
                         MTR
                       </td>
-                      <!-- {{ player.volumeOfDirects }} -->
                     </tr>
                   </tbody>
                 </table>
@@ -154,7 +157,10 @@
             </statistics>
           </div>
           <div class="col-12">
-            <statistics icon="download" :title="$t('dashboard.title_investment')">
+            <statistics
+              icon="download"
+              :title="$t('dashboard.title_investment')"
+            >
               <div class="table-responsive">
                 <table class="table table-statistics text-align-center mb-0">
                   <thead>
@@ -188,44 +194,33 @@
                       </td>
                       <td>{{ deposit.title }}</td>
                       <td>
-                        {{ deposit.roi }} % <br />( +{{ deposit.dailyIncome }} MTR
-                        )
+                        {{ deposit.roi }} % <br />( +{{ deposit.dailyIncome }}
+                        MTR)
                       </td>
                       <td class="text-uppercase">{{ deposit.amount }} MTR</td>
                       <td>
                         {{ deposit.firstDate }}
                       </td>
                       <td>{{ deposit.pendingIncome.toFixed(2) }} MTR</td>
-                      <td>
-                        <button
-                          class="btn btn-primary btn-sm"
-                          @click="claim(index)"
-                        >
-                        
-                          Claim
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                  <tbody v-else>
-                    <tr>
-                      <td colspan="8" class="text-center py-md-5 py-3">
-                        <p class="text-uppercase mb-sm-5">
-                          <small> YOU have no investments yet </small>
-                        </p>
-                        <nuxt-link to="/">
-
-                        <button
-                          class="btn btn-danger-second px-5 py-2 rounded text-uppercase font-helvetica-book"
-                      
-                        >
-                          Invest Now!
-                        </button>
-                        </nuxt-link>
-                      </td>
                     </tr>
                   </tbody>
                 </table>
+              </div>
+              <div class="text-center my-5">
+                <button v-if="depositsWithPlans != 0" class="btn btn-danger-second px-5 py-2 rounded text-uppercase" @click="claim(index)">
+                  Claim income
+                </button>
+                <div v-else>
+                  <h5 class="text-uppercase mb-5">
+                    <small> YOU have no investments yet </small>
+                  </h5>
+                  <nuxt-link
+                    to="/"
+                    class="btn btn-danger-second px-5 py-2 rounded text-uppercase font-helvetica-book"
+                  >
+                    Invest Now!
+                  </nuxt-link>
+                </div>
               </div>
             </statistics>
           </div>
@@ -277,7 +272,6 @@ export default {
         feeLimit: 4e8,
       });
     },
-  
   },
 
   data() {
@@ -294,5 +288,8 @@ export default {
     padding: 5px 22px;
     border-radius: 4px;
   }
+}
+.table td {
+  border-bottom: 1px solid $table-border-color !important;
 }
 </style>
