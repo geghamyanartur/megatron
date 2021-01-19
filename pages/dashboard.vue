@@ -1,26 +1,23 @@
 <template>
   <section class="main mt-md-n4 animate__animated animate__fadeInUp">
     <div class="container">
-      <div
-        class="alert d-flex flex-md-row flex-column justify-content-between p-0"
-        role="alert"
-      >
-        <div class="d-flex">
-          <div class="dashboard-alert-text">
-            <img
-              src="../assets/images/icon/info-circle.svg"
-              class="image-content-img"
-            />
-          </div>
-          <div class="d-flex align-items-center dashboard-alert border-left">
+      <div class="alert d-flex flex-row p-0" role="alert">
+        <div class="dashboard-alert-text d-flex align-items-center">
+          <img
+            src="../assets/images/icon/info-circle.svg"
+            class="image-content-img"
+          />
+        </div>
+        <div
+          class="d-flex flex-md-row flex-column align-items-center border-left w-100"
+        >
+          <div class="d-flex dashboard-alert">
             <span class="dashboard-alert-text"
               >You have XXX MTR matching bonus</span
             >
           </div>
-        </div>
-        <div class="d-flex justify-content-center dashboard-alert-button">
           <button
-            class="btn btn-danger-second btn-sm text-uppercase No shadow"
+            class="btn btn-danger-second btn-sm text-uppercase No shadow ml-md-auto mr-4 mb-4 mb-md-0"
             @click="claim(index)"
           >
             Claim
@@ -212,11 +209,11 @@
             </div>
             <div v-else class="text-center py-md-5 py-3">
               <p class="text-uppercase mb-sm-5">
-                <small>
-                  YOU have no investments yet
-                </small>
+                <small> YOU have no investments yet </small>
               </p>
-              <button class="btn btn-danger-second px-5 py-2 rounded text-uppercase font-helvetica-book">
+              <button
+                class="btn btn-danger-second px-5 py-2 rounded text-uppercase font-helvetica-book"
+              >
                 Invest Now!
               </button>
             </div>
