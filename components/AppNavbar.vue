@@ -84,7 +84,7 @@
                 </div>
                 <div class="mb-3">
                   <img
-                    src="~/assets/images/icon/ticket.svg"
+                    src="~/assets/images/icon/messenger.svg"
                     class="ml-1 mr-2"
                   />
                   <nuxt-link
@@ -97,11 +97,11 @@
                 </div>
                 <div>
                   <img
-                    src="~/assets/images/icon/messenger.svg"
+                    src="~/assets/images/icon/ticket.svg"
                     class="ml-1 mr-2"
                   />
                   <nuxt-link
-                    to="/withdrawal" 
+                    to="/withdrawals" 
                     class="text-gradient-secondary pb-1"
                     @click.native="handleNavBar"
                   >
