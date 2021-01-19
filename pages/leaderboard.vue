@@ -71,62 +71,66 @@
                 <div class="w-lg-50 border border-left-lg-0">
                   <h5 class="title m-0 p-3">Top Sponsors</h5>
                   <div class="table-responsive">
-                    <div
-                      class="d-flex align-items-center justify-content-between p-32 border-top"
-                      v-for="n in 3"
-                      :key="n"
-                    >
-                      <span v-if="address" class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
-                        }}
-                      </span>
-                      <span class="mx-4">
-                        <i-count-up
-                          :delay="3000"
-                          :end-val="n + 2"
-                          :options="{ separator: ',' }"
-                        />
-                      </span>
-                      <span class="text-nowrap">
-                        <i-count-up
-                          :delay="3000"
-                          :end-val="1900"
-                          :options="{ separator: ',' }"
-                        />
-                        MTR
-                      </span>
+                    <div>
+                      <div
+                        class="d-flex align-items-center justify-content-between p-32 border-top"
+                        v-for="n in 3"
+                        :key="n"
+                      >
+                        <div class="w-100">
+                          <span v-if="address" class="text-gradient-warning-border">
+                            {{ address.slice(0, 6) }}....{{
+                              address.slice(-4, address.length)
+                            }}
+                          </span>
+                        </div>
+                          <i-count-up class="mx-3 w-100 text-center"
+                            :delay="3000"
+                            :end-val="n + 2"
+                            :options="{ separator: ',' }"
+                          />
+                        <span class="text-nowrap w-100 text-right">
+                          <i-count-up
+                            :delay="3000"
+                            :end-val="1900"
+                            :options="{ separator: ',' }"
+                          />
+                          MTR
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
                 <div class="w-lg-50 border border-left-lg-0">
                   <h5 class="title m-0 p-3">top investors</h5>
                   <div class="table-responsive">
-                    <div
-                      class="d-flex align-items-center justify-content-between p-32 border-top"
-                      v-for="n in 3"
-                      :key="n"
-                    >
-                      <span v-if="address" class="text-gradient-warning-border">
-                        {{ address.slice(0, 6) }}....{{
-                          address.slice(-4, address.length)
-                        }}
-                      </span>
-                      <span class="mx-4">
-                        <i-count-up
-                          :delay="3000"
-                          :end-val="n + 2"
-                          :options="{ separator: ',' }"
-                        />
-                      </span>
-                      <span class="text-nowrap"
-                        ><i-count-up
-                          :delay="3000"
-                          :end-val="1900"
-                          :options="{ separator: ',' }"
-                        />
-                        MTR</span
+                    <div>
+                      <div
+                        class="d-flex align-items-center justify-content-between p-32 border-top"
+                        v-for="n in 3"
+                        :key="n"
                       >
+                        <div class="w-100">
+                          <span v-if="address" class="text-gradient-warning-border">
+                            {{ address.slice(0, 6) }}....{{
+                              address.slice(-4, address.length)
+                            }}
+                          </span>
+                        </div>
+                          <i-count-up class="mx-3 w-100 text-center"
+                            :delay="3000"
+                            :end-val="n + 2"
+                            :options="{ separator: ',' }"
+                          />
+                        <span class="text-nowrap w-100 text-right">
+                          <i-count-up
+                            :delay="3000"
+                            :end-val="1900"
+                            :options="{ separator: ',' }"
+                          />
+                          MTR
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -175,9 +179,14 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-.w-lg-50 {
-  @include media-breakpoint-up(lg) {
-    width: 50%;
+.w {
+  &-lg-50 {
+    @include media-breakpoint-up(lg) {
+      width: 50%;
+    }
+  }
+  &-30 {
+    width: calc(100% / 3);
   }
 }
 .border {
