@@ -183,7 +183,7 @@
         transform: rotate(180deg);
       }
       &:before {
-        left: -147px;
+        left: -68px;
         width: 350px;
         height: 303px;
         background-image: radial-gradient(
@@ -200,8 +200,8 @@
         background-size: auto, 24px 1px, 1px 34px;
         background-repeat: no-repeat, repeat-x, repeat-y;
         @media (min-width: 992px) and (max-width: 1200px) {
-          left: -96px;
-          width: 288px;
+          left: -29px;
+          width: 298px;
         }
       }
     }
@@ -236,7 +236,7 @@
     &.fourth {
       &:before {
         right: 102%;
-        width: 192px;
+        width: 150px;
         height: 128px;
         bottom: 20%;
         top: auto;
@@ -254,7 +254,7 @@
         background-size: auto, 25px 1px, 1px 24px;
         background-repeat: no-repeat, repeat-x, repeat-y;
         @media (min-width: 992px) and (max-width: 1200px) {
-          width: 144px;
+          width: 102px;
           height: 145px;
         }
       }
