@@ -74,27 +74,11 @@ body {
     }
   }
 }
-// .navbar {
-//   &-nav {
-//     margin: 63px auto;
-//     @media (min-width: 992px) {
-//       margin: auto;
-//     }
-//   }
-//   &-text {
-//     margin: 20px;
-//     font-size: 18px;
-//     @media (min-width: 992px) {
-//       margin: auto;
-//       font-size: 16px;
-//     }
-//   }
-// }
+
 .card {
   background: #060718;
   color: #9ba9ba;
   border: 0;
-  border-radius: 10px;
   &-header {
     font-size: 18px;
     font-weight: 600;
@@ -325,7 +309,8 @@ input {
       background: linear-gradient(136.67deg, #da3239 8.34%, #ed7810 95.26%);
     }
     &-border {
-      border-bottom: 1px solid $orange;
+      border-radius: 0 !important;
+      border-bottom: 1px solid $orange !important;
       text-decoration: none !important;
     }
   }

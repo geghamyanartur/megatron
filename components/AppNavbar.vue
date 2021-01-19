@@ -82,9 +82,9 @@
                     Dashboard
                   </nuxt-link>
                 </div>
-                <div>
+                <div class="mb-3">
                   <img
-                    src="~/assets/images/icon/messenger.svg"
+                    src="~/assets/images/icon/ticket.svg"
                     class="ml-1 mr-2"
                   />
                   <nuxt-link
@@ -93,6 +93,19 @@
                     @click.native="handleNavBar"
                   >
                     Partner Statistics
+                  </nuxt-link>
+                </div>
+                <div>
+                  <img
+                    src="~/assets/images/icon/messenger.svg"
+                    class="ml-1 mr-2"
+                  />
+                  <nuxt-link
+                    to="/withdrawal" 
+                    class="text-gradient-secondary pb-1"
+                    @click.native="handleNavBar"
+                  >
+                    Withdraw
                   </nuxt-link>
                 </div>
               </div>
