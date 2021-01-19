@@ -117,7 +117,7 @@
                 class="btn text-primary dropdown-toggle text-uppercase ml-lg-4"
                 type="button"
                 data-toggle="dropdown"
-                @click.prevent="isDropdownActive = !isDropdownActive, isAddresActive = false"
+                @click="isDropdownActive = !isDropdownActive, isAddresActive = false"
               >
                 {{ $i18n.locale }}
               </button>

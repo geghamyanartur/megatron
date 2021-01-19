@@ -69,7 +69,7 @@ header .navbar {
     background-size: cover;
     
     @include media-breakpoint-up(lg) {
-      overflow: hidden;
+      overflow: initial;
       flex-direction: row;
       position: static;
       background-image: none;
