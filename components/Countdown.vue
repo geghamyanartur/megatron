@@ -1,7 +1,5 @@
 <template>
   <div class="d-flex justify-content-between align-items-center">
-    <p v-if="days" class="time-item">{{ days }}</p>
-    <p v-if="days" class="time-item">:</p>
     <p class="time-item">{{ hours }}</p>
     <p class="time-item">:</p>
     <p class="time-item">{{ minutes }}</p>

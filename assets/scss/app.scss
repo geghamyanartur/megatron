@@ -467,10 +467,10 @@ input {
     }
   }
 
-  &-addres {
+  &-address {
     background-color: #232435 !important;
     width: 300px;
-    padding: 26px 20px;
+    padding: 26px 30px;
     text-align: left !important;
     left: -100px !important;
     font-size: 15px;
@@ -486,6 +486,10 @@ input {
       z-index: 1;
       border: 15px solid;
       border-color: transparent transparent #232435 transparent;
+    }
+    &-icon {
+      width: 18px;
+      height: 18px;
     }
   }
 }

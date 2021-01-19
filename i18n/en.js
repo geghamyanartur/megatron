@@ -44,7 +44,7 @@ export default {
       referal_rewards: "Referral rewards:",
       withdrawable: "Total Withdrawable:",
       referral_included: "Referral rewards included",
-      transaction: "You should have ~10 TRX for the transaction fee",
+      transaction: "You should have ~10 MTR for the transaction fee",
       claim_all: "Claim All",
 
       ref_program: "referral program",
