@@ -2,20 +2,22 @@
   <section class="main mt-md-n4 animate__animated animate__fadeInUp">
     <div class="container">
       <div class="alert d-flex flex-row p-0" role="alert">
-        <div class="dashboard-alert-text">
+        <div class="dashboard-alert-text d-flex align-items-center">
           <img
             src="../assets/images/icon/info-circle.svg"
             class="image-content-img"
           />
         </div>
-        <div class="d-flex align-items-center dashboard-alert border-left">
-          <span class="dashboard-alert-text"
-            >You have XXX MTR matching bonus</span
-          >
-        </div>
-        <div class="ml-auto mr-2 dashboard-alert-button">
+        <div
+          class="d-flex flex-md-row flex-column align-items-center border-left w-100"
+        >
+          <div class="d-flex dashboard-alert">
+            <span class="dashboard-alert-text"
+              >You have XXX MTR matching bonus</span
+            >
+          </div>
           <button
-            class="btn btn-danger-second btn-sm rounded text-uppercase"
+            class="btn btn-danger-second btn-sm text-uppercase No shadow ml-md-auto mr-4 mb-4 mb-md-0"
             @click="claim(index)"
           >
             Claim
@@ -277,3 +279,12 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.btn {
+  &-sm {
+    padding: 5px 22px;
+    border-radius: 4px;
+  }
+}
+</style>
