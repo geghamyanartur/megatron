@@ -408,6 +408,7 @@ export default {
           element.scrollIntoView(true);
         }, 1000);
       }
+      else (location.hash == "investPacks")
     },
   },
 };

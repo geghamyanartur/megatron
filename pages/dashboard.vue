@@ -200,7 +200,6 @@
                         class="btn btn-primary btn-sm"
                         @click="claim(index)"
                       >
-                      
                         Claim
                       </button>
                     </td>
@@ -212,14 +211,11 @@
                       <p class="text-uppercase mb-sm-5">
                         <small> YOU have no investments yet </small>
                       </p>
-                      <nuxt-link to="/">
-
-                      <button
+                      <nuxt-link
                         class="btn btn-danger-second px-5 py-2 rounded text-uppercase font-helvetica-book"
-                     
+                        :to="{ path: '/', hash: 'investPacks' }"
                       >
                         Invest Now!
-                      </button>
                       </nuxt-link>
                     </td>
                   </tr>
@@ -262,6 +258,7 @@ export default {
       });
     },
   },
+
   methods: {
     ...mapActions({
       loadStats: "stats/load",
@@ -275,7 +272,6 @@ export default {
         feeLimit: 4e8,
       });
     },
-  
   },
 
   data() {
