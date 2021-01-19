@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <!-- <app-navbar /> -->
+    <app-navbar />
     <nuxt />
     <!-- <app-footer /> -->
 
@@ -12,13 +12,13 @@
 
 <script>
 import { mapGetters, mapActions } from "vuex";
-// import AppNavbar from "~/components/AppNavbar";
+import AppNavbar from "~/components/AppNavbar";
 // import AppFooter from "~/components/AppFooter";
 // import UnlockWallet from "~/components/UnlockWallet";
 
 export default {
   components: {
-    // AppNavbar,
+    AppNavbar,
     // AppFooter,
     // UnlockWallet,
   },
