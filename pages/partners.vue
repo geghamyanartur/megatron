@@ -1,127 +1,129 @@
 <template>
   <section class="main animate__animated animate__fadeInUp">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-6">
-          <statistics icon="add-user" :title="$t('partners.title_ref')">
-            <div class="text-center p-4 small">
-              <u v-if="player">
-                <i-count-up
-                  :delay="3000"
-                  :end-val="Number(player.referrer)"
-                  :options="{ separator: ',' }"
-                />
-                <!-- {{ player.referrer }} -->
-              </u>
-              <button
-                v-else
-                class="btn btn-danger-second px-4 py-2 rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
-                type="button"
-                @click="$nuxt.$emit('openPopup')"
-              >
-                {{ $t("unlock_wallet") }}
-              </button>
-            </div>
-          </statistics>
-
-          <statistics
-            v-if="address"
-            icon="ticket"
-            :title="$t('partners.title_link')"
-          >
-            <input
-              class="tron-link position-absolute"
-              style="opacity: 0"
-              type="text"
-              :value="refLink"
-            />
-            <div class="d-xl-flex text-center align-items-center p-4">
-              <p class="mb-xl-0 pr-2 small">
-                <u ref="refId">
-                  {{ refLink }}
+      <div class="col-lg-11 p-0 m-auto">
+        <div class="row">
+          <div class="col-lg-6">
+            <statistics icon="add-user" :title="$t('partners.title_ref')">
+              <div class="text-center p-4 small">
+                <u v-if="player">
+                  <i-count-up
+                    :delay="3000"
+                    :end-val="Number(player.referrer)"
+                    :options="{ separator: ',' }"
+                  />
+                  <!-- {{ player.referrer }} -->
                 </u>
-              </p>
-              <div class="tooltip-container ml-auto">
                 <button
-                  class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
-                  @click="copyLink"
+                  v-else
+                  class="btn btn-danger-second px-4 py-2 rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
+                  type="button"
+                  @click="$nuxt.$emit('openPopup')"
                 >
-                  <span class="btn-outline-danger-text px-4 py-1 ">
+                  {{ $t("unlock_wallet") }}
+                </button>
+              </div>
+            </statistics>
+
+            <statistics
+              v-if="address"
+              icon="ticket"
+              :title="$t('partners.title_link')"
+            >
+              <input
+                class="tron-link position-absolute"
+                style="opacity: 0"
+                type="text"
+                :value="refLink"
+              />
+              <div class="d-xl-flex text-center align-items-center p-4">
+                <p class="mb-xl-0 pr-2 small">
+                  <u ref="refId">
+                    {{ refLink }}
+                  </u>
+                </p>
+                <div class="tooltip-container ml-auto">
+                  <button
+                    class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
+                    @click="copyLink"
+                  >
+                    <span class="btn-outline-danger-text px-4 py-1 ">
+                      {{ $t("partners.copy") }}
+                    </span>
+                  </button>
+                  <span class="tooltip tron-tooltip" v-html="tooltipText">
                     {{ $t("partners.copy") }}
                   </span>
-                </button>
-                <span class="tooltip tron-tooltip" v-html="tooltipText">
-                  {{ $t("partners.copy") }}
-                </span>
+                </div>
               </div>
-            </div>
-          </statistics>
-          <statistics icon="users" :title="$t('partners.title_partners')">
-            <div class="table-responsive">
-              <table class="table p-2">
-                <tbody v-if="!isPartnersAre" class="text-center">
-                  <p class="mb-0 mt-3">{{ $t("partners.text") }}</p>
-                </tbody>
-                <tbody v-else>
-                  <tr>
-                    <td>
-                      <span class="pl-3"> #1 </span>
-                    </td>
-                    <td>
-                      <span class="text-uppercase text-gradient-warning-border">
-                        {{ $t("partners.address") }}
-                      </span>
-                    </td>
-                    <td class="text-uppercase font-weight-bold">
-                      {{ $t("partners.invested") }}
-                    </td>
-                    <td class="text-uppercase small">
-                      <span class="pr-3"> 28/10/2020, 14:78 </span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </statistics>
-        </div>
-        <div class="col-lg-6">
-          <statistics icon="users" :title="$t('partners.title_team')">
-            <div class="table-responsive">
-              <table class="table table-statistics text-align-center mb-0">
-                <thead>
-                  <tr>
-                    <th scope="col">{{ $t("partners.level") }}</th>
-                    <th scope="col">{{ $t("partners.count") }}</th>
-                    <th scope="col">{{ $t("partners.amount") }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr
-                    v-for="(n, index) in 30"
-                    :key="index"
-                    class="text-align-center"
-                  >
-                    <td class="font-weight-bold text-center">#{{ n }}</td>
-                    <td class="text-uppercase font-weight-bold text-center">
-                      <i-count-up
-                        :delay="3000"
-                        :end-val="0"
-                        :options="{ separator: ',' }"
-                      />
-                    </td>
-                    <td class="text-uppercase text-center">
-                      <i-count-up
-                        :delay="3000"
-                        :end-val="0"
-                        :options="{ separator: ',' }"
-                      />
-                      mtr
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </statistics>
+            </statistics>
+            <statistics icon="users" :title="$t('partners.title_partners')">
+              <div class="table-responsive">
+                <table class="table p-2">
+                  <tbody v-if="!isPartnersAre" class="text-center">
+                    <p class="mb-0 mt-3 text-uppercase">{{ $t("partners.text") }}</p>
+                  </tbody>
+                  <tbody v-else>
+                    <tr>
+                      <td>
+                        <span class="pl-3"> #1 </span>
+                      </td>
+                      <td>
+                        <span class="text-uppercase text-gradient-warning-border">
+                          {{ $t("partners.address") }}
+                        </span>
+                      </td>
+                      <td class="text-uppercase font-weight-bold">
+                        {{ $t("partners.invested") }}
+                      </td>
+                      <td class="text-uppercase small">
+                        <span class="pr-3"> 28/10/2020, 14:78 </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </statistics>
+          </div>
+          <div class="col-lg-6">
+            <statistics icon="users" :title="$t('partners.title_team')">
+              <div class="table-responsive">
+                <table class="table table-statistics text-align-center mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">{{ $t("partners.level") }}</th>
+                      <th scope="col">{{ $t("partners.count") }}</th>
+                      <th scope="col">{{ $t("partners.amount") }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      v-for="(n, index) in 30"
+                      :key="index"
+                      class="text-align-center"
+                    >
+                      <td class="font-weight-bold text-center">#{{ n }}</td>
+                      <td class="text-uppercase font-weight-bold text-center">
+                        <i-count-up
+                          :delay="3000"
+                          :end-val="0"
+                          :options="{ separator: ',' }"
+                        />
+                      </td>
+                      <td class="text-uppercase text-center">
+                        <i-count-up
+                          :delay="3000"
+                          :end-val="0"
+                          :options="{ separator: ',' }"
+                        />
+                        mtr
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </statistics>
+          </div>
         </div>
       </div>
     </div>

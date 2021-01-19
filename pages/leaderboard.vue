@@ -3,7 +3,7 @@
     <section class="top-block-section">
       <div class="container">
         <div class="row">
-          <div class="col-12">
+          <div class="col-lg-11 m-auto">
             <div class="top-block justify-content-center">
               <div class="top-block-content">
                 <div class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2">
