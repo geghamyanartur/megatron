@@ -2,25 +2,25 @@
   <div id="app">
     <app-navbar />
     <nuxt />
-    <!-- <app-footer /> -->
+    <app-footer />
 
-    <!-- <unlock-wallet v-model="isPopupOpen" :open="openPopup" />
+    <unlock-wallet v-model="isPopupOpen" :open="openPopup" />
 
-    <waiting-popup v-model="isWaiting" :open="openWaitingPopup" /> -->
+    <waiting-popup v-model="isWaiting" :open="openWaitingPopup" />
   </div>
 </template>
 
 <script>
 import { mapGetters, mapActions } from "vuex";
 import AppNavbar from "~/components/AppNavbar";
-// import AppFooter from "~/components/AppFooter";
-// import UnlockWallet from "~/components/UnlockWallet";
+import AppFooter from "~/components/AppFooter";
+import UnlockWallet from "~/components/UnlockWallet";
 
 export default {
   components: {
     AppNavbar,
-    // AppFooter,
-    // UnlockWallet,
+    AppFooter,
+    UnlockWallet,
   },
 
   data() {
