@@ -152,7 +152,7 @@
         </div>
         <div class="col-12">
           <statistics icon="download" :title="$t('dashboard.title_investment')">
-            <div class="table-responsive">
+            <div v-if="depositsWithPlans" class="table-responsive">
               <table class="table table-statistics text-align-center mb-0">
                 <thead>
                   <tr>
@@ -204,6 +204,16 @@
                   </tr>
                 </tbody>
               </table>
+            </div>
+            <div v-else class="text-center py-md-5 py-3">
+              <p class="text-uppercase mb-sm-5">
+                <small>
+                  YOU have no investments yet
+                </small>
+              </p>
+              <button class="btn btn-danger-second px-5 py-2 rounded text-uppercase font-helvetica-book">
+                Invest Now!
+              </button>
             </div>
           </statistics>
         </div>
