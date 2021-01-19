@@ -1,23 +1,23 @@
 <template>
   <section class="main animate__animated animate__fadeInUp">
     <div class="container">
-      <div
-        class="alert d-flex flex-row p-0"
-        role="alert"
-      >
-          <div class="dashboard-alert-text">
-            <img
-              src="../assets/images/icon/info-circle.svg"
-              class="image-content-img"
-            />
-          </div>
+      <div class="alert d-flex flex-row p-0" role="alert">
+        <div class="dashboard-alert-text">
+          <img
+            src="../assets/images/icon/info-circle.svg"
+            class="image-content-img"
+          />
+        </div>
         <div class="d-flex align-items-center dashboard-alert border-left">
-            <span class="dashboard-alert-text"
-              >You have XXX MTR matching bonus</span
-            >
+          <span class="dashboard-alert-text"
+            >You have XXX MTR matching bonus</span
+          >
         </div>
         <div class="ml-auto mr-2 dashboard-alert-button">
-          <button class="btn btn-danger-second btn-sm rounded text-uppercase" @click="claim(index)">
+          <button
+            class="btn btn-danger-second btn-sm rounded text-uppercase"
+            @click="claim(index)"
+          >
             Claim
           </button>
         </div>
@@ -76,8 +76,20 @@
                       {{ $t("dashboard.withdrawn") }}
                     </td>
                     <td>
-                      {{ player.withdrawn }} TRX /
-                      {{ player.incomeLimit.toFixed(2) }} TRX
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="Number(player.withdrawn)"
+                        :options="{ separator: ',' }"
+                      />
+                      <!-- {{ player.withdrawn }}  -->
+                      TRX /
+                      <i-count-up
+                        :delay="3000"
+                        :end-val="Number(player.incomeLimit.toFixed(2))"
+                        :options="{ separator: ',' }"
+                      />
+                      <!-- {{ player.incomeLimit.toFixed(2) }}  -->
+                      TRX
                     </td>
                   </tr>
                 </tbody>
@@ -149,7 +161,9 @@
                     <th scope="col">{{ $t("dashboard.investment") }}</th>
                     <th scope="col">{{ $t("dashboard.last") }}</th>
                     <th scope="col">{{ $t("dashboard.withdrawn") }}</th>
-                    <th scope="col" class="text-left" colspan="2">{{ $t("dashboard.date") }}</th>
+                    <th scope="col" class="text-left" colspan="2">
+                      {{ $t("dashboard.date") }}
+                    </th>
                     <th style="width: 25px"></th>
                   </tr>
                 </thead>
