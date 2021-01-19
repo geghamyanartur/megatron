@@ -67,13 +67,13 @@
 
 
               <div
-                class="dropdown-menu shadow dropdown-addres cut"
+                class="dropdown-menu shadow dropdown-address"
                 :class="{ show: isAddresActive }"
               >
                 <div class="mb-3">
                   <img
                     src="~/assets/images/icon/layout-module.svg"
-                    class="ml-1 mr-3"
+                    class="dropdown-address-icon mr-3"
                   />
                   <nuxt-link
                     to="/dashboard"
@@ -86,7 +86,7 @@
                 <div class="mb-3">
                   <img
                     src="~/assets/images/icon/messenger.svg"
-                    class="ml-1 mr-2"
+                    class="dropdown-address-icon mr-3"
                   />
                   <nuxt-link
                     to="/partners" 
@@ -99,7 +99,7 @@
                 <div>
                   <img
                     src="~/assets/images/icon/ticket.svg"
-                    class="ml-1 mr-2"
+                    class="dropdown-address-icon mr-3"
                   />
                   <nuxt-link
                     to="/withdrawals" 
