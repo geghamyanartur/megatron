@@ -160,7 +160,7 @@
                     <th scope="col">%</th>
                     <th scope="col">{{ $t("dashboard.investment") }}</th>
                     <th scope="col">{{ $t("dashboard.last") }}</th>
-                    <th scope="col">{{ $t("dashboard.withdrawn") }}</th>
+                    <th scope="col">{{ $t("dashboard.withdrawal") }}</th>
                     <th scope="col" class="text-left" colspan="2">
                       {{ $t("dashboard.date") }}
                     </th>
