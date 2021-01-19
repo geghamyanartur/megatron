@@ -1,5 +1,5 @@
 <template>
-  <header id="header">
+  <header>
     <div class="navbar navbar-expand-lg">
       <div class="container mb-3">
         <nuxt-link
@@ -52,21 +52,19 @@
           <div
             class="animate__animated animate__fadeInRight btn-unlock-link order-2 order-lg-1"
           >
-            <div v-if="address" class="dropdown">
-
-              <button              
-                class="text-gradient-warning-border mb-0 btn p-0 border-0"
-                @click="isAddresActive = !isAddresActive, isDropdownActive = false"
-              >
-                <small>
-                  {{ address.slice(0, 6) }}....{{
-                    address.slice(-4, address.length)
-                  }}
-                </small>
-              </button>
+            <nuxt-link
+              v-if="address"
+              to="/dashboard"
+              class="text-gradient-warning-border mb-0"
+            >
+              <small @click.prevent="isAddresActive = !isAddresActive">
+                {{ address.slice(0, 6) }}....{{
+                  address.slice(-4, address.length)
+                }}
+              </small>
 
               <div
-                class="dropdown-menu shadow dropdown-addres cut"
+                class="dropdown-menu shadow-primary dropdown-addres cut"
                 :class="{ show: isAddresActive }"
               >
                 <div class="mb-3">
@@ -77,7 +75,6 @@
                   <nuxt-link
                     to="/dashboard"
                     class="text-gradient-secondary pb-1"
-                    @click.native="handleNavBar"
                   >
                     Dashboard
                   </nuxt-link>
@@ -87,16 +84,12 @@
                     src="~/assets/images/icon/messenger.svg"
                     class="ml-1 mr-2"
                   />
-                  <nuxt-link
-                    to="/partners" 
-                    class="text-gradient-secondary pb-1"
-                    @click.native="handleNavBar"
-                  >
+                  <nuxt-link to="/" class="text-gradient-secondary pb-1">
                     Partner Statistics
                   </nuxt-link>
                 </div>
               </div>
-            </div>
+            </nuxt-link>
 
             <button
               v-else
@@ -109,7 +102,7 @@
           </div>
 
           <div
-            class="order-lg-2 order-1 animate__animated animate__fadeInRight"
+            class="d-flex justify-content-center order-lg-2 order-1 animate__animated animate__fadeInRight"
           >
             <div class="dropdown">
               <button
@@ -117,7 +110,9 @@
                 class="btn text-primary dropdown-toggle text-uppercase ml-lg-4"
                 type="button"
                 data-toggle="dropdown"
-                @click="isDropdownActive = !isDropdownActive, isAddresActive = false"
+                aria-haspopup="true"
+                aria-expanded="false"
+                @click.prevent="isDropdownActive = !isDropdownActive"
               >
                 {{ $i18n.locale }}
               </button>
@@ -190,9 +185,6 @@ export default {
     },
     handleNavBar(e) {
       this.isNavbarOpen = !this.isNavbarOpen;
-      this.isAddresActive = false;
-      this.isDropdownActive = false;
-
       if (e.target.hash) {
         let element = document.getElementById("faq");
         if (element) {
@@ -202,11 +194,7 @@ export default {
       if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
-        setTimeout(() => {
-          document.getElementById('header').classList.add('fixed-top')
-        }, 500);
       } else {
-        document.getElementById('header').classList.remove('fixed-top')
         document.getElementById("__nuxt").style.overflow = "auto";
         document.getElementById("__nuxt").style.touchAction = "auto";
       }
