@@ -215,7 +215,7 @@
                     <small> YOU have no investments yet </small>
                   </h5>
                   <nuxt-link
-                    to="/"
+                    :to="{ path: '/', hash: 'investPacks' }"
                     class="btn btn-danger-second px-5 py-2 rounded text-uppercase font-helvetica-book"
                   >
                     Invest Now!
@@ -259,6 +259,7 @@ export default {
       });
     },
   },
+
   methods: {
     ...mapActions({
       loadStats: "stats/load",

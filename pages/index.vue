@@ -409,6 +409,11 @@ export default {
         setTimeout(function () {
           element.scrollIntoView(true);
         }, 1000);
+      } else if (location.hash == "#investPacks") {
+        let element = document.getElementById("investPacks");
+        setTimeout(function () {
+          element.scrollIntoView(true);
+        }, 1000);
       }
     },
   },
