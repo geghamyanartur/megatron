@@ -17,7 +17,7 @@ export const actions = {
         from: 'TVjdfD5dNTW4aGpabTWtfqHwVsN6rz4ciN',
       }).then((r) => ({
         totalInvestment: Number(this.$tronWeb().fromSun(r.totalInvested)),
-        totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdraw)),
+        totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdrawn)),
         totalUsers: r.totalUsers.toNumber(),
         secsUntilRewards: Math.floor(r.secUntilRoundEnd.toNumber() - (Date.now() / 1000)),
       }));

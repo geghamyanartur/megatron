@@ -188,7 +188,7 @@ export default {
     }),
     rewardByPlace(i) {
       const percent = [50, 30, 20][i];
-      return ((this.stats.dailyPool / 5) * percent) / 100;
+      return ((this.stats.dailyPool / 5) * percent) / 100 / 10;
     },
   },
 };
