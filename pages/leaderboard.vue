@@ -61,7 +61,7 @@
             <div
               v-for="(planet, index) of planets"
               :key="index"
-              class="mb-5 bg-dark table"
+              class="mb-5 bg-dark"
             >
               <div class="d-lg-flex">
                 <div
@@ -78,67 +78,68 @@
                   <p class="planet-block-title">{{ planet.title }}</p>
                 </div>
                 <div class="w-lg-50 border border-left-lg-0">
-                  <h5 class="title m-0 p-3">Top Sponsors</h5>
+                  <h5 class="title m-0 p-3 border-bottom">Top Sponsors</h5>
                   <div class="table-responsive">
-                    <div>
-                      <div
-                        class="d-flex align-items-center justify-content-between p-32 border-top"
+                    <table class="table table-statistics mb-0">
+                      <tr
                         v-for="l in topSponsors[index]"
                         :key="l.id"
                       >
-                        <div class="w-100">
+                        <td class="font-weight-normal">
                           <span class="text-gradient-warning-border">
                             {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
                           </span>
-                        </div>
-                        <i-count-up
-                          class="mx-3 w-100 text-center"
-                          :delay="1000"
-                          :end-val="l.amt"
-                          :options="{ separator: ',' }"
-                        />
-                        <span class="text-nowrap w-100 text-right">
+                        </td>
+                        <td class="text-right">
+                          <i-count-up
+                            :delay="1000"
+                            :end-val="l.amt"
+                            :options="{ separator: ',' }"
+                          />
+                        </td>
+                        <td class="text-nowrap text-right">
                           <i-count-up
                             :delay="1000"
                             :end-val="rewardByPlace(l.id)"
                             :options="{ separator: ',' }"
                           />
                           MTR
-                        </span>
-                      </div>
-                    </div>
+                        </td>
+                      </tr>
+                    </table>
                   </div>
                 </div>
                 <div class="w-lg-50 border border-left-lg-0">
-                  <h5 class="title m-0 p-3">top investors</h5>
+                  <h5 class="title m-0 p-3 border-bottom">top investors</h5>
                   <div class="table-responsive">
-                    <div>
-                      <div
-                        class="d-flex align-items-center justify-content-between p-32 border-top"
+                    <table class="table table-statistics mb-0">
+                      <tr
                         v-for="l in topInvestors[index]"
                         :key="l.id"
                       >
-                        <div class="w-100">
+                        <td class="font-weight-normal">
                           <span class="text-gradient-warning-border">
                             {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
                           </span>
-                        </div>
-                        <i-count-up
-                          class="mx-3 w-100 text-center"
-                          :delay="1000"
-                          :end-val="l.amt"
-                          :options="{ separator: ',' }"
-                        />
-                        <span class="text-nowrap w-100 text-right">
+                        </td>
+                        <td class="text-right">
                           <i-count-up
+                            :delay="1000"
+                            :end-val="l.amt"
+                            :options="{ separator: ',' }"
+                          />
+                        </td>
+                        <td class="text-nowrap text-right">
+                          <i-count-up
+                            class=""
                             :delay="1000"
                             :end-val="rewardByPlace(l.id)"
                             :options="{ separator: ',' }"
                           />
                           MTR
-                        </span>
-                      </div>
-                    </div>
+                        </td>
+                      </tr>
+                    </table>
                   </div>
                 </div>
               </div>
@@ -213,15 +214,13 @@ export default {
     }
   }
   &,
-  &-top {
+  &-top,
+  &-bottom {
     border-color: $table-border-color !important;
   }
 }
 .planet-block-title {
   font-size: 20px;
-}
-.p-32 {
-  padding: 11px 32px;
 }
 
 .top-block {

@@ -47,7 +47,7 @@
                   class="d-flex justify-content-center justify-content-sm-end align-items-center flex-sm-row flex-column mb-4"
                 >
                   <p
-                    class="text-muted smaller text-center text-sm-right mt-4 mr-sm-3"
+                    class="text-muted smaller text-center text-sm-right mt-4 mr-sm-4"
                   >
                     {{ $t("transformer.card.transaction") }}
                   </p>
@@ -58,7 +58,7 @@
                     {{ $t("transformer.card.claim_all") }}
                   </button>
                 </div>
-                  <div class="text-center">
+                  <div class="text-center mb-3">
                     <nuxt-link
                       to="/dashboard"
                       class="text-gradient-warning-border text-capitalize pb-1"
@@ -90,7 +90,7 @@
                   {{ refLink }}
                 </u>
               </p>
-              <div class="tooltip-container ml-auto">
+              <div class="tooltip-container ml-auto mb-2 mb-xl-0">
                 <button
                   class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
                   @click="copyLink"
@@ -168,7 +168,7 @@
                   </tr>
                 </tbody>
               </table>
-              <div class="text-center mb-4">
+              <div class="text-center mb-3">
                 <nuxt-link
                   to="/partners"
                   class="text-gradient-warning-border text-capitalize"
