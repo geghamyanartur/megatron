@@ -165,6 +165,9 @@ input {
     padding: 12px 27px;
     border-radius: 2px;
     font-size: 12px;
+    @include media-breakpoint-up(sm) {
+      font-size: 14px;
+    }
   }
 
   &-outline {
