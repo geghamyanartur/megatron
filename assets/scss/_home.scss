@@ -197,11 +197,11 @@
         transform: rotate(180deg);
       }
       &:before {
-        left: -136px;
-        width: 350px;
-        height: 303px;
+        left: -132px;
+        width: 342px;
+        height: 290px;
         background-image: radial-gradient(
-            30px circle at 15px 287px,
+            30px circle at 15px 272px,
             #adb6cc 13%,
             black 17%,
             black 41%,
@@ -211,7 +211,7 @@
           linear-gradient(to right, #adb6cc 50%, rgba(255, 255, 255, 0) -8%),
           linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
         background-position: bottom left, 100% calc(100% - 15px), right;
-        background-size: auto, 23px 1px, 1px 34px;
+        background-size: auto, 38px 1px, 1px 42px;
         background-repeat: no-repeat, repeat-x, repeat-y;
         @media (min-width: 992px) and (max-width: 1200px) {
           left: -85px;
@@ -243,7 +243,7 @@
           linear-gradient(to right, #adb6cc 48%, rgba(255, 255, 255, 0) -8%),
           linear-gradient(#adb6cc 72%, rgba(255, 255, 255, 0) -8%);
         background-position: top, bottom, calc(100% - 15px);
-        background-size: auto, 23px 1px, 1px 24px;
+        background-size: auto, 38px 1px, 1px 24px;
         background-repeat: no-repeat, repeat-x, repeat-y;
       }
     }
@@ -251,7 +251,7 @@
       &:before {
         right: 102%;
         width: 182px;
-        height: 128px;
+        height: 141px;
         bottom: 20%;
         top: auto;
         background-image: radial-gradient(
@@ -265,7 +265,7 @@
           linear-gradient(to right, $orange 46%, rgba(255, 255, 255, 0) -8%),
           linear-gradient($orange 72%, rgba(255, 255, 255, 0) -8%);
         background-position: top, bottom, 15px;
-        background-size: auto, 25px 1px, 1px 24px;
+        background-size: auto, 31px 1px, 1px 24px;
         background-repeat: no-repeat, repeat-x, repeat-y;
         @media (min-width: 992px) and (max-width: 1200px) {
           width: 125px;
