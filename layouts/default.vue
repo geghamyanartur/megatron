@@ -95,7 +95,6 @@ export default {
               .isMigrated(this.address)
               .call({
                 from: this.address,
-                feeLimit: 4e8,
               });
             this.loaded = true;
             this.isMigrated = isMigrated;
@@ -137,6 +136,7 @@ export default {
       this.upgrading = true;
       await this.$contracts.megatron().migrate(this.address).send({
         from: this.address,
+        feeLimit: 4e8,
       });
       setTimeout(() => {
         window.location.reload();
