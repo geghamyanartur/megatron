@@ -65,7 +65,7 @@
                 to="/leaderboard"              
                 class="text-gradient-warning-border mb-2 btn-lg p-0 border-0 text-capitalize"
               >
-                  View leaderboard
+                View leaderboard
               </nuxt-link>
               <nuxt-link to="/leaderboard" class="top-block-border second">
                 <div class="line"></div>

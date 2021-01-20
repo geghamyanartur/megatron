@@ -61,7 +61,7 @@
                   <div class="text-center">
                     <nuxt-link
                       to="/dashboard"
-                      class="text-gradient-warning-border text-capitalize mr-sm-5 pb-1"
+                      class="text-gradient-warning-border text-capitalize pb-1"
                     >
                       {{ $t("transformer.card.details") }}
                     </nuxt-link>
