@@ -46,11 +46,12 @@
                   >TronLink</a
                 >
                 <a
-                  href="https://klever.io/en/"
+                  href="https://www.tokenpocket.pro/en/"
                   target="_blank"
                   class="btn btn-secondary btn-block mt-0 btn-klever font-helvetica-book"
-                  >Klever App</a
                 >
+                  TokenPocket
+                </a>
               </div>
             </div>
           </div>

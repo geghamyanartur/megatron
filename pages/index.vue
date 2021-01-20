@@ -58,9 +58,15 @@
             <div
               class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
             >
-              <p class="top-block-border-title">
+              <p class="top-block-border-title m-0">
                 {{ $t("header.title_until") }}
               </p>
+              <nuxt-link
+                to="/leaderboard"              
+                class="text-gradient-warning-border mb-2 btn-lg p-0 border-0 text-capitalize"
+              >
+                  View leaderboard
+              </nuxt-link>
               <nuxt-link to="/leaderboard" class="top-block-border second">
                 <div class="line"></div>
                 <div class="top-block-border second-body">
