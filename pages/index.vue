@@ -62,7 +62,7 @@
                 {{ $t("header.title_until") }}
               </p>
               <nuxt-link
-                to="/leaderboard"              
+                to="/leaderboard"
                 class="text-gradient-warning-border mb-3 btn-sm p-0 border-0 text-capitalize"
               >
                 View leaderboard
@@ -174,7 +174,6 @@
               </div>
             </div>
           </div>
-          
         </div>
       </div>
     </section>
@@ -439,11 +438,7 @@ export default {
   display: block;
 }
 
-// .total-wtd {
-//   font-size: 30px;
-//   @media (min-width: 576px) {
-//     font-size: 36px;
-//   }
-//   line-height: 143%;
-// }
+.top-block-border {
+  min-width: 290px;
+}
 </style>

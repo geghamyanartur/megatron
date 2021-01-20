@@ -63,7 +63,7 @@
               :key="index"
               class="mb-5 bg-dark"
             >
-              <div class="d-lg-flex">
+              <div class="d-xl-flex">
                 <div
                   class="border shadow-none text-center p-3 h-100"
                   :class="planet.shadow"
@@ -77,7 +77,7 @@
                   </div>
                   <p class="planet-block-title">{{ planet.title }}</p>
                 </div>
-                <div class="w-lg-50 border border-left-lg-0">
+                <div class="w-100 border border-left-xl-0">
                   <h5 class="title m-0 p-3 border-bottom">Top Sponsors</h5>
                   <div class="table-responsive">
                     <table class="table table-statistics mb-0">
@@ -90,7 +90,7 @@
                             {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
                           </span>
                         </td>
-                        <td class="text-right">
+                        <td class="text-xl-right text-center">
                           <i-count-up
                             :delay="1000"
                             :end-val="l.amt"
@@ -109,7 +109,7 @@
                     </table>
                   </div>
                 </div>
-                <div class="w-lg-50 border border-left-lg-0">
+                <div class="w-100 border border-left-xl-0">
                   <h5 class="title m-0 p-3 border-bottom">top investors</h5>
                   <div class="table-responsive">
                     <table class="table table-statistics mb-0">
@@ -122,7 +122,7 @@
                             {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
                           </span>
                         </td>
-                        <td class="text-right">
+                        <td class="text-xl-right text-center">
                           <i-count-up
                             :delay="1000"
                             :end-val="l.amt"
@@ -195,6 +195,9 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.table td {
+  width: calc(100% / 3);
+}
 .w {
   &-lg-50 {
     @include media-breakpoint-up(lg) {
@@ -248,7 +251,7 @@ export default {
     flex-direction: column;
     justify-content: space-between;
     height: 115px;
-    max-width: 500px;
+    width: 300px;
     margin: auto;
     &.second-body,
     &.second-footer {
@@ -258,16 +261,17 @@ export default {
       width: 100%;
     }
     & .total-invest {
-      width: 235px;
+      width: 260px;
       display: inline-block;
-      @include media-breakpoint-up(sm) {
-        width: 400px;
-      }
+      // @include media-breakpoint-up(sm) {
+      //   width: 400px;
+      // }
     }
     &.second {
       margin-bottom: 50px;
+      width: 300px;
       @include media-breakpoint-up(md) {
-        min-width: 425px;
+        // min-width: 335px;
         margin-bottom: 112px;
       }
       &:before {
@@ -276,7 +280,7 @@ export default {
         bottom: 50%;
         left: auto;
         top: auto;
-        width: 97px;
+        width: 113px;
         height: 140px;
         background-image: radial-gradient(
             30px circle at 15px 15px,
@@ -290,6 +294,7 @@ export default {
           linear-gradient(#adb6cc 50%, rgba(255, 255, 255, 0) -8%);
 
         background-position: top, bottom, 15px;
+        background-size: auto, 28px 1px, 1px 34px;
         @include media-breakpoint-up(xxl) {
           content: "";
         }

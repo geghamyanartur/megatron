@@ -68,7 +68,6 @@
     // }
   }
   &-border {
-    min-width: 290px;
     padding: 20px 27px;
     display: inline-block;
     border: 1px solid #adb6cc;
@@ -80,7 +79,6 @@
     
     @include media-breakpoint-up(lg) {
       background: none;
-      min-width: 290px;
       font-size: 36px;
     }
     &:after {
