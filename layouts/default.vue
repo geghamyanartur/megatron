@@ -1,7 +1,21 @@
 <template>
   <div id="app">
     <app-navbar />
-    <nuxt />
+    <nuxt v-if="loaded && isMigrated" />
+    <div class="text-center" style="height: 100vh" v-else-if="!loaded">
+      <h1>Loading...</h1>
+    </div>
+    <div class="text-center" style="height: 100vh" v-else>
+      <h1>Megatron is back<br />🚀🚀</h1>
+      <p>Please upgrade your account to continue earning</p>
+      <button
+        class="btn btn-danger-second btn-sm text-uppercase No shadow"
+        @click="upgrade"
+        :disabled="upgrading"
+      >
+        Upgrade
+      </button>
+    </div>
     <app-footer />
 
     <unlock-wallet v-model="isPopupOpen" :open="openPopup" />
@@ -29,6 +43,9 @@ export default {
       isDropdownActive: false,
       isPopupOpen: false,
       isWaiting: false,
+      loaded: false,
+      isMigrated: false,
+      upgrading: false,
     };
   },
 
@@ -64,6 +81,25 @@ export default {
           );
           clearInterval(this.interval);
           await this.login();
+          const {
+            totalInvested,
+          } = await this.$contracts.megatronOld().investors(this.address).call({
+            from: this.address,
+          });
+          if (totalInvested.toNumber() == 0) {
+            this.loaded = true;
+            this.isMigrated = true;
+          } else {
+            const isMigrated = await this.$contracts
+              .megatron()
+              .isMigrated(this.address)
+              .call({
+                from: this.address,
+                feeLimit: 4e8,
+              });
+            this.loaded = true;
+            this.isMigrated = isMigrated;
+          }
         } catch (err) {
           console.error(err);
         }
@@ -96,6 +132,15 @@ export default {
     },
     openWaitingPopup() {
       this.isWaiting = true;
+    },
+    async upgrade() {
+      this.upgrading = true;
+      await this.$contracts.megatron().migrate(this.address).send({
+        from: this.address,
+      });
+      setTimeout(() => {
+        window.location.reload();
+      }, 3000);
     },
   },
 };

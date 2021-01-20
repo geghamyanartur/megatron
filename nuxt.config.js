@@ -59,7 +59,7 @@ module.exports = {
       {
         rel: "stylesheet",
         href:
-          "https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap",
+          "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap",
       },
     ],
   },

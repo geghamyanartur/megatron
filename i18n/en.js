@@ -36,10 +36,10 @@ export default {
       "MegaTron runs automatically on the blockchain and its smart contract is uploaded to the TRON blockchain. No one is able to edit or delete the smart contract, nor influence its autonomous operation. The dividends are also automatically paid through the smart contract",
     title_dividend: "Dividend distribute",
     title_dividend_text:
-      "MegaTron smart contract generates 2-4% dividends per day based on your investment and distribute your dividends to your balance. For example, if you invest in the 4.7% plan, then you will get over 100% of your first deposit in 21 days. The dividends generate every second and you can withdraw or reinvest your dividends each second. When you reinvest, the total investment would increase and you will get more dividends",
+      "MegaTron smart contract generates 1.5-4% dividends per day based on your investment and distribute your dividends to your balance. For example, if you invest in the 4% plan, then you will get over 100% of your first deposit in 25 days. The dividends generate every second and you can withdraw or reinvest your dividends each second. When you reinvest, the total investment would increase and you will get more dividends",
     title_referral: "Referral program",
     title_referral_text:
-      "MegaTron smart contract set 3 tiers of referral rewards, which are 5%, 2%, and 0.5% respectively. Moreover, the invitee can also get 0.5% of his/her own investment as rewards. The referral rewards are distributed to your balance automatically and you can withdraw at anytime",
+      "MegaTron smart contract set 30 tiers of referral rewards. Moreover, the invitee can also get 0.5% of his/her own investment as rewards. The referral rewards are distributed to your balance automatically and you can withdraw at anytime",
   },
 
   transformer: {
@@ -111,26 +111,24 @@ export default {
       {
         isVisible: false,
         question: "How to invest on desktop?",
-        answer:
-          "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
+        answer: 'You can install the <a href="https://chrome.google.com/webstore/detail/tronlink/ibnejdfjmmkpcnlpebklmnkoeoihofec?utm_source=chrome-ntp-icon" target="_blank">TronLink</a> or <a href="https://chrome.google.com/webstore/detail/tronpay/gjdneabihbmcpobmfhcnljaojmgoihfk?hl=zh-CN" target="_blank">TronPay</a> extension on Chrome. After the installation, you can create a new TRX wallet or import an existing TRX wallet, and then transfer the TRX from the exchange to the wallet. Finally, login on TronLink or TronPay to browse this website and invest.',
       },
       {
         isVisible: false,
         question: "How to invest on mobile?",
-        answer:
-          "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. ",
+        answer: 'You can download <a href="http://www.mathwallet.org/en/" target="_blank">Math Wallet</a> or <a href="https://www.tronwallet.me/" target="_blank">TronWallet</a> app from application store. After the installation, you can create a new TRX wallet or import an existing TRX wallet, and then transfer the TRX from the exchange to the wallet. Finally, find Bank of TRON within the wallet app or browse our site with the browser in the app, and then go to invest or withdraw.',
       },
       {
         isVisible: false,
         question: "How is the fund distributed?",
         answer:
-          "Technical support: 3% <br/> Marketing: 3% <br/> Refferal: 5%-2-%-0.5%",
+          "100% of funds are reserved for the future payouts! No founder or marketing fees are applied.",
       },
       {
         question: "What is the refferal programm?",
         isVisible: false,
         answer:
-          "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. ",
+          "MegaTron offers 30 lvl referral program.",
       },
     ],
   },

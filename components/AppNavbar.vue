@@ -93,7 +93,7 @@
                     class="text-gradient-secondary pb-1"
                     @click.native="handleNavBar"
                   >
-                    Partner Statistics
+                    Partner Stats
                   </nuxt-link>
                 </div>
               </div>

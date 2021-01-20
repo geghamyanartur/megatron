@@ -30,7 +30,7 @@
               <div class="top-block-border first">
                 <div class="total-invest">
                   <i-count-up
-                    :delay="3000"
+                    :delay="1000"
                     :end-val="stats.totalInvestment"
                     :options="{ separator: ',' }"
                   />
@@ -47,7 +47,7 @@
               </p>
               <div class="top-block-border third">
                 <i-count-up
-                  :delay="3000"
+                  :delay="1000"
                   :end-val="stats.totalUsers"
                   :options="{ separator: ',' }"
                 />
@@ -83,7 +83,7 @@
               </p>
               <div class="top-block-border fourth">
                 <i-count-up
-                  :delay="3000"
+                  :delay="1000"
                   :end-val="stats.totalWithdrawn"
                   :options="{ separator: ',' }"
                 />
@@ -105,7 +105,7 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <h3 class="title mb-lg-n5">{{ $t("title") }}</h3>
+            <h3 class="title mb-lg-n5 mt-5">{{ $t("title") }}</h3>
             <planets :onInvest="invest" :isAllVisible="isAllVisible" />
           </div>
         </div>
@@ -137,7 +137,7 @@
                     <p>{{ $t("card.my_total") }}</p>
                     <p>
                       <i-count-up
-                        :delay="3000"
+                        :delay="1000"
                         :end-val="player.totalInvestment"
                         :options="{ separator: ',' }"
                       />
@@ -149,7 +149,7 @@
                     <p>{{ $t("card.total_dividends") }}</p>
                     <p>
                       <i-count-up
-                        :delay="3000"
+                        :delay="1000"
                         :end-val="player.totalWithdrawn"
                         :options="{ separator: ',' }"
                       />

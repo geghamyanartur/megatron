@@ -18,6 +18,35 @@
                     "type": "address"
                 },
                 {
+                    "name": "_points",
+                    "type": "uint256"
+                },
+                {
+                    "name": "_amount",
+                    "type": "uint256"
+                },
+                {
+                    "indexed": true,
+                    "name": "_planId",
+                    "type": "uint8"
+                },
+                {
+                    "indexed": true,
+                    "name": "_leaderboardType",
+                    "type": "uint8"
+                }
+            ],
+            "name": "DailyTopIncome",
+            "type": "Event"
+        },
+        {
+            "inputs": [
+                {
+                    "indexed": true,
+                    "name": "_investor",
+                    "type": "address"
+                },
+                {
                     "indexed": true,
                     "name": "_referrer",
                     "type": "address"
@@ -44,21 +73,6 @@
                 }
             ],
             "name": "OwnershipTransferred",
-            "type": "Event"
-        },
-        {
-            "inputs": [
-                {
-                    "indexed": true,
-                    "name": "_investor",
-                    "type": "address"
-                },
-                {
-                    "name": "_amount",
-                    "type": "uint256"
-                }
-            ],
-            "name": "SuperBonusReward",
             "type": "Event"
         },
         {
@@ -122,6 +136,21 @@
                     "type": "uint256"
                 }
             ],
+            "name": "WithdrawSuperBonusReward",
+            "type": "Event"
+        },
+        {
+            "inputs": [
+                {
+                    "indexed": true,
+                    "name": "_investor",
+                    "type": "address"
+                },
+                {
+                    "name": "_amount",
+                    "type": "uint256"
+                }
+            ],
             "name": "WithdrawTopInvestorReward",
             "type": "Event"
         },
@@ -144,21 +173,6 @@
             "payable": true,
             "stateMutability": "Payable",
             "type": "Fallback"
-        },
-        {
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                },
-                {
-                    "name": "_amount",
-                    "type": "uint256"
-                }
-            ],
-            "name": "ROIMatchingBonus",
-            "stateMutability": "Nonpayable",
-            "type": "Function"
         },
         {
             "outputs": [
@@ -190,34 +204,6 @@
             ],
             "constant": true,
             "name": "daysPassed",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "outputs": [
-                {
-                    "name": "roi",
-                    "type": "uint16"
-                },
-                {
-                    "name": "minInvest",
-                    "type": "uint256"
-                },
-                {
-                    "name": "maxInvest",
-                    "type": "uint256"
-                }
-            ],
-            "constant": true,
-            "inputs": [
-                {
-                    "type": "address"
-                },
-                {
-                    "type": "uint256"
-                }
-            ],
-            "name": "deposits",
             "stateMutability": "View",
             "type": "Function"
         },
@@ -257,21 +243,6 @@
             "type": "Function"
         },
         {
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                },
-                {
-                    "name": "_amount",
-                    "type": "uint256"
-                }
-            ],
-            "name": "directReferralCommissions",
-            "stateMutability": "Nonpayable",
-            "type": "Function"
-        },
-        {
             "name": "distributeDailyRewards",
             "stateMutability": "Nonpayable",
             "type": "Function"
@@ -305,6 +276,14 @@
                     "type": "uint256"
                 },
                 {
+                    "name": "startTime",
+                    "type": "uint256"
+                },
+                {
+                    "name": "unclaimedAmount",
+                    "type": "uint256"
+                },
+                {
                     "name": "amount",
                     "type": "uint256"
                 }
@@ -321,27 +300,6 @@
                 }
             ],
             "name": "getDeposit",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "outputs": [
-                {
-                    "type": "uint32"
-                }
-            ],
-            "constant": true,
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                },
-                {
-                    "name": "_level",
-                    "type": "uint8"
-                }
-            ],
-            "name": "getReferralsCountBylevel",
             "stateMutability": "View",
             "type": "Function"
         },
@@ -385,44 +343,6 @@
         {
             "outputs": [
                 {
-                    "name": "invested",
-                    "type": "uint256"
-                },
-                {
-                    "name": "withdrawn",
-                    "type": "uint256"
-                },
-                {
-                    "name": "referrer",
-                    "type": "address"
-                },
-                {
-                    "name": "directPartners",
-                    "type": "uint256"
-                },
-                {
-                    "name": "totalTeamPartners",
-                    "type": "uint256"
-                },
-                {
-                    "name": "volumeOfDirects",
-                    "type": "uint256"
-                }
-            ],
-            "constant": true,
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                }
-            ],
-            "name": "investorInfo",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "outputs": [
-                {
                     "name": "investment",
                     "type": "uint256"
                 },
@@ -450,10 +370,6 @@
         {
             "outputs": [
                 {
-                    "name": "id",
-                    "type": "uint256"
-                },
-                {
                     "name": "referrer",
                     "type": "address"
                 },
@@ -470,15 +386,7 @@
                     "type": "uint256"
                 },
                 {
-                    "name": "superBonus",
-                    "type": "uint256"
-                },
-                {
-                    "name": "volumeOfDirects",
-                    "type": "uint256"
-                },
-                {
-                    "name": "directPartners",
+                    "name": "superBonusReward",
                     "type": "uint256"
                 },
                 {
@@ -496,6 +404,14 @@
                 {
                     "name": "topPromoterReward",
                     "type": "uint256"
+                },
+                {
+                    "name": "totalDirects",
+                    "type": "uint256"
+                },
+                {
+                    "name": "volumeOfDirects",
+                    "type": "uint256"
                 }
             ],
             "constant": true,
@@ -511,28 +427,16 @@
         {
             "outputs": [
                 {
-                    "type": "address"
+                    "type": "bool"
                 }
             ],
             "constant": true,
             "inputs": [
                 {
-                    "type": "uint256"
+                    "type": "address"
                 }
             ],
-            "name": "investorsAddresses",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "outputs": [
-                {
-                    "name": "count",
-                    "type": "uint256"
-                }
-            ],
-            "constant": true,
-            "name": "investorsCount",
+            "name": "isMigrated",
             "stateMutability": "View",
             "type": "Function"
         },
@@ -548,57 +452,9 @@
             "type": "Function"
         },
         {
-            "outputs": [
-                {
-                    "name": "amt",
-                    "type": "uint256"
-                },
-                {
-                    "name": "addr",
-                    "type": "address"
-                }
-            ],
-            "constant": true,
             "inputs": [
                 {
-                    "type": "uint8"
-                },
-                {
-                    "type": "uint256"
-                }
-            ],
-            "name": "lastTopInvestors",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "outputs": [
-                {
-                    "name": "amt",
-                    "type": "uint256"
-                },
-                {
-                    "name": "addr",
-                    "type": "address"
-                }
-            ],
-            "constant": true,
-            "inputs": [
-                {
-                    "type": "uint8"
-                },
-                {
-                    "type": "uint256"
-                }
-            ],
-            "name": "lastTopPromoters",
-            "stateMutability": "View",
-            "type": "Function"
-        },
-        {
-            "inputs": [
-                {
-                    "name": "newMegatron",
+                    "name": "_investor",
                     "type": "address"
                 }
             ],
@@ -744,18 +600,11 @@
         {
             "outputs": [
                 {
-                    "name": "count",
                     "type": "uint256"
                 }
             ],
             "constant": true,
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                }
-            ],
-            "name": "totalTeam",
+            "name": "totalInvestors",
             "stateMutability": "View",
             "type": "Function"
         },
@@ -787,6 +636,11 @@
             "type": "Function"
         },
         {
+            "outputs": [
+                {
+                    "type": "uint256"
+                }
+            ],
             "inputs": [
                 {
                     "name": "_index",
@@ -798,45 +652,26 @@
             "type": "Function"
         },
         {
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                }
-            ],
             "name": "withdrawDirectReferralReward",
             "stateMutability": "Nonpayable",
             "type": "Function"
         },
         {
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                }
-            ],
             "name": "withdrawMatchingReferralReward",
             "stateMutability": "Nonpayable",
             "type": "Function"
         },
         {
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                }
-            ],
+            "name": "withdrawSuperBonusReward",
+            "stateMutability": "Nonpayable",
+            "type": "Function"
+        },
+        {
             "name": "withdrawTopInvestorReward",
             "stateMutability": "Nonpayable",
             "type": "Function"
         },
         {
-            "inputs": [
-                {
-                    "name": "_investor",
-                    "type": "address"
-                }
-            ],
             "name": "withdrawTopPromoterReward",
             "stateMutability": "Nonpayable",
             "type": "Function"

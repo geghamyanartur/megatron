@@ -584,7 +584,6 @@
 .dashboard-alert {
   &-text {
     font-size: 12px;
-    font-weight: 700;
     color: #959cb2;
     padding: 25px 15px;
     @include media-breakpoint-up(sm) {

@@ -1,6 +1,7 @@
 import TronWeb from 'tronweb';
 import MTR from '~/build/contracts/MTR.json';
 import Megatron from '~/build/contracts/Megatron.json';
+import MegatronOld from '~/build/contracts/MegatronOld.json';
 import TokenPool from '~/build/contracts/TokenPool.json';
 
 // function sleep(time = 100) {
@@ -35,8 +36,12 @@ export default (ctx, inject) => {
     return tronWeb().contract(TokenPool.entrys, 'TCFpi2AnZRck3mhEkmqUr1ueuYopAQL9LQ');
   };
 
+  contracts.megatronOld = () => {
+    return tronWeb().contract(MegatronOld.entrys, 'TDGUojut6EPc3HLNNJjYFfo8g3nA3wT6qM');
+  };
+
   contracts.megatron = () => {
-    return tronWeb().contract(Megatron.entrys, 'TDGUojut6EPc3HLNNJjYFfo8g3nA3wT6qM');
+    return tronWeb().contract(Megatron.entrys, 'TEan1cq98bq8c1rPTsdysssw57gv7V8cfL');
   };
 
   ctx.$tronWeb = tronWeb;
