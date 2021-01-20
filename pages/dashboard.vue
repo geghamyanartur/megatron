@@ -2,7 +2,7 @@
   <section class="main mt-md-n4 animate__animated animate__fadeInUp">
     <div class="container">
       <div class="col-lg-11 p-0 m-auto">
-        <div style="margin: -75px 0 50px">
+        <div class="dashboard-alert-size">
           <div
             class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
             v-if="player.matchingReferralReward"
@@ -301,7 +301,7 @@
                       class="text-align-center"
                     >
                       <td style="width: 64px" class="pr-0">
-                        <div class="square-block m-0 p-0" style="width: 64px;">
+                        <div class="square-block m-0 p-0" style="width: 64px">
                           <img
                             :src="deposit.img"
                             alt=""
@@ -316,7 +316,8 @@
                       </td>
                       <td class="text-uppercase">{{ deposit.amount }} MTR</td>
                       <td>
-                        {{ deposit.withdrawn.toFixed(0) }} / {{ deposit.maxIncome.toFixed(0) }} MTR
+                        {{ deposit.withdrawn.toFixed(0) }} /
+                        {{ deposit.maxIncome.toFixed(0) }} MTR
                       </td>
                       <td>{{ deposit.pendingIncome.toFixed(2) }} MTR</td>
                       <td>
@@ -332,7 +333,11 @@
                 </table>
               </div>
               <div class="text-center my-5">
-                <button v-if="depositsWithPlans != 0" class="btn btn-sm btn-danger-second px-5 py-2 rounded text-uppercase" @click="claim(index)">
+                <button
+                  v-if="depositsWithPlans != 0"
+                  class="btn btn-sm btn-danger-second px-5 py-2 rounded text-uppercase"
+                  @click="claim(index)"
+                >
                   Claim income
                 </button>
                 <div v-else>
@@ -396,22 +401,16 @@ export default {
       });
     },
     async claimDirectReferralReward() {
-      this.$contracts
-        .megatron()
-        .withdrawDirectReferralReward()
-        .send({
-          from: this.address,
-          feeLimit: 4e8,
-        });
+      this.$contracts.megatron().withdrawDirectReferralReward().send({
+        from: this.address,
+        feeLimit: 4e8,
+      });
     },
     async claimMatchingReferralReward() {
-      this.$contracts
-        .megatron()
-        .withdrawMatchingReferralReward()
-        .send({
-          from: this.address,
-          feeLimit: 4e8,
-        });
+      this.$contracts.megatron().withdrawMatchingReferralReward().send({
+        from: this.address,
+        feeLimit: 4e8,
+      });
     },
     async claimTopInvestorReward() {
       this.$contracts.megatron().withdrawTopInvestorReward().send({
@@ -448,5 +447,11 @@ export default {
 }
 .table td {
   border-bottom: 1px solid $table-border-color !important;
+}
+.dashboard-alert-size {
+  margin: -20px 0 50px;
+  @include media-breakpoint-up(lg) {
+    margin: -75px 0 50px;
+  }
 }
 </style>
