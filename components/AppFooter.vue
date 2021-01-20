@@ -18,12 +18,17 @@
             class="navbar-nav flex-row justify-content-lg-end justify-content-center"
           >
             <li class="nav-item mr-2">
-              <a class="nav-link nav-icon" href="#">
+              <a class="nav-link nav-icon" href="https://twitter.com/MegaTron_MTR" target="_blank">
+                <img src="~/assets/images/icon/twitter.svg" alt="" />
+              </a>
+            </li>
+            <li class="nav-item mr-2">
+              <a class="nav-link nav-icon" href="https://t.me/MegaTron_Global" target="_blank">
                 <img src="~/assets/images/icon/telegram.svg" alt="" />
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link nav-icon" href="#">
+              <a class="nav-link nav-icon" href="https://www.facebook.com/MegaTron01010" target="_blank">
                 <img src="~/assets/images/icon/facebook.svg" alt="" />
               </a>
             </li>
