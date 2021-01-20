@@ -113,7 +113,7 @@
                         :key="n"
                       >
                         <div class="w-100">
-                          <span v-if="address" class="text-gradient-warning-border">
+                          <span class="text-gradient-warning-border">
                             {{ address.slice(0, 6) }}....{{
                               address.slice(-4, address.length)
                             }}
