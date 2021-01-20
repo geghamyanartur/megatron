@@ -43,8 +43,8 @@ export default {
       isDropdownActive: false,
       isPopupOpen: false,
       isWaiting: false,
-      loaded: false,
-      isMigrated: false,
+      loaded: true,
+      isMigrated: true,
       upgrading: false,
     };
   },
@@ -81,24 +81,24 @@ export default {
           );
           clearInterval(this.interval);
           await this.login();
-          const {
-            totalInvested,
-          } = await this.$contracts.megatronOld().investors(this.address).call({
-            from: this.address,
-          });
-          if (totalInvested.toNumber() == 0) {
-            this.loaded = true;
-            this.isMigrated = true;
-          } else {
-            const isMigrated = await this.$contracts
-              .megatron()
-              .isMigrated(this.address)
-              .call({
-                from: this.address,
-              });
-            this.loaded = true;
-            this.isMigrated = isMigrated;
-          }
+          // const {
+          //   totalInvested,
+          // } = await this.$contracts.megatronOld().investors(this.address).call({
+          //   from: this.address,
+          // });
+          // if (totalInvested.toNumber() == 0) {
+          //   this.loaded = true;
+          //   this.isMigrated = true;
+          // } else {
+          //   const isMigrated = await this.$contracts
+          //     .megatron()
+          //     .isMigrated(this.address)
+          //     .call({
+          //       from: this.address,
+          //     });
+          //   this.loaded = true;
+          //   this.isMigrated = isMigrated;
+          // }
         } catch (err) {
           console.error(err);
         }
