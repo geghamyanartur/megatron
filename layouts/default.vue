@@ -57,7 +57,7 @@ export default {
       isDropdownActive: false,
       isPopupOpen: false,
       isWaiting: false,
-      upgrading: true,
+      upgrading: false,
     };
   },
 
