@@ -1,20 +1,34 @@
 <template>
   <div id="app">
     <app-navbar />
-    <nuxt v-if="loaded && isMigrated" />
-    <div class="text-center" style="height: 100vh" v-else-if="!loaded">
-      <h1>Loading...</h1>
-    </div>
-    <div class="text-center" style="height: 100vh" v-else>
-      <h1>Megatron is back<br />🚀🚀</h1>
-      <p>Please upgrade your account to continue earning</p>
-      <button
-        class="btn btn-danger-second btn-sm text-uppercase No shadow"
-        @click="upgrade"
-        :disabled="upgrading"
-      >
-        Upgrade
-      </button>
+    <nuxt />
+    <div
+      v-if="player.needsMigration"
+      class="text-center"
+      style="
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: #000217;
+        width: 100%;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div style="max-width: 400px;">
+        <h1>Megatron is back<br />🚀🚀</h1>
+        <p>Please upgrade your account to continue earning</p>
+        <button
+          class="btn btn-danger-second btn-sm text-uppercase No shadow"
+          @click="upgrade"
+          :disabled="upgrading"
+        >
+          Upgrade
+        </button>
+      </div>
     </div>
     <app-footer />
 
@@ -43,8 +57,6 @@ export default {
       isDropdownActive: false,
       isPopupOpen: false,
       isWaiting: false,
-      loaded: true,
-      isMigrated: true,
       upgrading: false,
     };
   },
@@ -52,6 +64,7 @@ export default {
   computed: {
     ...mapGetters({
       address: "auth/address",
+      player: "auth/player",
       isConnected: "auth/isConnected",
     }),
   },
@@ -81,24 +94,6 @@ export default {
           );
           clearInterval(this.interval);
           await this.login();
-          // const {
-          //   totalInvested,
-          // } = await this.$contracts.megatronOld().investors(this.address).call({
-          //   from: this.address,
-          // });
-          // if (totalInvested.toNumber() == 0) {
-          //   this.loaded = true;
-          //   this.isMigrated = true;
-          // } else {
-          //   const isMigrated = await this.$contracts
-          //     .megatron()
-          //     .isMigrated(this.address)
-          //     .call({
-          //       from: this.address,
-          //     });
-          //   this.loaded = true;
-          //   this.isMigrated = isMigrated;
-          // }
         } catch (err) {
           console.error(err);
         }

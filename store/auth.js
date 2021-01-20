@@ -19,6 +19,7 @@ export const state = () => {
       superIncomeReward: 0,
       incomeLimit: 0,
       referrer: '',
+      needsMigration: false,
       deposits: [],
     },
   };
@@ -112,7 +113,15 @@ export const actions = {
           incomeLimit: Number(this.$tronWeb().fromSun(r.incomeLimit)),
         }));
       const totalIncome = deposits.map(({ pendingIncome }) => pendingIncome).reduce((n, t) => n + t, 0);
-      commit('SET_PLAYER', { mtrAllowance, totalIncome, mtrBalance, ...data, deposits });
+      let needsMigration = (await this.$contracts.megatronOld().investors(address).call({
+        from: address,
+      })).totalInvested.toNumber() > 0;
+      if (needsMigration) {
+        needsMigration = !(await this.$contracts.megatron().isMigrated(address).call({
+          from: address,
+        }));
+      }
+      commit('SET_PLAYER', { mtrAllowance, totalIncome, mtrBalance, ...data, deposits, needsMigration });
     } catch (err) {
       console.error(err);
     }
