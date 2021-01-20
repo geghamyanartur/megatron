@@ -63,7 +63,7 @@
               </p>
               <nuxt-link
                 to="/leaderboard"              
-                class="text-gradient-warning-border mb-2 btn-lg p-0 border-0 text-capitalize"
+                class="text-gradient-warning-border mb-3 btn-sm p-0 border-0 text-capitalize"
               >
                 View leaderboard
               </nuxt-link>
@@ -165,7 +165,7 @@
                   <div>
                     <nuxt-link
                       to="/dashboard"
-                      class="text-gradient-warning-border text-capitalize pb-1"
+                      class="text-gradient-warning-border text-capitalize mb-3 pb-1"
                     >
                       {{ $t("card.dashboard") }}
                     </nuxt-link>
@@ -174,53 +174,7 @@
               </div>
             </div>
           </div>
-          <div class="col-12">
-            <div class="card">
-              <div class="card-body">
-                <div class="row">
-                  <div class="col-lg-4 text-center">
-                    <div class="image-content">
-                      <img
-                        src="~/assets/images/icon/shield-done.svg"
-                        class="image-content-img"
-                        alt=""
-                      />
-                    </div>
-                    <h5 class="title">{{ $t("card.title_projects") }}</h5>
-                    <p class="small">
-                      {{ $t("card.title_projects_text") }}
-                    </p>
-                  </div>
-                  <div class="col-lg-4 text-center">
-                    <div class="image-content">
-                      <img
-                        src="~/assets/images/icon/bookmark.svg"
-                        class="image-content-img"
-                        alt=""
-                      />
-                    </div>
-                    <h5 class="title">{{ $t("card.title_dividend") }}</h5>
-                    <p class="small">
-                      {{ $t("card.title_dividend_text") }}
-                    </p>
-                  </div>
-                  <div class="col-lg-4 text-center">
-                    <div class="image-content">
-                      <img
-                        src="~/assets/images/icon/user.svg"
-                        class="image-content-img"
-                        alt=""
-                      />
-                    </div>
-                    <h5 class="title">{{ $t("card.title_referral") }}</h5>
-                    <p class="small">
-                      {{ $t("card.title_referral_text") }}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          
         </div>
       </div>
     </section>

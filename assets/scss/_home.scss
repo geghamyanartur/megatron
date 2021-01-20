@@ -403,19 +403,20 @@
   position: relative;
   background-image: url("~assets/images/my-hero.png"),
     url("~assets/images/smoke-2.png"), url("~assets/images/frame.png");
-  background-size: 57%, auto, 570px;
-  background-position: -35px 0, left top, calc(100% - 35px) 61%;
+  background-size: 300px 100%, 520px, 300px;
+  background-position: -35px 100%, left bottom, calc(100% - 35px) 74%;
   background-repeat: no-repeat, no-repeat, no-repeat;
   @include media-breakpoint-up(lg) {
-    background-size: 450px, auto, 570px;
-    background-position: 5% 200px, left top, calc(100% - 35px) 61%;
+    padding-top: 320px;
+    background-size: 352px, 1052px, 504px;
+    background-position: 5% 80px, left top, calc(100% - 35px) 74%;
   }
 
   &:before {
     content: "";
     position: absolute;
-    top: 50%;
-    right: 330px;
+    top: 51%;
+    right: 315px;
     width: 30%;
     height: 100px;
     background-image: radial-gradient(
@@ -430,9 +431,7 @@
     background-repeat: no-repeat, repeat-x, repeat-y;
     transform: skew(35deg);
   }
-  @include media-breakpoint-up(lg) {
-    padding-top: 320px;
-  }
+ 
   &-title {
     font-size: 18px;
     line-height: 22px;
@@ -489,7 +488,7 @@
   &::after {
     content: "";
     position: absolute;
-    bottom: 35px;
+    bottom: 0;
     left: 0;
     right: 0;
     margin: auto;
@@ -499,21 +498,22 @@
   }
 }
 .transformer {
-  padding: 0 0 455px;
+  // padding: 0 0 455px;
   margin-bottom: 80px;
-  background-image: url("~assets/images/net-horizontal.png"),
-    url("~assets/images/smoke-1.png"), url("~assets/images/second-hero.png");
-  background-size: auto, 125%, 100%;
-  background-position: 0px, right 105%, 25px 122%;
+  background-image: 
+    url("~assets/images/net-horizontal.png"),
+    url("~assets/images/smoke-1.png"),
+    url("~assets/images/second-hero.png");
+
+  background-size: auto;
+  background-position: right 62%, right top, right top;
   background-repeat: no-repeat, no-repeat, no-repeat;
-  @include media-breakpoint-up(sm) {
-    padding: 0px 0 320px;
-  }
 
   @include media-breakpoint-up(sm) {
-    background-size: auto;
-    background-position: right bottom, right top, right top;
+    // padding: 0px 0 320px;
+    margin-bottom: 180px;
   }
+
   &-card {
     border: 1px solid #464a5a !important;
 
@@ -551,7 +551,7 @@
 }
 
 .faq {
-  margin-top: -150px;
+  // margin-top: -150px;
   font-family: "Montserrat";
 
   &-title {

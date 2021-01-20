@@ -21,7 +21,10 @@
                 <span>{{ $t("transformer.card.referal_rewards") }}</span>
                 <span
                   >{{
-                    (player.directReferralReward + player.matchingReferralReward).toFixed(2)
+                    (
+                      player.directReferralReward +
+                      player.matchingReferralReward
+                    ).toFixed(2)
                   }}
                   MTR</span
                 >
@@ -32,9 +35,11 @@
                 <span>{{ $t("transformer.card.withdrawable") }}</span>
                 <span
                   >{{
-                    (player.directReferralReward +
-                    player.matchingReferralReward +
-                    player.totalIncome).toFixed(2)
+                    (
+                      player.directReferralReward +
+                      player.matchingReferralReward +
+                      player.totalIncome
+                    ).toFixed(2)
                   }}
                   MTR</span
                 >
@@ -58,14 +63,14 @@
                     {{ $t("transformer.card.claim_all") }}
                   </button>
                 </div>
-                  <div class="text-center mb-3">
-                    <nuxt-link
-                      to="/dashboard"
-                      class="text-gradient-warning-border text-capitalize pb-1"
-                    >
-                      {{ $t("transformer.card.details") }}
-                    </nuxt-link>
-                  </div>
+                <div class="text-center mb-3">
+                  <nuxt-link
+                    to="/dashboard"
+                    class="text-gradient-warning-border text-capitalize pb-1"
+                  >
+                    {{ $t("transformer.card.details") }}
+                  </nuxt-link>
+                </div>
               </div>
             </div>
           </statistics>
@@ -95,7 +100,7 @@
                   class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
                   @click="copyLink"
                 >
-                  <span class="btn-outline-danger-text px-4 py-1 ">
+                  <span class="btn-outline-danger-text px-4 py-1">
                     {{ $t("partners.copy") }}
                   </span>
                 </button>
@@ -134,11 +139,13 @@
                         >(10% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold"><i-count-up
+                    <td class="font-weight-bold">
+                      <i-count-up
                         :delay="1000"
                         :end-val="0"
                         :options="{ separator: ',' }"
-                      /></td>
+                      />
+                    </td>
                   </tr>
                   <tr>
                     <td>
@@ -147,11 +154,13 @@
                         >(3% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold"><i-count-up
+                    <td class="font-weight-bold">
+                      <i-count-up
                         :delay="1000"
                         :end-val="0"
                         :options="{ separator: ',' }"
-                      /></td>
+                      />
+                    </td>
                   </tr>
                   <tr>
                     <td>
@@ -160,11 +169,13 @@
                         >(3% {{ $t("transformer.card.ref_rewards") }})</span
                       >
                     </td>
-                    <td class="font-weight-bold"><i-count-up
+                    <td class="font-weight-bold">
+                      <i-count-up
                         :delay="1000"
                         :end-val="0"
                         :options="{ separator: ',' }"
-                      /></td>
+                      />
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -179,6 +190,54 @@
             </div>
           </statistics>
         </div>
+
+        <div class="col-12">
+          <div class="card mt-sm-5 mt-4">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-lg-4 text-center">
+                  <div class="image-content">
+                    <img
+                      src="~/assets/images/icon/shield-done.svg"
+                      class="image-content-img"
+                      alt=""
+                    />
+                  </div>
+                  <h5 class="title">{{ $t("card.title_projects") }}</h5>
+                  <p class="small">
+                    {{ $t("card.title_projects_text") }}
+                  </p>
+                </div>
+                <div class="col-lg-4 text-center">
+                  <div class="image-content">
+                    <img
+                      src="~/assets/images/icon/bookmark.svg"
+                      class="image-content-img"
+                      alt=""
+                    />
+                  </div>
+                  <h5 class="title">{{ $t("card.title_dividend") }}</h5>
+                  <p class="small">
+                    {{ $t("card.title_dividend_text") }}
+                  </p>
+                </div>
+                <div class="col-lg-4 text-center">
+                  <div class="image-content">
+                    <img
+                      src="~/assets/images/icon/user.svg"
+                      class="image-content-img"
+                      alt=""
+                    />
+                  </div>
+                  <h5 class="title">{{ $t("card.title_referral") }}</h5>
+                  <p class="small">
+                    {{ $t("card.title_referral_text") }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -188,7 +247,6 @@
 import { mapGetters } from "vuex";
 import Statistics from "~/components/Statistics";
 import ICountUp from "vue-countup-v2";
-
 
 export default {
   components: {
@@ -202,7 +260,7 @@ export default {
     }),
     refLink() {
       return `${window.location.origin}/?r=${this.address}`;
-    }
+    },
   },
   methods: {
     copyLink() {
@@ -220,7 +278,7 @@ export default {
   data() {
     return {
       tooltipText: "copy",
-    }
-  }
+    };
+  },
 };
 </script>
