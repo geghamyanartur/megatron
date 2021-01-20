@@ -15,7 +15,8 @@ export default {
     async mounted() {
         await this.login();
         if (this.address) {
-            this.loadPlayer(this.address);
+            await this.loadPlayer(this.address);
+            await this.loadReferrals(this.address);
         }
         this.updateInterval = setInterval(() => {
             if (this.address) {
@@ -30,11 +31,15 @@ export default {
         ...mapActions({
             login: "auth/login",
             loadPlayer: "auth/loadPlayer",
+            loadReferrals: "auth/loadReferrals",
         }),
     },
     watch: {
-        address(to) {
+        address(to, from) {
             if (to) {
+                if (from) {
+                    window.location.reload();
+                }
                 this.loadPlayer(to);
             }
         },

@@ -2,25 +2,145 @@
   <section class="main mt-md-n4 animate__animated animate__fadeInUp">
     <div class="container">
       <div class="col-lg-11 p-0 m-auto">
-        <div class="alert d-flex flex-row p-0 mb-5">
-          <div class="dashboard-alert-text d-flex align-items-center">
-            <img
-              src="../assets/images/icon/info-circle.svg"
-              class="image-content-img"
-            />
-          </div>
-          <div class="d-flex flex-md-row align-items-center border-left w-100">
-            <div class="d-flex dashboard-alert">
-              <span class="dashboard-alert-text">
-                You have XXX MTR matching bonus
-              </span>
+        <div style="margin: -75px 0 50px">
+          <div
+            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            v-if="player.matchingReferralReward"
+          >
+            <div class="dashboard-alert-text d-flex align-items-center">
+              <img
+                src="../assets/images/icon/info-circle.svg"
+                class="image-content-img"
+              />
             </div>
-            <button
-              class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
-              @click="claim(index)"
+            <div
+              class="d-flex flex-md-row align-items-center border-left w-100"
             >
-              Claim
-            </button>
+              <div class="d-flex dashboard-alert">
+                <span class="dashboard-alert-text">
+                  You have
+                  <b>{{ player.matchingReferralReward }} MTR</b> unclaimed ROI
+                  matching bonus
+                </span>
+              </div>
+              <button
+                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
+                @click="claimMatchingReferralReward"
+              >
+                Claim
+              </button>
+            </div>
+          </div>
+          <div
+            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            v-if="player.directReferralReward"
+          >
+            <div class="dashboard-alert-text d-flex align-items-center">
+              <img
+                src="../assets/images/icon/info-circle.svg"
+                class="image-content-img"
+              />
+            </div>
+            <div
+              class="d-flex flex-md-row align-items-center border-left w-100"
+            >
+              <div class="d-flex dashboard-alert">
+                <span class="dashboard-alert-text">
+                  You have
+                  <b>{{ player.directReferralReward }} MTR</b> unclaimed direct
+                  referral bonus
+                </span>
+              </div>
+              <button
+                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
+                @click="claimDirectReferralReward"
+              >
+                Claim
+              </button>
+            </div>
+          </div>
+          <div
+            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            v-if="player.superBonusReward"
+          >
+            <div class="dashboard-alert-text d-flex align-items-center">
+              <img
+                src="../assets/images/icon/info-circle.svg"
+                class="image-content-img"
+              />
+            </div>
+            <div
+              class="d-flex flex-md-row align-items-center border-left w-100"
+            >
+              <div class="d-flex dashboard-alert">
+                <span class="dashboard-alert-text">
+                  You have
+                  <b>{{ player.superBonusReward }} MTR</b> unclaimed Super Bonus
+                </span>
+              </div>
+              <button
+                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
+                @click="claimSuperBonusReward"
+              >
+                Claim
+              </button>
+            </div>
+          </div>
+          <div
+            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            v-if="player.topInvestorReward"
+          >
+            <div class="dashboard-alert-text d-flex align-items-center">
+              <img
+                src="../assets/images/icon/info-circle.svg"
+                class="image-content-img"
+              />
+            </div>
+            <div
+              class="d-flex flex-md-row align-items-center border-left w-100"
+            >
+              <div class="d-flex dashboard-alert">
+                <span class="dashboard-alert-text">
+                  You have
+                  <b>{{ player.topInvestorReward }} MTR</b> unclaimed Top
+                  Investor Reward
+                </span>
+              </div>
+              <button
+                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
+                @click="claimTopInvestorReward"
+              >
+                Claim
+              </button>
+            </div>
+          </div>
+          <div
+            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            v-if="player.topSponsorReward"
+          >
+            <div class="dashboard-alert-text d-flex align-items-center">
+              <img
+                src="../assets/images/icon/info-circle.svg"
+                class="image-content-img"
+              />
+            </div>
+            <div
+              class="d-flex flex-md-row align-items-center border-left w-100"
+            >
+              <div class="d-flex dashboard-alert">
+                <span class="dashboard-alert-text">
+                  You have
+                  <b>{{ player.topSponsorReward }} MTR</b> unclaimed Top
+                  Investor Reward
+                </span>
+              </div>
+              <button
+                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
+                @click="claimTopSponsorReward"
+              >
+                Claim
+              </button>
+            </div>
           </div>
         </div>
 
@@ -51,7 +171,7 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="Number(player.totalInvestment)"
                           :options="{ separator: ',' }"
                         />
@@ -65,7 +185,7 @@
                       <td>
                         <span class="text-gradient-warning">
                           <i-count-up
-                            :delay="3000"
+                            :delay="1000"
                             :end-val="Number(player.income)"
                             :options="{ separator: ',' }"
                           />
@@ -79,14 +199,14 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
-                          :end-val="Number(player.withdrawn)"
+                          :delay="1000"
+                          :end-val="player.totalWithdrawn"
                           :options="{ separator: ',' }"
                         />
                         MTR /
                         <i-count-up
-                          :delay="3000"
-                          :end-val="Number(player.incomeLimit.toFixed(2))"
+                          :delay="1000"
+                          :end-val="player.totalWithdrawn + player.incomeLimit"
                           :options="{ separator: ',' }"
                         />
                         MTR
@@ -120,8 +240,8 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
-                          :end-val="Number(player.directPartners)"
+                          :delay="1000"
+                          :end-val="player.totalDirects"
                           :options="{ separator: ',' }"
                         />
                       </td>
@@ -132,8 +252,8 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
-                          :end-val="Number(player.totalTeamPartners)"
+                          :delay="1000"
+                          :end-val="player.totalDirects"
                           :options="{ separator: ',' }"
                         />
                       </td>
@@ -144,8 +264,8 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
-                          :end-val="Number(player.volumeOfDirects)"
+                          :delay="1000"
+                          :end-val="player.volumeOfDirects"
                           :options="{ separator: ',' }"
                         />
                         MTR
@@ -166,24 +286,22 @@
                   <thead>
                     <tr>
                       <th scope="col">{{ $t("dashboard.package") }}</th>
-                      <th scope="col">%</th>
+                      <th scope="col">Daily ROI</th>
                       <th scope="col">{{ $t("dashboard.investment") }}</th>
-                      <th scope="col">{{ $t("dashboard.last") }}</th>
-                      <th scope="col">{{ $t("dashboard.withdrawal") }}</th>
+                      <th scope="col">Withdrawn</th>
                       <th scope="col" class="text-left" colspan="2">
-                        {{ $t("dashboard.date") }}
+                        Pending Income
                       </th>
-                      <th style="width: 25px"></th>
                     </tr>
                   </thead>
-                  <tbody v-if="depositsWithPlans != 0">
+                  <tbody v-if="depositsWithPlans.length != 0">
                     <tr
                       v-for="(deposit, index) of depositsWithPlans"
                       :key="index"
                       class="text-align-center"
                     >
-                      <td style="width: 128px">
-                        <div class="square-block mt-0">
+                      <td style="width: 64px" class="pr-0">
+                        <div class="square-block m-0 p-0" style="width: 64px;">
                           <img
                             :src="deposit.img"
                             alt=""
@@ -192,16 +310,23 @@
                           />
                         </div>
                       </td>
-                      <td>{{ deposit.title }}</td>
                       <td>
                         {{ deposit.roi }} % <br />( +{{ deposit.dailyIncome }}
-                        MTR)
+                        MTR )
                       </td>
                       <td class="text-uppercase">{{ deposit.amount }} MTR</td>
                       <td>
-                        {{ deposit.firstDate }}
+                        {{ deposit.withdrawn.toFixed(0) }} / {{ deposit.maxIncome.toFixed(0) }} MTR
                       </td>
                       <td>{{ deposit.pendingIncome.toFixed(2) }} MTR</td>
+                      <td>
+                        <button
+                          class="btn btn-danger-second btn-sm text-uppercase No shadow"
+                          @click="claim(index)"
+                        >
+                          Claim
+                        </button>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -212,7 +337,7 @@
                 </button>
                 <div v-else>
                   <h5 class="text-uppercase mb-5">
-                    <small> YOU have no investments yet </small>
+                    <small>YOU have no investments yet</small>
                   </h5>
                   <nuxt-link
                     :to="{ path: '/', hash: 'investPacks' }"
@@ -264,11 +389,44 @@ export default {
     ...mapActions({
       loadStats: "stats/load",
     }),
-    sum(x, y) {
-      return x + y;
-    },
     async claim(id) {
       this.$contracts.megatron().withdrawByPlan(id).send({
+        from: this.address,
+        feeLimit: 4e8,
+      });
+    },
+    async claimDirectReferralReward() {
+      this.$contracts
+        .megatron()
+        .withdrawDirectReferralReward()
+        .send({
+          from: this.address,
+          feeLimit: 4e8,
+        });
+    },
+    async claimMatchingReferralReward() {
+      this.$contracts
+        .megatron()
+        .withdrawMatchingReferralReward()
+        .send({
+          from: this.address,
+          feeLimit: 4e8,
+        });
+    },
+    async claimTopInvestorReward() {
+      this.$contracts.megatron().withdrawTopInvestorReward().send({
+        from: this.address,
+        feeLimit: 4e8,
+      });
+    },
+    async claimTopPromoterReward() {
+      this.$contracts.megatron().withdrawTopPromoterReward().send({
+        from: this.address,
+        feeLimit: 4e8,
+      });
+    },
+    async claimSuperBonusReward() {
+      this.$contracts.megatron().withdrawSuperBonusReward().send({
         from: this.address,
         feeLimit: 4e8,
       });
@@ -284,11 +442,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.btn {
-  &-sm {
-    padding: 5px 22px;
-    border-radius: 4px;
-  }
+.btn-sm {
+  padding: 5px 22px;
+  border-radius: 4px;
 }
 .table td {
   border-bottom: 1px solid $table-border-color !important;

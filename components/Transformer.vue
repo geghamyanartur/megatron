@@ -117,7 +117,7 @@
               <p class="small mb-0">{{ $t("transformer.card.payout") }}</p>
               <p class="small mb-0">
                 <i-count-up
-                  :delay="3000"
+                  :delay="1000"
                   :end-val="Number(player.totalTeamPartners)"
                   :options="{ separator: ',' }"
                 />
@@ -135,7 +135,7 @@
                       >
                     </td>
                     <td class="font-weight-bold"><i-count-up
-                        :delay="3000"
+                        :delay="1000"
                         :end-val="0"
                         :options="{ separator: ',' }"
                       /></td>
@@ -148,7 +148,7 @@
                       >
                     </td>
                     <td class="font-weight-bold"><i-count-up
-                        :delay="3000"
+                        :delay="1000"
                         :end-val="0"
                         :options="{ separator: ',' }"
                       /></td>
@@ -161,7 +161,7 @@
                       >
                     </td>
                     <td class="font-weight-bold"><i-count-up
-                        :delay="3000"
+                        :delay="1000"
                         :end-val="0"
                         :options="{ separator: ',' }"
                       /></td>

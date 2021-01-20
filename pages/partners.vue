@@ -7,12 +7,7 @@
             <statistics icon="add-user" :title="$t('partners.title_ref')">
               <div class="text-center p-4 small">
                 <u v-if="player">
-                  <i-count-up
-                    :delay="3000"
-                    :end-val="Number(player.referrer)"
-                    :options="{ separator: ',' }"
-                  />
-                  <!-- {{ player.referrer }} -->
+                  {{ player.referrer }}
                 </u>
                 <button
                   v-else
@@ -105,14 +100,14 @@
                       <td class="font-weight-bold text-center">#{{ n }}</td>
                       <td class="text-uppercase font-weight-bold text-center">
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="0"
                           :options="{ separator: ',' }"
                         />
                       </td>
                       <td class="text-uppercase text-center">
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="0"
                           :options="{ separator: ',' }"
                         />

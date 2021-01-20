@@ -38,7 +38,7 @@
                     <p>{{ $t("planets.period") }}</p>
                     <p class="planet-block-border-text font-weight-bold">
                       <i-count-up
-                        :delay="3000"
+                        :delay="1000"
                         :end-val="150"
                         :options="{ separator: ',' }"
                       />
@@ -55,7 +55,7 @@
                 <p class="mt-5 pl-3 small text-white">
                   {{ $t("planets.invest") }}
                   <i-count-up
-                    :delay="3000"
+                    :delay="1000"
                     :end-val="Number(planet.minInvest)"
                     :options="{ separator: ',' }"
                   />
@@ -64,7 +64,7 @@
                   <span v-if="planet.maxInvest"
                     >-
                     <i-count-up
-                      :delay="3000"
+                      :delay="1000"
                       :end-val="Number(planet.maxInvest)"
                       :options="{ separator: ',' }"
                     />

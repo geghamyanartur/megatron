@@ -18,7 +18,9 @@
                     <div
                       class="top-block-border second-footer text-gradient-warning w-100"
                     >
-                      <span class="time-item">{{ $t("header.time.hour") }}</span>
+                      <span class="time-item">{{
+                        $t("header.time.hour")
+                      }}</span>
                       <span class="time-item">{{ $t("header.time.min") }}</span>
                       <span class="time-item">{{ $t("header.time.sec") }}</span>
                     </div>
@@ -35,8 +37,8 @@
                     <div class="top-block-border second-body d-flex">
                       <div class="total-invest">
                         <i-count-up
-                          :delay="3000"
-                          :end-val="stats.totalInvestment"
+                          :delay="1000"
+                          :end-val="stats.dailyPool"
                           :options="{ separator: ',' }"
                         />
                         MTR
@@ -45,7 +47,12 @@
                     <div
                       class="top-block-border second-footer text-gradient-warning"
                     >
-                      459 479 MTR per pool
+                      <i-count-up
+                        :delay="1000"
+                        :end-val="stats.dailyPool / 5"
+                        :options="{ separator: ',' }"
+                      />
+                      MTR per pool
                     </div>
                   </div>
                 </div>
@@ -76,25 +83,24 @@
                     <div>
                       <div
                         class="d-flex align-items-center justify-content-between p-32 border-top"
-                        v-for="n in 3"
-                        :key="n"
+                        v-for="l in topSponsors[index]"
+                        :key="l.id"
                       >
                         <div class="w-100">
                           <span class="text-gradient-warning-border">
-                            {{ address.slice(0, 6) }}....{{
-                              address.slice(-4, address.length)
-                            }}
+                            {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
                           </span>
                         </div>
-                          <i-count-up class="mx-3 w-100 text-center"
-                            :delay="3000"
-                            :end-val="n + 2"
-                            :options="{ separator: ',' }"
-                          />
+                        <i-count-up
+                          class="mx-3 w-100 text-center"
+                          :delay="1000"
+                          :end-val="l.amt"
+                          :options="{ separator: ',' }"
+                        />
                         <span class="text-nowrap w-100 text-right">
                           <i-count-up
-                            :delay="3000"
-                            :end-val="1900"
+                            :delay="1000"
+                            :end-val="rewardByPlace(l.id)"
                             :options="{ separator: ',' }"
                           />
                           MTR
@@ -109,25 +115,24 @@
                     <div>
                       <div
                         class="d-flex align-items-center justify-content-between p-32 border-top"
-                        v-for="n in 3"
-                        :key="n"
+                        v-for="l in topInvestors[index]"
+                        :key="l.id"
                       >
                         <div class="w-100">
                           <span class="text-gradient-warning-border">
-                            {{ address.slice(0, 6) }}....{{
-                              address.slice(-4, address.length)
-                            }}
+                            {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
                           </span>
                         </div>
-                          <i-count-up class="mx-3 w-100 text-center"
-                            :delay="3000"
-                            :end-val="n + 2"
-                            :options="{ separator: ',' }"
-                          />
+                        <i-count-up
+                          class="mx-3 w-100 text-center"
+                          :delay="1000"
+                          :end-val="l.amt"
+                          :options="{ separator: ',' }"
+                        />
                         <span class="text-nowrap w-100 text-right">
                           <i-count-up
-                            :delay="3000"
-                            :end-val="1900"
+                            :delay="1000"
+                            :end-val="rewardByPlace(l.id)"
                             :options="{ separator: ',' }"
                           />
                           MTR
@@ -167,16 +172,24 @@ export default {
     ...mapGetters({
       isConnected: "auth/isConnected",
       stats: "stats/data",
+      topSponsors: "stats/topSponsors",
+      topInvestors: "stats/topInvestors",
     }),
   },
   async mounted() {
-    this.loadStats();
+    await this.loadStats();
+    await this.loadLeaderboard();
   },
 
   methods: {
     ...mapActions({
       loadStats: "stats/load",
+      loadLeaderboard: "stats/loadLeaderboard",
     }),
+    rewardByPlace(i) {
+      const percent = [50, 30, 20][i];
+      return ((this.stats.dailyPool / 5) * percent) / 100 / 10;
+    },
   },
 };
 </script>

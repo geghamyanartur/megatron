@@ -30,7 +30,7 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="Number(player.totalInvestment)"
                           :options="{ separator: ',' }"
                         />
@@ -45,7 +45,7 @@
                       <td>
                         <span class="text-gradient-warning">
                           <i-count-up
-                            :delay="3000"
+                            :delay="1000"
                             :end-val="Number(player.income)"
                             :options="{ separator: ',' }"
                           />
@@ -59,14 +59,14 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="Number(player.withdrawn)"
                           :options="{ separator: ',' }"
                         />
                         <!-- {{ player.withdrawn }}  -->
                         MTR /
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="Number(player.incomeLimit.toFixed(2))"
                           :options="{ separator: ',' }"
                         />
@@ -105,7 +105,7 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="Number(player.directPartners)"
                           :options="{ separator: ',' }"
                         />
@@ -117,7 +117,7 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="Number(player.totalTeamPartners)"
                           :options="{ separator: ',' }"
                         />
@@ -130,7 +130,7 @@
                       </td>
                       <td>
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="Number(player.volumeOfDirects)"
                           :options="{ separator: ',' }"
                         />
@@ -198,7 +198,7 @@
                       <td class="font-weight-bold">#{{ n }}</td>
                       <td class="text-uppercase font-weight-bold text-right">
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="1900"
                           :options="{ separator: ',' }"
                         />
@@ -225,7 +225,7 @@
                       <td class="font-weight-bold">#{{ n }}</td>
                       <td class="text-uppercase font-weight-bold text-right">
                         <i-count-up
-                          :delay="3000"
+                          :delay="1000"
                           :end-val="1900"
                           :options="{ separator: ',' }"
                         />
