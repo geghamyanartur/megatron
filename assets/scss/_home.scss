@@ -76,9 +76,8 @@
     line-height: 159.1%;
     text-align: center;
     background: #08071a;
-    
+
     @include media-breakpoint-up(lg) {
-      background: none;
       font-size: 36px;
     }
     &:after {
@@ -429,7 +428,7 @@
     background-repeat: no-repeat, repeat-x, repeat-y;
     transform: skew(35deg);
   }
- 
+
   &-title {
     font-size: 18px;
     line-height: 22px;
@@ -498,10 +497,8 @@
 .transformer {
   // padding: 0 0 455px;
   margin-bottom: 80px;
-  background-image: 
-    url("~assets/images/net-horizontal.png"),
-    url("~assets/images/smoke-1.png"),
-    url("~assets/images/second-hero.png");
+  background-image: url("~assets/images/net-horizontal.png"),
+    url("~assets/images/smoke-1.png"), url("~assets/images/second-hero.png");
 
   background-size: auto;
   background-position: right 62%, right top, right top;
@@ -605,5 +602,4 @@
   @include media-breakpoint-down(md) {
     border-left: none;
   }
-
 }
