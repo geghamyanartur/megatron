@@ -34,7 +34,8 @@
               <div class="d-xl-flex text-center align-items-center p-4">
                 <p class="mb-xl-0 pr-2 small">
                   <u ref="refId">
-                    {{ refLink }}
+                    {{ refLink.slice(4, 0)
+                    }}{{ refLink.slice(-30, refLink.length) }}
                   </u>
                 </p>
                 <div class="tooltip-container ml-auto">
@@ -42,7 +43,7 @@
                     class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
                     @click="copyLink"
                   >
-                    <span class="btn-outline-danger-text px-4 py-1 ">
+                    <span class="btn-outline-danger-text px-4 py-1">
                       {{ $t("partners.copy") }}
                     </span>
                   </button>
@@ -56,7 +57,9 @@
               <div class="table-responsive">
                 <table class="table p-2">
                   <tbody v-if="!isPartnersAre" class="text-center">
-                    <p class="mb-0 mt-3 text-uppercase">{{ $t("partners.text") }}</p>
+                    <p class="mb-0 mt-3 text-uppercase">
+                      {{ $t("partners.text") }}
+                    </p>
                   </tbody>
                   <tbody v-else>
                     <tr>
@@ -64,7 +67,9 @@
                         <span class="pl-3"> #1 </span>
                       </td>
                       <td>
-                        <span class="text-uppercase text-gradient-warning-border">
+                        <span
+                          class="text-uppercase text-gradient-warning-border"
+                        >
                           {{ $t("partners.address") }}
                         </span>
                       </td>
@@ -137,7 +142,7 @@ export default {
   },
   computed: {
     refLink() {
-      return `${window.location.origin}/?r=${this.address}`;
+      return `${location.origin}/?r=${this.address}`;
     },
   },
   methods: {
