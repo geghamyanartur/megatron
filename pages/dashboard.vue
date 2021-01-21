@@ -1,5 +1,5 @@
 <template>
-  <section class="main mt-md-n4 animate__animated animate__fadeInUp">
+  <section class="main mt-lg-n4 animate__animated animate__fadeInUp">
     <div class="container">
       <div class="col-lg-11 p-0 m-auto">
         <div class="dashboard-alert-size">
