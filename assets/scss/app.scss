@@ -46,7 +46,7 @@ body {
   height: 100%;
   width: 100%;
   overflow-y: scroll;
-  scroll-behavior: smooth
+  scroll-behavior: smooth;
 }
 
 #app {
@@ -456,7 +456,7 @@ input {
     }
   }
 
-  .btn {
+  & .btn {
     border-radius: unset;
     @include media-breakpoint-up(lg) {
       padding-top: 0;
@@ -471,17 +471,19 @@ input {
   }
 
   &-address {
-    background-color: #232435 !important;
-    width: 225px;
+    background-color: $dark;
     padding: 26px 30px;
-    text-align: left !important;
-    left: -70px !important;
+    text-align: left;
+    left: 0;
+    right: 0;
     font-size: 15px;
-    border-radius: 15px;
-    top: 175%;
+    top: 98%;
     margin-top: 0;
+    border-radius: 0;
+    
+
     &:before {
-      content: "";
+      content: none;
       position: absolute;
       top: -28px;
       left: 50%;
@@ -489,10 +491,39 @@ input {
       z-index: 1;
       border: 15px solid;
       border-color: transparent transparent #232435 transparent;
+      @include media-breakpoint-up(lg) {
+        content: "";
+      }
     }
+
+    @include media-breakpoint-up(lg) {
+      border-radius: 15px;
+      width: 220px;
+      top: 175%;
+      left: auto;
+      right: -70px;
+      background: #232435;
+    }
+
+    &-content {
+      position: static;
+      z-index: 9999;
+      @include media-breakpoint-up(lg) {
+        position: relative;
+      }
+    }
+
     &-icon {
       width: 18px;
       height: 18px;
+    }
+    &-item {
+      width: 200px;
+      transform: translateX(calc(50% - 50px));
+      @include media-breakpoint-up(lg) {
+        width: auto;
+        transform: translateX(0);
+      }
     }
   }
 }
@@ -543,7 +574,7 @@ input {
 .table {
   font-size: 14px;
   border-color: $table-border-color;
- 
+
   td,
   th {
     border-color: $table-border-color;
@@ -552,7 +583,7 @@ input {
     border-top: 0;
     white-space: nowrap;
   }
-  
+
   th {
     text-transform: uppercase;
   }
@@ -647,5 +678,12 @@ input {
     //     border: 1px solid #000000;
     //     overflow: hidden;
     // }
+  }
+}
+.fixed {
+  &-lg-static {
+    @include media-breakpoint-up(lg) {
+      position: static;
+    }
   }
 }

@@ -28,19 +28,7 @@
     &.ovaled {
       padding: 11%;
     }
-    &.left{
-      margin-left:10px;
-    }
-	  // animation: rotateAnimation 1s linear infinite;
   }
-}
-@keyframes rotateAnimation {
-	0% {transform: rotateY(0deg); }
-  50% {transform: rotateY(45deg); }
-  50% {transform: rotateY(90deg); }
-	75% {transform: rotateY(45deg); }
-	100% {transform: rotateY(0deg); }
-  
 }
 
 .rectangle {
@@ -99,7 +87,7 @@
     display: inline-block;
     &:hover {
       & .tooltip {
-        visibility: visible; 
+        visibility: visible;
         opacity: 1;
       }
     }
@@ -119,5 +107,12 @@
 
   &-point {
     width: 20px;
+  }
+}
+
+section {
+  margin-top: 155px;
+  @include media-breakpoint-up(lg) {
+    margin-top: 0;
   }
 }
