@@ -12,7 +12,7 @@ export const PLANETS = [
     title: "SOLARIS",
     roi: 1.5,
     btnClass: "btn-warning",
-    planetClass: "",
+    planetClass: "left",
     mtrPercent: 1,
     minInvest: 10,
     maxInvest: 25000,
