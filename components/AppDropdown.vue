@@ -13,7 +13,7 @@
       class="dropdown-menu shadow dropdown-address"
       :class="{ show: isAddresActive }"
     >
-      <div class="dropdown-address-item mr-lg-0 mr-auto ml-auto mb-3">
+      <div class="dropdown-address-item  mb-3">
         <img
           src="~/assets/images/icon/layout-module.svg"
           class="dropdown-address-icon mr-3"
@@ -21,12 +21,12 @@
         <nuxt-link
           to="/dashboard"
           class="text-gradient-secondary pb-1"
-          @click.native="handleNavBar"
+         @click.native="handleNavBar"
         >
           Dashboard
         </nuxt-link>
       </div>
-      <div class="dropdown-address-item mr-lg-0 mr-auto ml-auto">
+      <div class="dropdown-address-item ">
         <img
           src="~/assets/images/icon/messenger.svg"
           class="dropdown-address-icon mr-3"

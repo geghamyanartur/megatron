@@ -67,7 +67,7 @@
             >
               {{ $t("unlock_wallet") }}
             </button>
-            <app-dropdown v-else  class="d-none d-lg-block"/>
+            <app-dropdown v-else class="d-none d-lg-block" />
           </div>
 
           <div
@@ -104,8 +104,13 @@
           </div>
         </div>
 
-        <app-dropdown v-if="adress" class="d-lg-none d-block" />
-    
+        <app-dropdown
+          v-if="address"
+          class="d-lg-none d-block mr-4"
+          @click="handleNavBar"
+          :class="{ show: isDropdownActive }"
+        />
+
         <button
           class="navbar-toggler"
           :class="{ 'navbar-toggler-active': isNavbarOpen }"
@@ -173,7 +178,6 @@ export default {
       if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
-  
       } else {
         document.getElementById("__nuxt").style.overflow = "auto";
         document.getElementById("__nuxt").style.touchAction = "auto";
