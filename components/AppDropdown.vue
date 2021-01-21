@@ -3,6 +3,7 @@
     <button
       class="text-gradient-warning-border mb-0 shadow-none btn p-0 border-0"
       @click="(isAddresActive = !isAddresActive), (isDropdownActive = false)"
+      
     >
       <small>
         {{ address.slice(0, 6) }}....{{ address.slice(-4, address.length) }}
