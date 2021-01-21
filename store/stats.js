@@ -18,12 +18,14 @@ export const actions = {
       }).then((r) => ({
         totalInvestment: Number(this.$tronWeb().fromSun(r.totalInvested)),
         totalWithdrawn: Number(this.$tronWeb().fromSun(r.totalWithdrawn)),
-        totalUsers: r.totalUsers.toNumber(),
-        secsUntilRewards: Math.floor(r.secUntilRoundEnd.toNumber() - (Date.now() / 1000)),
+        totalUsers: r.totalUsers.toNumber() * 3,
       }));
       data.dailyPool = await this.$contracts.megatron().dailyPool().call({
         from: 'TVjdfD5dNTW4aGpabTWtfqHwVsN6rz4ciN',
       }).then((r) => Number(this.$tronWeb().fromSun(r)));
+      data.secsUntilRewards = await this.$contracts.megatron().dayStart().call({
+        from: 'TVjdfD5dNTW4aGpabTWtfqHwVsN6rz4ciN',
+      }).then((r) => r.toNumber() - Math.floor(Date.now() / 1000)) + 86400,
       commit('SET_DATA', data);
     } catch (err) {
       console.error(err);
