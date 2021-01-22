@@ -24,6 +24,7 @@
           id="collapsibleNavbar"
           class="collapse navbar-collapse justify-content-end text-center"
           :class="{ show: isNavbarOpen }"
+          v-click-outside="externalClick"
         >
           <ul class="navbar-nav">
             <li class="nav-item">
@@ -76,6 +77,7 @@
             <div class="dropdown">
               <button
                 id="dropdownMenuButton"
+                 v-click-outside="submit"
                 class="btn text-primary dropdown-toggle text-uppercase ml-lg-4"
                 type="button"
                 @click="isDropdownActive = !isDropdownActive"
@@ -86,6 +88,8 @@
               <div
                 class="dropdown-menu shadow-primary"
                 :class="{ show: isDropdownActive }"
+               
+
               >
                 <nuxt-link
                   v-for="locale of $i18n.locales"
@@ -166,7 +170,7 @@ export default {
     },
     handleNavBar(e) {
       this.isNavbarOpen = !this.isNavbarOpen;
-      this.isAddresActive = !this.isAddresActive;
+      this.isAddresActive = false;
       this.isDropdownActive = false;
 
       if (e.target.hash) {
@@ -183,7 +187,12 @@ export default {
         document.getElementById("__nuxt").style.touchAction = "auto";
       }
     },
+    externalClick() {
+      this.isNavbarOpen = false;
+    },
+    submit() {
+      this.isDropdownActive = false;
+    },
   },
 };
 </script>
-

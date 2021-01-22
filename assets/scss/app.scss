@@ -479,8 +479,7 @@ input {
     font-size: 15px;
     top: 98%;
     margin-top: 0;
-    border-radius: 0;
-    
+    border-radius: 0;    
 
     &:before {
       content: none;
@@ -507,7 +506,6 @@ input {
 
     &-content {
       position: static;
-      z-index: 9999;
       @include media-breakpoint-up(lg) {
         position: relative;
       }
