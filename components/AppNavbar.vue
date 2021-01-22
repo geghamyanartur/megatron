@@ -1,24 +1,22 @@
 <template>
   <header id="header" class="fixed-lg-static fixed-top">
     <div class="navbar navbar-expand-lg">
-      <div class="container mb-3">
-        <nuxt-link
-          class="navbar-brand animate__animated animate__fadeInLeft"
-          to="/"
-        >
-          <img
-            class="w-100 d-none d-lg-block"
-            src="~/assets/images/icon/logo-text.svg"
-          />
-          <img
-            class="w-100 d-block d-lg-none"
-            src="~/assets/images/icon/logo.svg"
-          />
-          <!-- <p class="navbar-brand-text">
-            <span class="mega-text">mega</span>
-            tron
-          </p> -->
-        </nuxt-link>
+      <div class="container mb-3 flex-nowrap">
+        <div class="w-100 w-lg-auto">
+          <nuxt-link
+            class="navbar-brand animate__animated animate__fadeInLeft"
+            to="/"
+          >
+            <img
+              class="w-100 d-none d-lg-block"
+              src="~/assets/images/icon/logo-text.svg"
+            />
+            <img
+              class="w-100 d-block d-lg-none"
+              src="~/assets/images/icon/logo.svg"
+            />
+          </nuxt-link>
+        </div>
 
         <div
           id="collapsibleNavbar"
@@ -67,7 +65,7 @@
             >
               {{ $t("unlock_wallet") }}
             </button>
-            <app-dropdown v-else  class="d-none d-lg-block"/>
+            <app-dropdown v-else class="d-none d-lg-block" />
           </div>
 
           <div
@@ -103,21 +101,24 @@
             </div>
           </div>
         </div>
+        <div class="w-100 text-center d-lg-none d-block">
+          <app-dropdown v-if="address" />
+        </div>
 
-        <app-dropdown v-if="address" class="d-lg-none d-block" />
-    
-        <button
-          class="navbar-toggler"
-          :class="{ 'navbar-toggler-active': isNavbarOpen }"
-          type="button"
-          data-toggle="collapse"
-          data-target="#collapsibleNavbar"
-          @click="handleNavBar"
-        >
-          <span class="navbar-toggler-icon"></span>
-          <span class="navbar-toggler-icon"></span>
-          <span class="navbar-toggler-icon"></span>
-        </button>
+        <div class="w-100 text-right d-lg-none d-block">
+          <button
+            class="navbar-toggler"
+            :class="{ 'navbar-toggler-active': isNavbarOpen }"
+            type="button"
+            data-toggle="collapse"
+            data-target="#collapsibleNavbar"
+            @click="handleNavBar"
+          >
+            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -173,7 +174,6 @@ export default {
       if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
-  
       } else {
         document.getElementById("__nuxt").style.overflow = "auto";
         document.getElementById("__nuxt").style.touchAction = "auto";

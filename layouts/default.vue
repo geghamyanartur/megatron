@@ -18,7 +18,7 @@
         justify-content: center;
       "
     >
-      <div style="max-width: 400px;">
+      <div style="max-width: 400px">
         <h1>Megatron is back<br />🚀🚀</h1>
         <p>Please upgrade your account to continue earning</p>
         <button

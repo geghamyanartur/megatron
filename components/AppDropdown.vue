@@ -9,7 +9,6 @@
       </small>
     </button>
     <transition name="fade">  
-       
       <div
         v-if="isAddresActive"
         class="dropdown-menu shadow dropdown-address show overflow-hidden p-0 border-0"

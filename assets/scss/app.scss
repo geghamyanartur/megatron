@@ -46,7 +46,7 @@ body {
   height: 100%;
   width: 100%;
   overflow-y: scroll;
-  scroll-behavior: smooth
+  scroll-behavior: smooth;
 }
 
 #app {
@@ -743,5 +743,10 @@ input {
     @include media-breakpoint-up(lg) {
       position: static;
     }
+  }
+}
+.w-lg-auto {
+  @include media-breakpoint-up(lg) {
+    width: auto !important;
   }
 }
