@@ -46,6 +46,7 @@
     "nuxt-i18n": "^6.16.0",
     "openzeppelin-solidity": "3.1.0",
     "tronweb": "^3.0.0",
+    "v-click-outside": "^3.1.2",
     "vue-countup-v2": "^4.0.0",
     "vue-scrollto": "^2.20.0",
     "vue2-perfect-scrollbar": "^1.5.0"

@@ -86,7 +86,9 @@ module.exports = {
     "~/plugins/tronweb",
     // '~/plugins/ipfs',
     "~/plugins/numbers",
+    "~/plugins/vClickOutside",
   ],
+ 
   /*
    ** Nuxt.js dev-modules
    */

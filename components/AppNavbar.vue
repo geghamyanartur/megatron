@@ -78,17 +78,14 @@
                 id="dropdownMenuButton"
                 class="btn text-primary dropdown-toggle text-uppercase ml-lg-4"
                 type="button"
-                @click="
-                  (isDropdownActive = !isDropdownActive),
-                    (isAddresActive = false)
-                "
+                @click="isDropdownActive = !isDropdownActive"
               >
                 {{ $i18n.locale }}
               </button>
+
               <div
                 class="dropdown-menu shadow-primary"
                 :class="{ show: isDropdownActive }"
-                aria-labelledby="dropdownMenuButton"
               >
                 <nuxt-link
                   v-for="locale of $i18n.locales"
@@ -131,8 +128,12 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import AppDropdown from "~/components/AppDropdown";
+import vClickOutside from "v-click-outside";
 
 export default {
+  directives: {
+    clickOutside: vClickOutside.directive,
+  },
   data() {
     return {
       menuItems: [],
@@ -150,7 +151,6 @@ export default {
       address: "auth/address",
     }),
   },
-
   methods: {
     langDropdown() {
       this.isAddresActive = false;
@@ -186,3 +186,4 @@ export default {
   },
 };
 </script>
+

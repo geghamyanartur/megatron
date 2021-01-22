@@ -1,9 +1,12 @@
 <template>
-  <div class="dropdown-address-content">
+  <div
+    class="dropdown-address-content"
+    v-click-outside="externalClick"
+    id="test"
+  >
     <button
       class="text-gradient-warning-border mb-0 shadow-none btn p-0 border-0"
       @click="(isAddresActive = !isAddresActive), (isDropdownActive = false)"
-      
     >
       <small>
         {{ address.slice(0, 6) }}....{{ address.slice(-4, address.length) }}
@@ -14,7 +17,7 @@
       class="dropdown-menu shadow dropdown-address"
       :class="{ show: isAddresActive }"
     >
-      <div class="dropdown-address-item  mb-3">
+      <div class="dropdown-address-item mb-3">
         <img
           src="~/assets/images/icon/layout-module.svg"
           class="dropdown-address-icon mr-3"
@@ -27,7 +30,7 @@
           Dashboard
         </nuxt-link>
       </div>
-      <div class="dropdown-address-item ">
+      <div class="dropdown-address-item">
         <img
           src="~/assets/images/icon/messenger.svg"
           class="dropdown-address-icon mr-3"
@@ -52,8 +55,6 @@ export default {
       menuItems: [],
       isAddresActive: false,
       isDropdownActive: false,
-      isNavbarOpen: false,
-      isModalOpen: false,
     };
   },
   computed: {
@@ -61,32 +62,19 @@ export default {
       address: "auth/address",
     }),
   },
-
   methods: {
+    externalClick() {
+      document.getElementById("test").style.display = "none";
+      this.isAddresActive = false;
+      // this.isDropdownActive= false;
+    },
     ...mapActions({
       login: "auth/login",
     }),
-    handleUnlock() {
-      this.$nuxt.$emit("openUnlockPopup");
-    },
-    handleNavBar(e) {
-      this.isNavbarOpen = !this.isNavbarOpen;
+
+    handleNavBar() {
       this.isAddresActive = false;
       this.isDropdownActive = false;
-
-      if (e.target.hash) {
-        let element = document.getElementById("faq");
-        if (element) {
-          element.scrollIntoView(true);
-        }
-      }
-      if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
-        document.getElementById("__nuxt").style.overflow = "hidden";
-        document.getElementById("__nuxt").style.touchAction = "none";
-      } else {
-        document.getElementById("__nuxt").style.overflow = "auto";
-        document.getElementById("__nuxt").style.touchAction = "auto";
-      }
     },
   },
 };
