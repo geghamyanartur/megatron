@@ -77,7 +77,7 @@
             <div class="dropdown">
               <button
                 id="dropdownMenuButton"
-                 v-click-outside="submit"
+                v-click-outside="submit"
                 class="btn text-primary dropdown-toggle text-uppercase ml-lg-4"
                 type="button"
                 @click="isDropdownActive = !isDropdownActive"
@@ -88,8 +88,6 @@
               <div
                 class="dropdown-menu shadow-primary"
                 :class="{ show: isDropdownActive }"
-               
-
               >
                 <nuxt-link
                   v-for="locale of $i18n.locales"

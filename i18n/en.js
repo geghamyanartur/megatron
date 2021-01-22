@@ -74,7 +74,7 @@ export default {
     count: "count",
     amount: "amount",
     joined_at: "joined at",
-    last_withdrawals: 'last 20 withdrawals',
+    last_withdrawals: "last 20 withdrawals",
     investments: "Investments",
   },
 
@@ -111,12 +111,14 @@ export default {
       {
         isVisible: false,
         question: "How to invest on desktop?",
-        answer: 'You can install the <a href="https://chrome.google.com/webstore/detail/tronlink/ibnejdfjmmkpcnlpebklmnkoeoihofec?utm_source=chrome-ntp-icon" target="_blank">TronLink</a> or <a href="https://chrome.google.com/webstore/detail/tronpay/gjdneabihbmcpobmfhcnljaojmgoihfk?hl=zh-CN" target="_blank">TronPay</a> extension on Chrome. After the installation, you can create a new TRX wallet or import an existing TRX wallet, and then transfer the TRX from the exchange to the wallet. Finally, login on TronLink or TronPay to browse this website and invest.',
+        answer:
+          'You can install the <a href="https://chrome.google.com/webstore/detail/tronlink/ibnejdfjmmkpcnlpebklmnkoeoihofec?utm_source=chrome-ntp-icon" target="_blank">TronLink</a> or <a href="https://chrome.google.com/webstore/detail/tronpay/gjdneabihbmcpobmfhcnljaojmgoihfk?hl=zh-CN" target="_blank">TronPay</a> extension on Chrome. After the installation, you can create a new TRX wallet or import an existing TRX wallet, and then transfer the TRX from the exchange to the wallet. Finally, login on TronLink or TronPay to browse this website and invest.',
       },
       {
         isVisible: false,
         question: "How to invest on mobile?",
-        answer: 'You can download <a href="http://www.mathwallet.org/en/" target="_blank">Math Wallet</a> or <a href="https://www.tronwallet.me/" target="_blank">TronWallet</a> app from application store. After the installation, you can create a new TRX wallet or import an existing TRX wallet, and then transfer the TRX from the exchange to the wallet. Finally, find Bank of TRON within the wallet app or browse our site with the browser in the app, and then go to invest or withdraw.',
+        answer:
+          'You can download <a href="http://www.mathwallet.org/en/" target="_blank">Math Wallet</a> or <a href="https://www.tronwallet.me/" target="_blank">TronWallet</a> app from application store. After the installation, you can create a new TRX wallet or import an existing TRX wallet, and then transfer the TRX from the exchange to the wallet. Finally, find Bank of TRON within the wallet app or browse our site with the browser in the app, and then go to invest or withdraw.',
       },
       {
         isVisible: false,
@@ -125,10 +127,9 @@ export default {
           "100% of funds are reserved for the future payouts! No founder or marketing fees are applied.",
       },
       {
-        question: "What is the refferal programm?",
+        question: "What is the referral program?",
         isVisible: false,
-        answer:
-          "MegaTron offers 30 lvl referral program.",
+        answer: "MegaTron offers 30 lvl referral program.",
       },
     ],
   },

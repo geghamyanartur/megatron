@@ -67,7 +67,7 @@ export default {
     count: "",
     amount: "",
     joined_at: "",
-    last_withdrawals: '',
+    last_withdrawals: "",
     investments: "",
   },
 
@@ -85,7 +85,7 @@ export default {
     total: "",
     volume: "",
 
-    title_investment:"",
+    title_investment: "",
     package: "",
     roi: "",
     investment: "",

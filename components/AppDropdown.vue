@@ -6,7 +6,7 @@
   >
     <button
       class="text-gradient-warning-border mb-0 shadow-none btn p-0 border-0"
-      @click="(isAddresActive = !isAddresActive)"
+      @click="isAddresActive = !isAddresActive"
     >
       <small>
         {{ address.slice(0, 6) }}....{{ address.slice(-4, address.length) }}
@@ -14,10 +14,10 @@
     </button>
 
     <div
-      class="dropdown-menu shadow dropdown-address" id="kk"
+      class="dropdown-menu shadow dropdown-address"
+      id="kk"
       :class="{ show: isAddresActive }"
-       @click="submit"
-
+      @click="submit"
     >
       <div class="dropdown-address-item mb-3">
         <img
@@ -77,11 +77,10 @@ export default {
     handleNavBar() {
       this.isAddresActive = false;
       this.isDropdownActive = false;
-
     },
-    submit () {
+    submit() {
       this.isNavbarOpen = false;
-    }
+    },
   },
 };
 </script>
