@@ -104,7 +104,7 @@
           </div>
         </div>
 
-        <app-dropdown v-if="adress" class="d-lg-none d-block" />
+        <app-dropdown v-if="address" class="d-lg-none d-block" />
     
         <button
           class="navbar-toggler"
