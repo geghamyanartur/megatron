@@ -13,7 +13,7 @@
       class="dropdown-menu shadow dropdown-address"
       :class="{ show: isAddresActive }"
     >
-      <div class="dropdown-address-item  mb-3">
+      <div class="dropdown-address-item mr-lg-0 mr-auto ml-auto mb-3">
         <img
           src="~/assets/images/icon/layout-module.svg"
           class="dropdown-address-icon mr-3"
@@ -26,7 +26,7 @@
           Dashboard
         </nuxt-link>
       </div>
-      <div class="dropdown-address-item ">
+      <div class="dropdown-address-item mr-lg-0 mr-auto ml-auto">
         <img
           src="~/assets/images/icon/messenger.svg"
           class="dropdown-address-icon mr-3"
