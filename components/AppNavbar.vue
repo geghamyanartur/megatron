@@ -104,13 +104,8 @@
           </div>
         </div>
 
-        <app-dropdown
-          v-if="address"
-          class="d-lg-none d-block mr-4"
-          @click="handleNavBar"
-          :class="{ show: isDropdownActive }"
-        />
-
+        <app-dropdown v-if="address" class="d-lg-none d-block" />
+    
         <button
           class="navbar-toggler"
           :class="{ 'navbar-toggler-active': isNavbarOpen }"
