@@ -1,5 +1,9 @@
 <template>
-  <header id="header" class="fixed-lg-static fixed-top">
+  <header 
+  id="header" 
+  class="fixed-lg-static fixed-top"
+  :class="{'bg-dark': isNavbarOpen}"
+  >
     <div id="navbar" class="navbar navbar-expand-lg">
       <div class="container flex-nowrap">
         <div class="w-100 w-lg-auto">
@@ -84,18 +88,20 @@
 
               <div
                 v-click-outside="langDropdownOutside"
-                class="dropdown-menu shadow-primary"
+                class="dropdown-menu shadow dropdown-language pb-3 pl-3 pr-2"
                 :class="{ show: isDropdownActive }"
               >
-                <nuxt-link
-                  v-for="locale of $i18n.locales"
-                  :key="locale.code"
-                  class="dropdown-item"
-                  :to="switchLocalePath(locale.code)"
-                  @click.native="handleNavBar"
-                >
-                  {{ locale.name }}
-                </nuxt-link>
+                <div class="dropdown-language-content">
+                  <nuxt-link
+                    v-for="locale of $i18n.locales"
+                    :key="locale.code"
+                    class="dropdown-item dropdown-language-item"
+                    :to="switchLocalePath(locale.code)"
+                    @click.native="handleNavBar"
+                  >
+                    {{ locale.name }}
+                  </nuxt-link>
+                </div>
               </div>
             </div>
           </div>

@@ -2,7 +2,6 @@
   <div
     class="dropdown-address-content"
     v-click-outside="handle"
-    id="test"
   >
     <button
       class="text-gradient-warning-border mb-0 shadow-none btn p-0 border-0"
