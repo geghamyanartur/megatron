@@ -31,8 +31,8 @@
                 type="text"
                 :value="refLink"
               />
-              <div class="d-xl-flex text-center align-items-center p-4">
-                <p class="mb-xl-0 pr-2 small">
+              <div class="text-center p-4">
+                <p class="pr-2 small">
                   <u ref="refId">
                     {{ refLink }}
                   </u>

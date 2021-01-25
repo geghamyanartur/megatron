@@ -1,7 +1,7 @@
 <template>
   <header id="header" class="fixed-lg-static fixed-top">
-    <div class="navbar navbar-expand-lg">
-      <div class="container mb-3 flex-nowrap">
+    <div id="navbar" class="navbar navbar-expand-lg">
+      <div class="container flex-nowrap">
         <div class="w-100 w-lg-auto">
           <nuxt-link
             class="navbar-brand animate__animated animate__fadeInLeft"
@@ -78,7 +78,7 @@
                 type="button"
                 @click="
                   (isDropdownActive = !isDropdownActive),
-                    (isAddresActive = false)
+                  (isAddresActive = false)
                 "
               >
                 {{ $i18n.locale }}
@@ -170,7 +170,10 @@ export default {
         if (element) {
           element.scrollIntoView(true);
         }
-      }
+      } 
+      else if(e.target.classList.contains("nav-link")) {
+        document.getElementById('__nuxt').scrollTop = 0
+      } 
       if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
@@ -180,5 +183,21 @@ export default {
       }
     },
   },
+
+  mounted() {
+    document.getElementById('__nuxt').addEventListener('scroll',  function (e) {
+      let navbar = document.getElementById("navbar");
+      if( e.target.scrollTop > 0 ) {
+        navbar.classList.add('py-3');
+        navbar.classList.add('bg-dark');
+        navbar.classList.add('shadow-primary');
+      } else {
+        navbar.classList.remove('py-3');
+        navbar.classList.remove('bg-dark');
+        navbar.classList.remove('shadow-primary');         
+      }
+    });
+  },
 };
 </script>
+
