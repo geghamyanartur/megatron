@@ -15,9 +15,7 @@
 
     <div
       class="dropdown-menu shadow dropdown-address"
-      id="kk"
       :class="{ show: isAddresActive }"
-      @click="submit"
     >
       <div class="dropdown-address-item mb-3">
         <img
@@ -66,9 +64,7 @@ export default {
   },
   methods: {
     externalClick() {
-      document.getElementById("test").style.display = "none";
       this.isAddresActive = false;
-      // this.isDropdownActive= false;
     },
     ...mapActions({
       login: "auth/login",
@@ -78,9 +74,7 @@ export default {
       this.isAddresActive = false;
       this.isDropdownActive = false;
     },
-    submit() {
-      this.isNavbarOpen = false;
-    },
+  
   },
 };
 </script>

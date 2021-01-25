@@ -115,7 +115,6 @@
           :class="{ 'navbar-toggler-active': isNavbarOpen }"
           type="button"
           data-toggle="collapse"
-          data-target="#collapsibleNavbar"
           @click="handleNavBar"
         >
           <span class="navbar-toggler-icon"></span>
@@ -185,8 +184,10 @@ export default {
         document.getElementById("__nuxt").style.touchAction = "auto";
       }
     },
-    externalClick() {
-      this.isNavbarOpen = false;
+    externalClick(e) {
+      if (!e.target.classList.contains("navbar-toggler")) {
+        this.isNavbarOpen = false;
+      }
     },
     submit() {
       this.isDropdownActive = false;
