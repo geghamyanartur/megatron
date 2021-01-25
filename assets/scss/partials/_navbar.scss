@@ -1,10 +1,9 @@
 header .navbar {
   margin-bottom: 50px;
   padding-top: 28px;
+  padding-bottom: 28px;
   z-index: 999;
-  background: #000217;
-  box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
-
+  transition: .3s;
   @include media-breakpoint-up(lg) {
     margin-bottom: 127px;
     background: none;
@@ -66,12 +65,14 @@ header .navbar {
     transition: 0.5s;
     background-image: url("~assets/images/stars.png");
     background-size: cover;
+    padding-top: 40px;
     @include media-breakpoint-up(lg) {
       overflow: initial;
       flex-direction: row;
       position: static;
       background-image: none;
       background: none;
+      padding-top: 0;
     }
 
     &.show {
