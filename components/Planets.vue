@@ -146,25 +146,16 @@
 
 <script>
 import { PLANETS } from "@/constants/planets.js";
-import { mapGetters } from "vuex";
-import ICountUp from "vue-countup-v2";
+import player from "@/mixins/player";
 
 export default {
-  components: {
-    ICountUp,
-  },
   data() {
     return {
       planets: PLANETS,
     };
   },
+  mixins: [player],
   props: ["isAllVisible", "onInvest"],
-  computed: {
-    ...mapGetters({
-      player: "auth/player",
-      address: "auth/address",
-    }),
-  },
   methods: {
     dailyProfit(percent, investAmount) {
       return (percent * investAmount) / 100;

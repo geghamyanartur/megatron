@@ -220,13 +220,6 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 import player from "~/mixins/player";
-import Countdown from "~/components/Countdown";
-import Planets from "~/components/Planets";
-
-import FaqSection from "@/components/FaqSection";
-import Transformer from "@/components/Transformer";
-
-import ICountUp from "vue-countup-v2";
 
 const MESSAGES = {
   NO_TRONWEB: {
@@ -273,13 +266,6 @@ const MESSAGES = {
 };
 
 export default {
-  components: {
-    Countdown,
-    ICountUp,
-    Planets,
-    FaqSection,
-    Transformer,
-  },
   mixins: [player],
   data() {
     return {
