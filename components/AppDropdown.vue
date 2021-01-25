@@ -15,7 +15,6 @@
 
     <div
       class="dropdown-menu shadow dropdown-address"
-      id="kk"
       :class="{ show: isAddresActive }"
       @click="submit"
     >

@@ -437,22 +437,17 @@ input {
   }
 
   &-menu {
-    background-color: $dark;
-    left: auto;
     right: 0;
-    text-align: right;
-    top: 75%;
-    @include media-breakpoint-up(lg) {
-      margin-top: 30px;
-    }
+    text-align: left;
   }
-
+  
   &-item {
     color: $primary;
     font-size: 14px;
     padding-right: 32px;
     &:hover {
-      background-color: #7d889f;
+      background-color: transparent;
+      color: $secondary;
     }
   }
 
@@ -470,6 +465,7 @@ input {
     }
   }
 
+  &-language,
   &-address {
     background-color: $dark;
     padding: 26px 30px;
@@ -524,6 +520,47 @@ input {
       }
     }
   }
+
+  &-language {
+    right: -10px;
+    &::before{
+      left: auto;
+      right: 0;
+    }
+    &-item {
+      padding: 0 0 21px;
+      &:last-child {
+        padding-bottom: 8px;
+      }
+      &:hover {
+        color: $secondary;
+        text-decoration: none;
+      }
+    }
+    &-content {
+      max-height: 130px;
+      overflow-y: auto;
+      &::-webkit-scrollbar-track
+      {
+        border-radius: 10px;
+        background-color: $dark;
+      }
+
+      &::-webkit-scrollbar
+      {
+        width: 2px;
+        background-color: $dark;
+      }
+
+      &::-webkit-scrollbar-thumb
+      {
+        border-radius: 10px;
+        background-color: $primary;
+
+      }
+    }
+  }
+
 }
 
 .accordion {
