@@ -46,7 +46,7 @@ body {
   height: 100%;
   width: 100%;
   overflow-y: scroll;
-  scroll-behavior: smooth;
+  scroll-behavior: smooth
 }
 
 #app {
@@ -58,16 +58,20 @@ body {
   background-position: center, 88% top, left 0px, left 400px, 20px -60px;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
 }
+
 .small {
   font-size: 12px !important;
   font-family: "Montserrat";
+
   @include media-breakpoint-up(sm) {
     font-size: 14px !important;
     font-family: "Montserrat";
   }
+
   &er {
     font-size: 10px !important;
     font-family: "Montserrat";
+
     @include media-breakpoint-up(sm) {
       font-size: 12px !important;
       font-family: "Montserrat";
@@ -79,6 +83,7 @@ body {
   background: #060718;
   color: #9ba9ba;
   border: 0;
+
   &-header {
     font-size: 18px;
     font-weight: 600;
@@ -94,6 +99,7 @@ body {
   &,
   &-header {
     &.border {
+
       &,
       &-bottom,
       &-right,
@@ -106,6 +112,7 @@ body {
   .square-block {
     margin-bottom: 20px;
     margin-top: -60%;
+
     @include media-breakpoint-up(sm) {
       margin-top: -60%;
     }
@@ -117,6 +124,7 @@ input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+
 input {
   -moz-appearance: textfield;
 }
@@ -125,6 +133,7 @@ input {
   border-radius: 3px;
   // border: 0;
   font-size: 16px;
+
   @include media-breakpoint-up(sm) {
     border-radius: 3px;
     padding: 16px;
@@ -133,14 +142,17 @@ input {
 
   &-unlock-wallet {
     padding: 11px 30px;
+
     @include media-breakpoint-down(md) {
       padding: 17px 26px 16px 30px;
       font-size: 17px;
       text-transform: uppercase;
     }
   }
+
   &-unlock-link {
     margin-top: 80px;
+
     @include media-breakpoint-up(lg) {
       margin-top: 0;
     }
@@ -154,6 +166,7 @@ input {
     font-size: 16px;
     line-height: 20px;
     padding: 20px 52px;
+
     @include media-breakpoint-up(sm) {
       font-size: 18px;
       line-height: 20px;
@@ -165,6 +178,7 @@ input {
     padding: 12px 27px;
     border-radius: 2px;
     font-size: 12px;
+
     @include media-breakpoint-up(sm) {
       font-size: 14px;
     }
@@ -176,10 +190,12 @@ input {
       padding: 1px;
       border-radius: 4px;
       background: linear-gradient($danger-gradient);
+
       &-text {
         background: $dark;
         display: block;
         border-radius: 4px;
+
         &:hover {
           background: transparent;
           box-shadow: 0px 0px 15px #b61d39;
@@ -189,98 +205,85 @@ input {
   }
 
   &-danger {
-    background: linear-gradient(
-      136.67deg,
-      rgba(251, 37, 70, 0.8) 8.34%,
-      #601a31 95.26%
-    );
+    background: linear-gradient(136.67deg,
+        rgba(251, 37, 70, 0.8) 8.34%,
+        #601a31 95.26%);
     box-shadow: 0px 0px 15px #b61d39;
 
     &-second {
       color: white;
       background: linear-gradient(136.6deg, #da3238cc 8.34%, #ed7710cc 95.26%);
       box-shadow: 0px 0px 15px #b61d39;
+
       &:hover {
         color: white;
-        background: linear-gradient(
-          136.67deg,
-          #ed7710cc 8.34%,
-          #da3238cc 95.26%
-        );
+        background: linear-gradient(136.67deg,
+            #ed7710cc 8.34%,
+            #da3238cc 95.26%);
       }
     }
+
     &:hover {
-      background: linear-gradient(
-        136.67deg,
-        #601a31 8.34%,
-        rgba(251, 37, 70, 0.8) 95.26%
-      );
+      background: linear-gradient(136.67deg,
+          #601a31 8.34%,
+          rgba(251, 37, 70, 0.8) 95.26%);
     }
   }
 
   &-primary {
     border: 0;
     color: #060718;
-    background: linear-gradient(
-      185.92deg,
-      #e6faff 15.02%,
-      #d2e3fe 44.22%,
-      #aab1fd 98.3%
-    );
+    background: linear-gradient(185.92deg,
+        #e6faff 15.02%,
+        #d2e3fe 44.22%,
+        #aab1fd 98.3%);
 
     &:hover {
       color: #060718;
       background-position: 50% 0%;
       transition: background-position 0.1s;
-      background: linear-gradient(
-        185.92deg,
-        #aab1fd 15.02%,
-        #d2e3fe 44.22%,
-        #e6faff 98.3%
-      );
+      background: linear-gradient(185.92deg,
+          #aab1fd 15.02%,
+          #d2e3fe 44.22%,
+          #e6faff 98.3%);
     }
   }
 
   &-warning {
     background: linear-gradient(179.8deg, #f8a323 23.54%, #e27034 104.97%);
+
     &:hover {
       background: linear-gradient(179.8deg, #e27034 23.54%, #f8a323 104.97%);
     }
   }
 
   &-info {
-    background: linear-gradient(
-      180deg,
-      #1b417b 8.97%,
-      #2e3e8c 60.29%,
-      #111716 110.55%
-    );
-    &:hover {
-      background: linear-gradient(
-        180deg,
-        #111716 8.97%,
+    background: linear-gradient(180deg,
+        #1b417b 8.97%,
         #2e3e8c 60.29%,
-        #1b417b 110.55%
-      );
+        #111716 110.55%);
+
+    &:hover {
+      background: linear-gradient(180deg,
+          #111716 8.97%,
+          #2e3e8c 60.29%,
+          #1b417b 110.55%);
     }
   }
 
   &-slate {
     color: #060718;
-    background: linear-gradient(
-      180deg,
-      #5e4499 0%,
-      #9b99ff 48.44%,
-      rgba(63, 70, 104, 0.96) 100%
-    );
+    background: linear-gradient(180deg,
+        #5e4499 0%,
+        #9b99ff 48.44%,
+        rgba(63, 70, 104, 0.96) 100%);
+
     &:hover {
       color: #060718;
-      background: linear-gradient(
-        180deg,
-        rgba(63, 70, 104, 0.96) 0%,
-        #9b99ff 48.44%,
-        #5e4499 100%
-      );
+      background: linear-gradient(180deg,
+          rgba(63, 70, 104, 0.96) 0%,
+          #9b99ff 48.44%,
+          #5e4499 100%);
     }
   }
 }
@@ -304,13 +307,16 @@ input {
 
   &-warning {
     display: block !important;
+
     @include media-breakpoint-up(sm) {
       display: inline-block !important;
     }
+
     &,
     &-border {
       background: linear-gradient(136.67deg, #da3239 8.34%, #ed7810 95.26%);
     }
+
     &-border {
       border-radius: 0 !important;
       border-bottom: 1px solid $orange !important;
@@ -335,14 +341,17 @@ input {
   border: 0;
   height: auto;
   color: rgba(134, 141, 162);
+
   @include media-breakpoint-up(lg) {
     border-radius: 2px;
     border: 0;
     height: auto;
     width: 50% !important;
   }
+
   &,
   &-secondary {
+
     &,
     &::placeholder {
       font-family: "Montserrat";
@@ -360,6 +369,7 @@ input {
     padding: 16px;
     padding-left: 40px;
   }
+
   &:disabled,
   &[readonly] {
     background: rgba(230, 251, 255, 0.1);
@@ -369,10 +379,12 @@ input {
 .shadow {
   &-primary {
     box-shadow: 0px 5px 42px #0e2437;
+
     .planet-block-title,
     .planet-block-percent {
       background-color: #e6faff;
     }
+
     .planet-block-border-text {
       color: #354564;
     }
@@ -380,10 +392,12 @@ input {
 
   &-warning {
     box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
+
     .planet-block-title,
     .planet-block-percent {
       background-color: #f8a323;
     }
+
     .planet-block-border-text {
       color: #5e5468;
     }
@@ -391,10 +405,12 @@ input {
 
   &-slate {
     box-shadow: 0px 5px 42px rgba(182, 179, 246, 0.26);
+
     .planet-block-title,
     .planet-block-percent {
       background-color: #5e4499;
     }
+
     .planet-block-border-text {
       color: #8d87be;
     }
@@ -402,10 +418,12 @@ input {
 
   &-danger {
     box-shadow: 0px 5px 42px rgba(255, 203, 200, 0.26);
+
     .planet-block-title,
     .planet-block-percent {
       background-color: #fb2546;
     }
+
     .planet-block-border-text {
       color: #7c4d8f;
     }
@@ -413,10 +431,12 @@ input {
 
   &-info {
     box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
+
     .planet-block-title,
     .planet-block-percent {
       background-color: #1b417b;
     }
+
     .planet-block-border-text {
       color: #4c5faf;
     }
@@ -442,6 +462,7 @@ input {
     right: 0;
     text-align: right;
     top: 75%;
+
     @include media-breakpoint-up(lg) {
       margin-top: 30px;
     }
@@ -451,6 +472,7 @@ input {
     color: $primary;
     font-size: 14px;
     padding-right: 32px;
+
     &:hover {
       background-color: #7d889f;
     }
@@ -458,11 +480,13 @@ input {
 
   & .btn {
     border-radius: unset;
+
     @include media-breakpoint-up(lg) {
       padding-top: 0;
       padding-bottom: 0;
       border-left: 1px solid $primary;
     }
+
     &:hover,
     &:focus {
       outline: 0;
@@ -472,24 +496,25 @@ input {
 
   &-address {
     background-color: $dark;
-    padding: 26px 30px;
     text-align: left;
     left: 0;
     right: 0;
     font-size: 15px;
-    top: 98%;
+    top: 100%;
     margin-top: 0;
-    border-radius: 0;    
+    border-radius: 0;
+    max-height: 500px;
 
     &:before {
       content: none;
-      position: absolute;
-      top: -28px;
+      position: fixed;
+      top: 15px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 1;
       border: 15px solid;
       border-color: transparent transparent #232435 transparent;
+
       @include media-breakpoint-up(lg) {
         content: "";
       }
@@ -506,6 +531,7 @@ input {
 
     &-content {
       position: static;
+
       @include media-breakpoint-up(lg) {
         position: relative;
       }
@@ -515,9 +541,29 @@ input {
       width: 18px;
       height: 18px;
     }
+
     &-item {
+      &:first-child,
+      &:last-child {
+        @include media-breakpoint-up(lg) {
+          padding-left: 30px;
+          padding-right: 30px;
+        }
+      }
+      
+      &:first-child {
+        @include media-breakpoint-up(lg) {
+          padding-top: 26px;
+        }
+      }
+
+      &:last-child {
+        padding-bottom: 26px;
+      }
+      
       width: 200px;
       transform: translateX(calc(50% - 50px));
+
       @include media-breakpoint-up(lg) {
         width: auto;
         transform: translateX(0);
@@ -555,13 +601,16 @@ input {
     & .arrow {
       margin-top: 11px;
     }
+
     &.active {
       & .arrow {
         content: url("~assets/images/icon/close.svg");
       }
     }
   }
+
   & .btn-link {
+
     &:focus,
     &:hover {
       text-decoration: none;
@@ -587,14 +636,17 @@ input {
   }
 
   tr {
+
     th,
     &:not(:last-child) td {
       border-bottom: 1px solid $table-border-color;
     }
+
     td {
       &:last-child {
         text-align: right;
       }
+
       &:first-child {
         text-align: left;
       }
@@ -605,17 +657,21 @@ input {
     thead {
       background-color: rgba(255, 255, 255, 0.1);
     }
+
     th,
     td {
       text-transform: uppercase;
     }
+
     tr {
       td {
         font-size: 14px;
+
         &:first-child {
           font-weight: 700;
         }
       }
+
       th,
       td {
         &:first-child {
@@ -659,6 +715,7 @@ input {
     font-family: "Mont Demo";
   }
 }
+
 .crop {
   width: 100px;
   font-size: 16px;
@@ -678,10 +735,16 @@ input {
     // }
   }
 }
+
 .fixed {
   &-lg-static {
     @include media-breakpoint-up(lg) {
       position: static;
     }
+  }
+}
+.w-lg-auto {
+  @include media-breakpoint-up(lg) {
+    width: auto !important;
   }
 }

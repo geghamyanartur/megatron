@@ -1,24 +1,22 @@
 <template>
   <header id="header" class="fixed-lg-static fixed-top">
-    <div class="navbar navbar-expand-lg">
-      <div class="container mb-3">
-        <nuxt-link
-          class="navbar-brand animate__animated animate__fadeInLeft"
-          to="/"
-        >
-          <img
-            class="w-100 d-none d-lg-block"
-            src="~/assets/images/icon/logo-text.svg"
-          />
-          <img
-            class="w-100 d-block d-lg-none"
-            src="~/assets/images/icon/logo.svg"
-          />
-          <!-- <p class="navbar-brand-text">
-            <span class="mega-text">mega</span>
-            tron
-          </p> -->
-        </nuxt-link>
+    <div id="navbar" class="navbar navbar-expand-lg">
+      <div class="container flex-nowrap">
+        <div class="w-100 w-lg-auto">
+          <nuxt-link
+            class="navbar-brand animate__animated animate__fadeInLeft"
+            to="/"
+          >
+            <img
+              class="w-100 d-none d-lg-block"
+              src="~/assets/images/icon/logo-text.svg"
+            />
+            <img
+              class="w-100 d-block d-lg-none"
+              src="~/assets/images/icon/logo.svg"
+            />
+          </nuxt-link>
+        </div>
 
         <div
           id="collapsibleNavbar"
@@ -77,7 +75,6 @@
             <div class="dropdown">
               <button
                 id="dropdownMenuButton"
-                v-click-outside="submit"
                 class="btn text-primary dropdown-toggle text-uppercase ml-lg-4"
                 type="button"
                 @click="isDropdownActive = !isDropdownActive"
@@ -86,6 +83,7 @@
               </button>
 
               <div
+                v-click-outside="langDropdownOutside"
                 class="dropdown-menu shadow-primary"
                 :class="{ show: isDropdownActive }"
               >
@@ -94,7 +92,7 @@
                   :key="locale.code"
                   class="dropdown-item"
                   :to="switchLocalePath(locale.code)"
-                  @click.native="langDropdown"
+                  @click.native="handleNavBar"
                 >
                   {{ locale.name }}
                 </nuxt-link>
@@ -102,25 +100,22 @@
             </div>
           </div>
         </div>
+        <div class="w-100 text-center d-lg-none d-block">
+          <app-dropdown v-if="address" />
+        </div>
 
-        <app-dropdown
-          v-if="address"
-          class="d-lg-none mr-4"
-          @click="handleNavBar"
-          :class="{ 'd-none': isAddresActive }"
-        />
-
-        <button
-          class="navbar-toggler"
-          :class="{ 'navbar-toggler-active': isNavbarOpen }"
-          type="button"
-          data-toggle="collapse"
-          @click="handleNavBar"
-        >
-          <span class="navbar-toggler-icon"></span>
-          <span class="navbar-toggler-icon"></span>
-          <span class="navbar-toggler-icon"></span>
-        </button>
+        <div class="w-100 text-right d-lg-none d-block">
+          <button
+            class="navbar-toggler"
+            :class="{ 'navbar-toggler-active': isNavbarOpen }"
+            type="button"
+            @click="handleNavBar"
+          >
+            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -137,8 +132,6 @@ export default {
   },
   data() {
     return {
-      menuItems: [],
-      isAddresActive: false,
       isDropdownActive: false,
       isNavbarOpen: false,
       isModalOpen: false,
@@ -153,12 +146,6 @@ export default {
     }),
   },
   methods: {
-    langDropdown() {
-      this.isAddresActive = false;
-      this.isDropdownActive = false;
-      this.isNavbarOpen = false;
-      document.getElementById("__nuxt").style.overflow = "auto";
-    },
     ...mapActions({
       login: "auth/login",
     }),
@@ -167,7 +154,6 @@ export default {
     },
     handleNavBar(e) {
       this.isNavbarOpen = !this.isNavbarOpen;
-      this.isAddresActive = false;
       this.isDropdownActive = false;
 
       if (e.target.hash) {
@@ -175,7 +161,10 @@ export default {
         if (element) {
           element.scrollIntoView(true);
         }
-      }
+      } 
+      else if(e.target.classList.contains("nav-link")) {
+        document.getElementById('__nuxt').scrollTop = 0
+      } 
       if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
@@ -185,13 +174,32 @@ export default {
       }
     },
     externalClick(e) {
-      if (!e.target.classList.contains("navbar-toggler")) {
+      let classList = e.target.classList;
+      if (!classList.contains('navbar-toggler-icon') && !classList.contains("navbar-toggler")) {
         this.isNavbarOpen = false;
       }
     },
-    submit() {
-      this.isDropdownActive = false;
+    langDropdownOutside(e) {
+      if (!e.target.classList.contains("dropdown-toggle")) {
+        this.isDropdownActive = false;
+      }
     },
+  },
+
+  mounted() {
+    document.getElementById('__nuxt').addEventListener('scroll',  function (e) {
+      let navbar = document.getElementById("navbar");
+      if( e.target.scrollTop > 0 ) {
+        navbar.classList.add('py-3');
+        navbar.classList.add('bg-dark');
+        navbar.classList.add('shadow-primary');
+      } else {
+        navbar.classList.remove('py-3');
+        navbar.classList.remove('bg-dark');
+        navbar.classList.remove('shadow-primary');         
+      }
+    });
   },
 };
 </script>
+
