@@ -300,7 +300,7 @@ export default {
       await this.$localForage.setItem("r", urlParams.get("r"));
     }
     this.loadStats();
-    this.scrollToFAQ();
+    this.scrollToHashElement(window.location.hash);
   },
 
   methods: {
@@ -310,6 +310,7 @@ export default {
         feeLimit: 4e8,
       });
     },
+    
     async invest(planId, amount) {
       this.$nuxt.$emit("openWaitingPopup");
       let referrer = await this.$localForage.getItem("r");
@@ -346,18 +347,14 @@ export default {
         console.error(e);
       }
     },
-    scrollToFAQ() {
-      if (location.hash == "#faq") {
-        let element = document.getElementById("faq");
-        setTimeout(function () {
-          element.scrollIntoView(true);
-        }, 1000);
-      } else if (location.hash == "#investPacks") {
-        let element = document.getElementById("investPacks");
-        setTimeout(function () {
-          element.scrollIntoView(true);
-        }, 1000);
-      }
+
+    scrollToHashElement(hash) {
+      hash = hash.slice(1)
+      let element = document.getElementById(hash);
+
+      setTimeout(function () {
+        element.scrollIntoView(true);
+      }, 1000);
     },
   },
 };
