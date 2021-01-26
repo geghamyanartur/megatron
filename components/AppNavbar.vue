@@ -79,7 +79,7 @@
             <div class="dropdown">
               <button
                 id="dropdownMenuButton"
-                class="btn text-primary dropdown-toggle text-uppercase ml-lg-4"
+                class="btn text-primary dropdown-toggle text-uppercase ml-lg-4 py-lg-0 py-3"
                 type="button"
                 @click="isDropdownActive = !isDropdownActive"
               >
@@ -95,7 +95,7 @@
                   <nuxt-link
                     v-for="locale of $i18n.locales"
                     :key="locale.code"
-                    class="dropdown-item dropdown-language-item"
+                    class="dropdown-item dropdown-language-item pl-0"
                     :to="switchLocalePath(locale.code)"
                     @click.native="handleNavBar"
                   >

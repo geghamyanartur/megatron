@@ -46,7 +46,8 @@ body {
   height: 100%;
   width: 100%;
   overflow-y: scroll;
-  scroll-behavior: smooth
+  position: relative;
+  scroll-behavior: smooth;
 }
 
 #app {
@@ -499,9 +500,10 @@ input {
     margin-top: 0;
     border-radius: 0;
     max-height: 500px;
+    min-width: 250px;
 
     &:before {
-      content: none;
+      content: "";
       position: fixed;
       top: 15px;
       left: 50%;
@@ -509,14 +511,10 @@ input {
       z-index: 1;
       border: 15px solid;
       border-color: transparent transparent #232435 transparent;
-
-      @include media-breakpoint-up(lg) {
-        content: "";
-      }
     }
 
     @include media-breakpoint-up(lg) {
-      border-radius: 15px;
+      border-radius: 8px;
       width: 220px;
       top: 175%;
       left: auto;
@@ -526,7 +524,7 @@ input {
 
     &-content {
       position: static;
-
+      
       @include media-breakpoint-up(lg) {
         position: relative;
       }
@@ -548,30 +546,56 @@ input {
       
       &:first-child {
         @include media-breakpoint-up(lg) {
-          padding-top: 26px;
+          padding-top: 21px;
         }
       }
 
       &:last-child {
-        padding-bottom: 26px;
+        padding-bottom: 21px;
       }
-      
+    }
+  }
+
+  &-address {
+    &-item {
       width: 200px;
       transform: translateX(calc(50% - 50px));
-
       @include media-breakpoint-up(lg) {
         width: auto;
         transform: translateX(0);
       }
     }
+
+    &:before {
+      content: none;
+      @include media-breakpoint-up(lg) {
+        content: "";
+      }
+    }
   }
 
   &-language {
-    right: -10px;
-    &::before{
-      left: auto;
-      right: 0;
+    background: #232435;
+    border-radius: 8px;
+    width: 220px;
+    left: auto;
+    right: -85px;
+
+    &::before {
+      top: 30px;
+      left: 75%;
+      @include media-breakpoint-up(lg) {
+        left: auto;
+        right: -10px;
+        top: 20px;
+      }
     }
+
+    @include media-breakpoint-up(lg) {
+      right: -10px;
+      top: 45px;
+    }
+
     &-item {
       padding: 0 0 21px;
       &:last-child {
@@ -581,7 +605,18 @@ input {
         color: $secondary;
         text-decoration: none;
       }
+
+      &:first-child,
+      &:last-child {
+        padding-left: 30px;
+        padding-right: 30px;
+      }
+
+      &:first-child {
+        padding-top: 21px;
+      }
     }
+
     &-content {
       max-height: 130px;
       overflow-y: auto;
