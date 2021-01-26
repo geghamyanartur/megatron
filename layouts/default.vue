@@ -39,18 +39,10 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from "vuex";
-import AppNavbar from "~/components/AppNavbar";
-import AppFooter from "~/components/AppFooter";
-import UnlockWallet from "~/components/UnlockWallet";
+import player from "@/mixins/player";
+import { mapGetters } from "vuex";
 
 export default {
-  components: {
-    AppNavbar,
-    AppFooter,
-    UnlockWallet,
-  },
-
   data() {
     return {
       interval: null,
@@ -60,11 +52,9 @@ export default {
       upgrading: false,
     };
   },
-
+  mixins: [player],
   computed: {
     ...mapGetters({
-      address: "auth/address",
-      player: "auth/player",
       isConnected: "auth/isConnected",
     }),
   },
@@ -118,9 +108,6 @@ export default {
   },
 
   methods: {
-    ...mapActions({
-      login: "auth/login",
-    }),
     openPopup() {
       this.isPopupOpen = true;
     },

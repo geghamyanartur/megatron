@@ -87,8 +87,9 @@ module.exports = {
     // '~/plugins/ipfs',
     "~/plugins/numbers",
     "~/plugins/vClickOutside",
+    "~/plugins/vue-counter",
   ],
- 
+
   /*
    ** Nuxt.js dev-modules
    */

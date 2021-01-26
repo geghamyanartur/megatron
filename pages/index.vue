@@ -218,15 +218,9 @@
   </section>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters } from "vuex";
 import player from "~/mixins/player";
-import Countdown from "~/components/Countdown";
-import Planets from "~/components/Planets";
-
-import FaqSection from "@/components/FaqSection";
-import Transformer from "@/components/Transformer";
-
-import ICountUp from "vue-countup-v2";
+import stats from "~/mixins/stats";
 
 const MESSAGES = {
   NO_TRONWEB: {
@@ -273,14 +267,7 @@ const MESSAGES = {
 };
 
 export default {
-  components: {
-    Countdown,
-    ICountUp,
-    Planets,
-    FaqSection,
-    Transformer,
-  },
-  mixins: [player],
+  mixins: [player, stats],
   data() {
     return {
       isAllVisible: false,
@@ -295,7 +282,7 @@ export default {
   computed: {
     ...mapGetters({
       isConnected: "auth/isConnected",
-      stats: "stats/data",
+      // stats: "stats/data",
     }),
     messageTitle() {
       return MESSAGES[this.message]?.title;
@@ -317,9 +304,6 @@ export default {
   },
 
   methods: {
-    ...mapActions({
-      loadStats: "stats/load",
-    }),
     claimAll() {
       this.$contracts.megatron().withdraw().send({
         from: this.address,
@@ -378,6 +362,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .fade-enter-active,
 .fade-leave-active {

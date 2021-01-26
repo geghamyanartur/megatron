@@ -244,20 +244,11 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
-import Statistics from "~/components/Statistics";
-import ICountUp from "vue-countup-v2";
+import player from "@/mixins/player";
 
 export default {
-  components: {
-    Statistics,
-    ICountUp,
-  },
+  mixins: [player],
   computed: {
-    ...mapGetters({
-      address: "auth/address",
-      player: "auth/player",
-    }),
     refLink() {
       return `${window.location.origin}/?r=${this.address}`;
     },
@@ -266,7 +257,6 @@ export default {
     copyLink() {
       let textToCopy = document.querySelector(".tron-link");
       textToCopy.select();
-
       try {
         document.execCommand("copy");
         this.tooltipText = "Copied";

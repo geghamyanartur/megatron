@@ -129,7 +129,6 @@
 
 <script>
 import { mapGetters, mapActions } from "vuex";
-import AppDropdown from "~/components/AppDropdown";
 import vClickOutside from "v-click-outside";
 
 export default {
@@ -142,9 +141,6 @@ export default {
       isNavbarOpen: false,
       isModalOpen: false,
     };
-  },
-  components: {
-    AppDropdown,
   },
   computed: {
     ...mapGetters({
@@ -167,10 +163,9 @@ export default {
         if (element) {
           element.scrollIntoView(true);
         }
-      } 
-      else if(e.target.classList.contains("nav-link")) {
-        document.getElementById('__nuxt').scrollTop = 0
-      } 
+      } else if (e.target.classList.contains("nav-link")) {
+        document.getElementById("__nuxt").scrollTop = 0;
+      }
       if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
         document.getElementById("__nuxt").style.overflow = "hidden";
         document.getElementById("__nuxt").style.touchAction = "none";
@@ -181,7 +176,10 @@ export default {
     },
     externalClick(e) {
       let classList = e.target.classList;
-      if (!classList.contains('navbar-toggler-icon') && !classList.contains("navbar-toggler")) {
+      if (
+        !classList.contains("navbar-toggler-icon") &&
+        !classList.contains("navbar-toggler")
+      ) {
         this.isNavbarOpen = false;
       }
     },
@@ -193,19 +191,18 @@ export default {
   },
 
   mounted() {
-    document.getElementById('__nuxt').addEventListener('scroll',  function (e) {
+    document.getElementById("__nuxt").addEventListener("scroll", function (e) {
       let navbar = document.getElementById("navbar");
-      if( e.target.scrollTop > 0 ) {
-        navbar.classList.add('py-3');
-        navbar.classList.add('bg-dark');
-        navbar.classList.add('shadow-primary');
+      if (e.target.scrollTop > 0) {
+        navbar.classList.add("py-3");
+        navbar.classList.add("bg-dark");
+        navbar.classList.add("shadow-primary");
       } else {
-        navbar.classList.remove('py-3');
-        navbar.classList.remove('bg-dark');
-        navbar.classList.remove('shadow-primary');         
+        navbar.classList.remove("py-3");
+        navbar.classList.remove("bg-dark");
+        navbar.classList.remove("shadow-primary");
       }
     });
   },
 };
 </script>
-

@@ -81,10 +81,7 @@
                   <h5 class="title m-0 p-3 border-bottom">Top Sponsors</h5>
                   <div class="table-responsive">
                     <table class="table table-statistics mb-0">
-                      <tr
-                        v-for="l in topSponsors[index]"
-                        :key="l.id"
-                      >
+                      <tr v-for="l in topSponsors[index]" :key="l.id">
                         <td class="font-weight-normal">
                           <span class="text-gradient-warning-border">
                             {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
@@ -113,10 +110,7 @@
                   <h5 class="title m-0 p-3 border-bottom">top investors</h5>
                   <div class="table-responsive">
                     <table class="table table-statistics mb-0">
-                      <tr
-                        v-for="l in topInvestors[index]"
-                        :key="l.id"
-                      >
+                      <tr v-for="l in topInvestors[index]" :key="l.id">
                         <td class="font-weight-normal">
                           <span class="text-gradient-warning-border">
                             {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
@@ -151,19 +145,13 @@
   </section>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters } from "vuex";
 import player from "~/mixins/player";
-import Countdown from "~/components/Countdown";
+import stats from "~/mixins/stats";
 import { PLANETS } from "@/constants/planets.js";
 
-import ICountUp from "vue-countup-v2";
-
 export default {
-  components: {
-    Countdown,
-    ICountUp,
-  },
-  mixins: [player],
+  mixins: [player, stats],
   data() {
     return {
       planets: PLANETS,
@@ -172,21 +160,10 @@ export default {
   computed: {
     ...mapGetters({
       isConnected: "auth/isConnected",
-      stats: "stats/data",
-      topSponsors: "stats/topSponsors",
-      topInvestors: "stats/topInvestors",
     }),
-  },
-  async mounted() {
-    await this.loadStats();
-    await this.loadLeaderboard();
   },
 
   methods: {
-    ...mapActions({
-      loadStats: "stats/load",
-      loadLeaderboard: "stats/loadLeaderboard",
-    }),
     rewardByPlace(i) {
       const percent = [50, 30, 20][i];
       return ((this.stats.dailyPool / 5) * percent) / 100 / 10 / 2;
