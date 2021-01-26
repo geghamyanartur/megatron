@@ -84,6 +84,7 @@
                 <button
                   id="dropdownMenuButton"
                   class="btn text-primary dropdown-toggle text-uppercase ml-lg-4 py-lg-0 py-3"
+                  :class="{'dropdown-toggle-open': isDropdownActive}"
                   type="button"
                   @click.stop="isDropdownActive = !isDropdownActive"
                   v-if="locale.code == $i18n.locale" 

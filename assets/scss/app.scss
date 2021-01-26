@@ -455,6 +455,11 @@ input {
       transform: rotate(45deg);
       margin-left: 10px;
     }
+    &-open {
+      &:after{
+        transform: rotate(225deg);
+      }
+    }
     &-text {
       @include media-breakpoint-up(lg) {
         width: 21px;
