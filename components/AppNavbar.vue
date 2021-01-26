@@ -77,14 +77,22 @@
             class="order-lg-2 order-1 animate__animated animate__fadeInRight"
           >
             <div class="dropdown">
-              <button
-                id="dropdownMenuButton"
-                class="btn text-primary dropdown-toggle text-uppercase ml-lg-4 py-lg-0 py-3"
-                type="button"
-                @click="isDropdownActive = !isDropdownActive"
+              <div v-for="locale of $i18n.locales"
+                :key="locale.code"
               >
-                {{ $i18n.locale }}
-              </button>
+
+                <button
+                  id="dropdownMenuButton"
+                  class="btn text-primary dropdown-toggle text-uppercase ml-lg-4 py-lg-0 py-3"
+                  type="button"
+                  @click.stop="isDropdownActive = !isDropdownActive"
+                  v-if="locale.code == $i18n.locale" 
+                >
+                  <span class="dropdown-toggle-text">
+                    {{ locale.name }}
+                  </span>
+                </button>
+              </div>
 
               <div
                 v-click-outside="langDropdownOutside"
