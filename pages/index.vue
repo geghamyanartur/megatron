@@ -218,8 +218,9 @@
   </section>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters } from "vuex";
 import player from "~/mixins/player";
+import stats from "~/mixins/stats";
 
 const MESSAGES = {
   NO_TRONWEB: {
@@ -266,7 +267,7 @@ const MESSAGES = {
 };
 
 export default {
-  mixins: [player],
+  mixins: [player, stats],
   data() {
     return {
       isAllVisible: false,
@@ -281,7 +282,7 @@ export default {
   computed: {
     ...mapGetters({
       isConnected: "auth/isConnected",
-      stats: "stats/data",
+      // stats: "stats/data",
     }),
     messageTitle() {
       return MESSAGES[this.message]?.title;
@@ -303,9 +304,6 @@ export default {
   },
 
   methods: {
-    ...mapActions({
-      loadStats: "stats/load",
-    }),
     claimAll() {
       this.$contracts.megatron().withdraw().send({
         from: this.address,
@@ -364,6 +362,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .fade-enter-active,
 .fade-leave-active {

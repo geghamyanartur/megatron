@@ -361,21 +361,15 @@
 </template>
 <script>
 import player from "~/mixins/player";
-import Statistics from "~/components/Statistics";
+import stats from "~/mixins/stats";
 import { PLANETS } from "~/constants/planets";
-import ICountUp from "vue-countup-v2";
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters } from "vuex";
 
 export default {
-  components: {
-    Statistics,
-    ICountUp,
-  },
-  mixins: [player],
+  mixins: [player, stats],
   computed: {
     ...mapGetters({
       isConnected: "auth/isConnected",
-      stats: "stats/data",
     }),
     income() {
       return this.player.deposits
@@ -391,9 +385,6 @@ export default {
   },
 
   methods: {
-    ...mapActions({
-      loadStats: "stats/load",
-    }),
     async claim(id) {
       this.$contracts.megatron().withdrawByPlan(id).send({
         from: this.address,

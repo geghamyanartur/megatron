@@ -131,15 +131,10 @@
 </template>
 <script>
 import player from "~/mixins/player";
-import Statistics from "~/components/Statistics";
-import ICountUp from "vue-countup-v2";
 
 export default {
   mixins: [player],
-  components: {
-    Statistics,
-    ICountUp,
-  },
+
   computed: {
     refLink() {
       return `${location.origin}/?r=${this.address}`;
