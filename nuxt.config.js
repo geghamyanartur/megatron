@@ -94,7 +94,6 @@ module.exports = {
    ** Nuxt.js dev-modules
    */
   buildModules: [
-    "@nuxtjs/eslint-module",
     "@nuxtjs/svg",
     "@nuxtjs/style-resources",
     "@nuxtjs/localforage",
