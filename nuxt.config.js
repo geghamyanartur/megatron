@@ -88,6 +88,7 @@ module.exports = {
     "~/plugins/numbers",
     "~/plugins/vClickOutside",
     "~/plugins/vue-counter",
+    "~/plugins/vueinview",
   ],
 
   /*

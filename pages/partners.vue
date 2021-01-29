@@ -85,7 +85,7 @@
               </div>
             </statistics>
           </div>
-          <div class="col-lg-6">
+          <div v-inview:animate="'animate__fadeInUp'" class="col-lg-6 animate__animated">
             <statistics icon="users" :title="$t('partners.title_team')">
               <div class="table-responsive">
                 <table class="table table-statistics text-align-center mb-0">
