@@ -88,6 +88,7 @@ module.exports = {
     "~/plugins/numbers",
     "~/plugins/vClickOutside",
     "~/plugins/vue-counter",
+    "~/plugins/vueinview",
   ],
 
   /*
@@ -108,7 +109,6 @@ module.exports = {
    ** Nuxt.js modules
    */
   modules: [
-    "vue-scrollto/nuxt",
     "nuxt-babel",
     // '@nuxtjs/axios',
     "@nuxtjs/dotenv",

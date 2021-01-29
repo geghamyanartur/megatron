@@ -1,0 +1,107 @@
+<template>
+  <div class="row">
+    <form
+      v-inview:animate="'animate__fadeInUp'"
+      v-for="(planet, index) of planets"
+      :key="index"
+      class="col-sm-10 mx-auto animate__animated"
+      @submit.prevent="onInvest(index, planets[index].investAmount)"
+    >
+      <div class="card" :class="planet.shadow">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-lg-5 text-center mx-auto pl-lg-0 pr-lg-4">
+              <div class="col-5 col-sm-5 col-lg-7 p-0 m-auto">
+                <div class="square-block">
+                  <!-- Spinner block  -->
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 pr-lg-5">
+              <div class="planet-block-border">
+                <div class="planet-block-group">
+                  <div class="mr-sm-5">
+                    <p>{{ $t("planets.profit") }}*</p>
+                    <p class="planet-block-border-text font-weight-bold">
+                      {{ planet.roi }} % / {{ $t("planets.day") }}
+                    </p>
+                  </div>
+                  <div class="mr-sm-5">
+                    <p>{{ $t("planets.period") }}</p>
+                    <p class="planet-block-border-text font-weight-bold">
+                      <i-count-up
+                        :delay="1000"
+                        :end-val="150"
+                        :options="{ separator: ',' }"
+                      />
+                      {{ $t("planets.days") }}
+                    </p>
+                  </div>
+                  <div class="">
+                    <p>{{ $t("planets.total") }}</p>
+                    <p class="planet-block-border-text font-weight-bold">
+                      {{ planet.roi * 150 }} %
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="input-group mb-3"
+                  v-if="player.mtrBalance >= planet.minInvest"
+                >
+                  <div class="input-group-button order-lg-2 order-3">
+                    <button
+                      class="btn btn-sm font-weight-bold shadow-none border-0"
+                      :class="planet.btnClass"
+                      type="submit"
+                    >
+                      {{ $t("planets.invest_button") }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</template>
+
+<script>
+import { PLANETS } from "@/constants/planets.js";
+import player from "@/mixins/player";
+
+export default {
+  data() {
+    return {
+      planets: PLANETS,
+    };
+  },
+  mixins: [player],
+  props: ["isAllVisible", "onInvest"],
+  methods: {
+    dailyProfit(percent, investAmount) {
+      return (percent * investAmount) / 100;
+    },
+    async approve() {
+      if (!this.address) {
+        this.$nuxt.$emit("openPopup");
+      }
+      try {
+        await this.$contracts
+          .mtr()
+          .approve(
+            this.$contracts.tokenPool().address,
+            "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+          )
+          .send({
+            from: this.address,
+          });
+      } catch (e) {
+        console.error(e);
+      }
+    },
+  },
+};
+</script>

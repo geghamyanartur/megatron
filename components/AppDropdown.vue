@@ -42,6 +42,13 @@
             Partner Stats
           </nuxt-link>
         </div>
+        <div class="dropdown-address-wallet">
+          <p class="font-weight-bold">Wallet Balance</p>
+          <div class="dropdown-address-wallet-items">
+            <p class="dropdown-address-wallet-item">12,983,290 MTR</p>
+            <p class="dropdown-address-wallet-item">1,199,289 TRX</p>
+          </div>
+        </div>
       </div>
     </transition>
   </div>

@@ -129,7 +129,7 @@
     <section class="hero-block">
       <div class="container">
         <div class="row">
-          <div class="col-md-10 col-md-8 col-xl-7 m-auto">
+          <div v-inview:animate="'animate__fadeInUp'" class="col-md-10 col-md-8 col-xl-7 m-auto  animate__animated">
             <div class="circled-tron">
               <div class="card px-md-3">
                 <div class="card-body text-center px-md-5">
@@ -207,7 +207,7 @@ export default {
       await this.$localForage.setItem("r", urlParams.get("r"));
     }
     this.loadStats();
-    this.scrollToFAQ();
+    this.scrollToHashElement(window.location.hash);
   },
 
   methods: {
@@ -217,6 +217,7 @@ export default {
         feeLimit: 4e8,
       });
     },
+    
     async invest(planId, amount) {
       this.$nuxt.$emit("openWaitingPopup");
       let referrer = await this.$localForage.getItem("r");
@@ -253,18 +254,14 @@ export default {
         console.error(e);
       }
     },
-    scrollToFAQ() {
-      if (location.hash == "#faq") {
-        let element = document.getElementById("faq");
-        setTimeout(function () {
-          element.scrollIntoView(true);
-        }, 1000);
-      } else if (location.hash == "#investPacks") {
-        let element = document.getElementById("investPacks");
-        setTimeout(function () {
-          element.scrollIntoView(true);
-        }, 1000);
-      }
+
+    scrollToHashElement(hash) {
+      hash = hash.slice(1)
+      let element = document.getElementById(hash);
+
+      setTimeout(function () {
+        element.scrollIntoView(true);
+      }, 1000);
     },
   },
 };
