@@ -387,7 +387,20 @@ input {
     }
 
     .planet-block-border-text {
-      color: #354564;
+      color: $primary-block-color;
+    }
+
+    .square-box {
+      border-color: $primary-block-color;
+      &:first-child {
+        &:after {
+          background-image: linear-gradient($primary-gradient);
+        }
+      }
+    }
+
+    .polygon {
+      background-image: linear-gradient($primary-gradient);
     }
   }
 
@@ -400,7 +413,20 @@ input {
     }
 
     .planet-block-border-text {
-      color: #5e5468;
+      color: $warning-block-color;
+    }
+
+    .square-box {
+      border-color: $warning-block-color;
+      &:first-child {
+        &:after {
+          background-image: linear-gradient($warning-gradient);
+        }
+      }
+    }
+
+    .polygon {
+      background-image: linear-gradient($warning-gradient);
     }
   }
 
@@ -413,7 +439,20 @@ input {
     }
 
     .planet-block-border-text {
-      color: #8d87be;
+      color: $slate-block-color;
+    }
+
+    .square-box {
+      border-color: $slate-block-color;
+      &:first-child {
+        &:after {
+          background-image: linear-gradient($slate-gradient);
+        }
+      }
+    }
+
+    .polygon {
+      background-image: linear-gradient($slate-gradient);
     }
   }
 
@@ -426,7 +465,20 @@ input {
     }
 
     .planet-block-border-text {
-      color: #7c4d8f;
+      color: $danger-block-color;
+    }
+
+    .square-box {
+      border-color: $danger-block-color;
+      &:first-child {
+        &:after {
+          background-image: linear-gradient($danger-gradient);
+        }
+      }
+    }
+
+    .polygon {
+      background-image: linear-gradient($danger-gradient);
     }
   }
 
@@ -439,9 +491,140 @@ input {
     }
 
     .planet-block-border-text {
-      color: #4c5faf;
+      color: $info-block-color;
+    }
+
+    .square-box {
+      border-color: $info-block-color;
+      &:first-child {
+        &::after {
+          background-image: linear-gradient($info-gradient);
+        }
+      }
+    }
+
+    .polygon {
+      background-image: linear-gradient($info-gradient);
     }
   }
+  &-primary,
+  &-warning,
+  &-slate,
+  &-danger,
+  &-info {
+    .square-box {
+      &:first-child {
+        border-width: 15px;
+        border-style: solid;
+        background-color: $dark;
+        &:after,
+        &:before {
+          content: "";
+          position: absolute;
+          height: 40px;
+          width: 40px;
+          top: -40px;
+          left: 0;
+          right: 0;
+          margin: auto;
+          z-index: 1;
+        }
+
+        &:after {
+          background-size: cover;
+          clip-path: polygon(0% 0%, 100% 100%, 100% 0%);
+          transform: rotate(135deg);
+        }
+
+        &:before {
+          width: 85px;
+          height: 0;
+          top: -20px;
+          border-bottom: 15px solid;
+          border-bottom-color: inherit;
+          border-left: 15px solid transparent;
+          border-right: 15px solid transparent;
+        }
+      }
+      &:nth-child(2) {
+        background-color: #1E1B2E;
+        top: 35px;
+        bottom: 35px;
+        left: 35px;
+        right: 35px;
+        width: auto;
+        height: auto;
+        &::after  {
+          position: absolute;
+          content: '';
+          width: 22px;
+          height: 22px;
+          left: 0;
+          right: 0;
+          top: 0;
+          bottom: 0;
+          margin: auto;
+          background-color: $dark;
+          border-radius: 50%;
+        }
+      }
+      .polygon {
+        position: absolute;
+        height: 25%;
+        width: 50%;
+        border: 1px solid black;
+        color: black;
+        clip-path: polygon(0% 50%, 100% 100%, 100% 0%);
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        &:first-child {
+          top: 41px;
+          left: 19px;
+          transform: rotate(233deg);
+        }
+        &:nth-child(2) {
+          top: 41px;
+          right: 19px;
+          transform: rotate(-53deg);
+        }
+        &:nth-child(3) {
+          top: 43%;
+          right: 0px;
+          transform: rotate(11deg);
+        }
+        &:nth-child(4) {
+          bottom: 35px;
+          left: 0;
+          right: 0;
+          margin: auto;
+          transform: rotate(90deg);
+        }
+        &:nth-child(5) {
+          top: 43%;
+          left: 0px;
+          transform: rotate(-191deg);
+        }
+        .user {
+          &-address {
+            color: $dark;
+            display: inline-block;
+            font-size: 6px;
+            transform: rotate(90deg);
+          }
+
+          &-avatar {
+            &-content {
+              border-radius: 50%;
+              background-color: $dark;
+            }
+          }
+        }
+      }
+    }
+  }
+  
 }
 
 .dropdown {
