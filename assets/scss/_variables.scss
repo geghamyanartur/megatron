@@ -3,9 +3,9 @@ $font-family-sans-serif: 'Montserrat' !default;
 $dark: #000217;
 $primary: #757A8E;
 $danger: #FB2546;
-$danger-gradient: 136.6deg, #da3238cc 8.34%, #ed7710cc 95.26%;
 $orange: #a54011;
 $secondary: #fff;
+$slate:  rgb(182, 179, 246);
 $btn-border-radius: 5px;
 $white: #D9EAFF;
 $text-muted: #959CB2;
@@ -16,6 +16,18 @@ $body-color: #ADB6CC;
 $border-color: #16192B;
 
 $table-border-color: #464A5A;
+
+$warning-gradient: 179.8deg, #f8a323 23.54%, #e27034 104.97%;
+$primary-gradient: 185.92deg, #e6faff 15.02%, #d2e3fe 44.22%, #aab1fd 98.3%;
+$slate-gradient: 180deg, #5e4499 0%, #9b99ff 48.44%, rgba(63, 70, 104, 0.96) 100%;
+$danger-gradient: 136.67deg, rgba(251, 37, 70, 0.8) 8.34%, #601a31 95.26%;
+$info-gradient: 180deg, #1b417b 8.97%, #2e3e8c 60.29%, #111716 110.55%;
+
+$warning-block-color: #5e5468;
+$primary-block-color: #354564;
+$slate-block-color: #8d87be;
+$danger-block-color: #7c4d8f;
+$info-block-color: #4c5faf;
 
 $grid-breakpoints: (
   xs: 0,

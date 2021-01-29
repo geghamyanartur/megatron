@@ -59,9 +59,10 @@
               </div>
             </div>
             <div
+              v-inview:animate="'animate__fadeInUp'"
               v-for="(planet, index) of planets"
               :key="index"
-              class="mb-5 bg-dark"
+              class="mb-5 bg-dark animate__animated"
             >
               <div class="d-xl-flex">
                 <div

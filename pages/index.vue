@@ -129,7 +129,7 @@
     <section class="hero-block">
       <div class="container">
         <div class="row">
-          <div class="col-md-10 col-md-8 col-xl-7 m-auto">
+          <div v-inview:animate="'animate__fadeInUp'" class="col-md-10 col-md-8 col-xl-7 m-auto  animate__animated">
             <div class="circled-tron">
               <div class="card px-md-3">
                 <div class="card-body text-center px-md-5">

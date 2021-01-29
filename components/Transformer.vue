@@ -2,7 +2,7 @@
   <section class="transformer">
     <div class="container">
       <div class="row">
-        <div class="col-lg-7 mb-4">
+        <div v-inview:animate="'animate__fadeInUp'" class="col-lg-7 mb-4 animate__animated">
           <statistics
             icon="bookmark"
             :title="$t('transformer.card.title')"
@@ -76,7 +76,7 @@
           </statistics>
         </div>
 
-        <div class="col-lg-7">
+        <div v-inview:animate="'animate__fadeInUp'" class="col-lg-7 animate__animated">
           <statistics
             class="transformer-card"
             v-if="address"
@@ -191,7 +191,7 @@
           </statistics>
         </div>
 
-        <div class="col-12">
+        <div v-inview:animate="'animate__fadeInUp'" class="col-12 animate__animated">
           <div class="card mt-sm-5 mt-4">
             <div class="card-body">
               <div class="row">
