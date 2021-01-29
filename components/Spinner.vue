@@ -187,9 +187,9 @@ export default {
   },
 
   async mounted() {
-    await setInterval(() => {
+    await setTimeout(() => {
       this.games();
-    }, 3000);
+    }, 5000);
   },
 };
 </script>
