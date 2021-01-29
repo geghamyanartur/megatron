@@ -526,7 +526,7 @@ input {
     }
 
     @include media-breakpoint-up(lg) {
-      border-radius: 8px;
+      border-radius: 8px !important;
       width: 220px;
       top: 175%;
       left: auto;
@@ -549,10 +549,11 @@ input {
 
     &-item {
       &:first-child,
-      &:last-child {
+      &:nth-child(2) {
         @include media-breakpoint-up(lg) {
           padding-left: 30px;
           padding-right: 30px;
+          margin-bottom: 21px;
         }
       }
       
@@ -569,6 +570,8 @@ input {
   }
 
   &-address {
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px;
     &-item {
       width: 200px;
       transform: translateX(calc(50% - 50px));
@@ -582,6 +585,28 @@ input {
       content: none;
       @include media-breakpoint-up(lg) {
         content: "";
+      }
+    }
+    &-wallet {
+      padding-top: 21px;
+      background-color: #232435;
+      text-align: center;
+      // @include media-breakpoint-up(lg) {
+      //   display: none;
+      // }
+      &-item {
+        &:first-child {
+          color: #a54011;
+          padding-right: 20px;
+          border-right: 1px solid $table-border-color;
+        }
+        &:last-child {
+          padding-left: 20px;
+        }
+      }
+      &-items {
+        display: inline-flex;
+        width: min-content;
       }
     }
   }
