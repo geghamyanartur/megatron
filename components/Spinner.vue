@@ -1,5 +1,5 @@
 <template>
-  <div class="row">
+  <div>
     <form
       v-for="(planet, index) of planets"
       :key="index"
@@ -9,16 +9,60 @@
       <div class="card" :class="planet.shadow">
         <div class="card-body">
           <div class="row">
-            <div class="col-lg-5 text-center mx-auto pl-lg-0 pr-lg-4">
-              <div class="col-5 col-sm-5 col-lg-7 p-0 m-auto">
+            <div class="col-lg-5 text-center mx-auto px-lg-4">
                 <div class="square-block">
-                  <!-- Spinner block  -->
+                  <div class="square-box"></div>
+                  <div class="square-box">
+                    <div class="polygon">
+                        <p class="mb-0 user-address">
+                          <small>jkgh..jf9</small>
+                        </p>
+                      <div class="user-avatar-content square-block">
+                        <img src="~/assets/images/mars.png" class="user-avatar square-img"/>
+                      </div>
+                    </div>
+                    <div class="polygon">
+                        <p class="mb-0 user-address">
+                          <small>jkgh..jf9</small>
+                        </p>
+                      <div class="user-avatar-content square-block">
+                        <img src="~/assets/images/mars.png" class="user-avatar square-img"/>
+                      </div>
+                    </div>
+                    <div class="polygon">
+                        <p class="mb-0 user-address">
+                          <small>jkgh..jf9</small>
+                        </p>
+                      <div class="user-avatar-content square-block">
+                        <img src="~/assets/images/mars.png" class="user-avatar square-img"/>
+                      </div>
+                    </div>
+                    <div class="polygon">
+                        <p class="mb-0 user-address">
+                          <small>jkgh..jf9</small>
+                        </p>
+                      <div class="user-avatar-content square-block">
+                        <img src="~/assets/images/mars.png" class="user-avatar square-img"/>
+                      </div>
+                    </div>
+                    <div class="polygon">
+                        <p class="mb-0 user-address">
+                          <small>jkgh..jf9</small>
+                        </p>
+                      <div class="user-avatar-content square-block">
+                        <img src="~/assets/images/mars.png" class="user-avatar square-img"/>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="square-box"></div>
                 </div>
-              </div>
             </div>
             <div class="col-lg-7 pr-lg-5">
               <div class="planet-block-border">
-                <div class="planet-block-group">
+                <h5 class="planet-block-title">
+                  {{ planet.title }} wheel
+                </h5>
+                <div class="planet-block-group justify-content-between">
                   <div class="mr-sm-5">
                     <p>{{ $t("planets.profit") }}*</p>
                     <p class="planet-block-border-text font-weight-bold">
@@ -46,7 +90,6 @@
 
                 <div
                   class="input-group mb-3"
-                  v-if="player.mtrBalance >= planet.minInvest"
                 >
                   <div class="input-group-button order-lg-2 order-3">
                     <button
@@ -104,3 +147,30 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+  .card {
+    .square {
+      &-block {
+        margin-top: -30px;
+        margin-bottom: -30px;
+        &.user-avatar-content {
+          width: 22px;
+          margin: 0;
+          margin-left: auto;
+          margin-top: -10px
+        }
+        .user-avatar {
+          width: 80%;
+          height: 80%;
+        }
+      }
+      &-box {
+        border-radius: 50%;
+      }
+    }
+  }
+
+  .planet-block-border:after {
+    content: none;
+  }
+</style>
