@@ -20,7 +20,18 @@
                     </p>
                     <div class="user-avatar-content square-block">
                       <img
-                        src="~/assets/images/mars.png"
+                        src="~/assets/images/pluton.png"
+                        class="user-avatar square-img"
+                      />
+                    </div>
+                  </div>
+                  <div class="polygon">
+                    <p class="mb-0 user-address">
+                      <small>jkgh..jf9</small>
+                    </p>
+                    <div class="user-avatar-content square-block">
+                      <img
+                        src="~/assets/images/earth.png"
                         class="user-avatar square-img"
                       />
                     </div>
@@ -41,10 +52,7 @@
                       <small>jkgh..jf9</small>
                     </p>
                     <div class="user-avatar-content square-block">
-                      <img
-                        src="~/assets/images/mars.png"
-                        class="user-avatar square-img"
-                      />
+                    
                     </div>
                   </div>
                   <div class="polygon">
@@ -52,25 +60,10 @@
                       <small>jkgh..jf9</small>
                     </p>
                     <div class="user-avatar-content square-block">
-                      <img
-                        src="~/assets/images/mars.png"
-                        class="user-avatar square-img"
-                      />
-                    </div>
-                  </div>
-                  <div class="polygon">
-                    <p class="mb-0 user-address">
-                      <small>jkgh..jf9</small>
-                    </p>
-                    <div class="user-avatar-content square-block">
-                      <img
-                        src="~/assets/images/mars.png"
-                        class="user-avatar square-img"
-                      />
+                      
                     </div>
                   </div>
                 </div>
-                <div class="square-box"></div>
               </div>
             </div>
             <div class="col-lg-7 pr-lg-5">
@@ -207,14 +200,14 @@ export default {
       margin-top: -30px;
       margin-bottom: -30px;
       &.user-avatar-content {
-        width: 22px;
+        width: 30%;
         margin: 0;
         margin-left: auto;
         margin-top: -10px;
       }
       .user-avatar {
-        width: 80%;
-        height: 80%;
+        width: 90%;
+        height: 90%;
       }
     }
     &-box {
