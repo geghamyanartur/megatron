@@ -4,7 +4,7 @@
       v-for="(planet, index) of planets"
       :key="index"
       class="col-sm-10 mx-auto"
-      @submit.prevent="onInvest(index, planets[index].investAmount)"
+      @submit.prevent="bet(index)"
     >
       <div class="card" :class="planet.shadow">
         <div class="card-body">
@@ -44,17 +44,14 @@
                   </div>
                 </div>
 
-                <div
-                  class="input-group mb-3"
-                  v-if="player.mtrBalance >= planet.minInvest"
-                >
+                <div class="input-group mb-3">
                   <div class="input-group-button order-lg-2 order-3">
                     <button
                       class="btn btn-sm font-weight-bold shadow-none border-0"
                       :class="planet.btnClass"
                       type="submit"
                     >
-                      {{ $t("planets.invest_button") }}
+                      Enter
                     </button>
                   </div>
                 </div>
@@ -75,11 +72,46 @@ export default {
   data() {
     return {
       planets: PLANETS,
+      entry: 1,
     };
   },
   mixins: [player],
-  props: ["isAllVisible", "onInvest"],
   methods: {
+    async bet(index) {
+      console.log(index);
+      if (!this.address) this.$nuxt.$emit("openPopup");
+      try {
+        // this.$nuxt.$emit("openWaitingPopup");
+        await this.$contracts
+          .drum()
+          .bet()
+          .send({
+            from: this.address,
+            callValue: Number(this.$tronWeb().toSun(this.entry)),
+          });
+      } catch (err) {
+        // this.$nuxt.$emit("openWaitingPopup");
+        console.error(err);
+      }
+    },
+
+    async games() {
+      try {
+        let count = await this.$contracts.drum().count().call();
+        count = Number(count);
+        console.log("games -> count", count);
+
+        const players = await this.$contracts
+          .drum()
+          .getPlayersByGame(count)
+          .call();
+
+        console.log("games -> players", players);
+      } catch (err) {
+        console.error(err);
+      }
+    },
+
     dailyProfit(percent, investAmount) {
       return (percent * investAmount) / 100;
     },
@@ -101,6 +133,12 @@ export default {
         console.error(e);
       }
     },
+  },
+
+  async mounted() {
+    await setInterval(() => {
+      this.games();
+    }, 3000);
   },
 };
 </script>
