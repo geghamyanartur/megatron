@@ -71,26 +71,29 @@
                 <h5 class="planet-block-title">{{ planet.title }} wheel</h5>
                 <div class="planet-block-group justify-content-between">
                   <div class="mr-sm-5">
-                    <p>{{ $t("planets.profit") }}*</p>
+                    <img class="planet-block-icon" src="~/assets/images/icon/entery.svg"/>
+                    <p class="mb-0">Entery </p>
                     <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.roi }} % / {{ $t("planets.day") }}
+                      2000 TRX
                     </p>
                   </div>
                   <div class="mr-sm-5">
-                    <p>{{ $t("planets.period") }}</p>
+                    <img class="planet-block-icon" src="~/assets/images/icon/prize.svg"/>
+                    <p class="mb-0"> Prize pool</p>
                     <p class="planet-block-border-text font-weight-bold">
                       <i-count-up
                         :delay="1000"
-                        :end-val="150"
+                        :end-val="8000"
                         :options="{ separator: ',' }"
                       />
-                      {{ $t("planets.days") }}
+                      TRX
                     </p>
                   </div>
                   <div class="">
-                    <p>{{ $t("planets.total") }}</p>
-                    <p class="planet-block-border-text font-weight-bold">
-                      {{ planet.roi * 150 }} %
+                    <img class="planet-block-icon" src="~/assets/images/icon/second-user.svg"/>
+                    <p class="mb-0">Users</p>
+                    <p class="planet-block-border-text">
+                      <span class="font-weight-bold">3</span>/5
                     </p>
                   </div>
                 </div>
