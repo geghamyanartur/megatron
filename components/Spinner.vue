@@ -1,9 +1,10 @@
 <template>
   <div class="row">
     <form
+      v-inview:animate="'animate__fadeInUp'"
       v-for="(planet, index) of planets"
       :key="index"
-      class="col-sm-10 mx-auto"
+      class="col-sm-10 mx-auto animate__animated"
       @submit.prevent="onInvest(index, planets[index].investAmount)"
     >
       <div class="card" :class="planet.shadow">

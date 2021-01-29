@@ -1,5 +1,5 @@
 <template>
-  <section class="faq">
+  <section v-inview:animate="'animate__fadeInUp'" class="faq animate__animated">
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
