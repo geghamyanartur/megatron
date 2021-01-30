@@ -484,7 +484,8 @@ input {
 
   &-info {
     box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
-
+    .planet-block-title {
+    }
     .planet-block-title,
     .planet-block-percent {
       background-color: #1b417b;
@@ -554,6 +555,9 @@ input {
         right: 35px;
         width: auto;
         height: auto;
+        overflow: hidden;
+        // animation: rotate 5s infinite linear;
+
         &::after  {
           position: absolute;
           content: '';
@@ -572,46 +576,46 @@ input {
         position: absolute;
         height: 25%;
         width: 50%;
-        border: 1px solid black;
         color: black;
         clip-path: polygon(0% 50%, 100% 100%, 100% 0%);
         display: flex;
         align-items: center;
         flex-direction: column;
         justify-content: center;
+        padding-right: 7px;
         &:first-child {
-          top: 41px;
+          top: 35px;
           left: 19px;
           transform: rotate(233deg);
         }
         &:nth-child(2) {
-          top: 41px;
+          top: 35px;
           right: 19px;
           transform: rotate(-53deg);
         }
         &:nth-child(3) {
-          top: 43%;
+          top: 45%;
           right: 0px;
-          transform: rotate(11deg);
+          transform: rotate(15deg);
         }
         &:nth-child(4) {
-          bottom: 35px;
+          bottom: 25px;
           left: 0;
           right: 0;
           margin: auto;
           transform: rotate(90deg);
         }
         &:nth-child(5) {
-          top: 43%;
+          top: 45%;
           left: 0px;
-          transform: rotate(-191deg);
+          transform: rotate(-195deg);
         }
         .user {
           &-address {
             color: $dark;
             display: inline-block;
             font-size: 6px;
-            transform: rotate(90deg);
+            transform: rotate(90deg) translate(35%, -100%);
           }
 
           &-avatar {
@@ -624,9 +628,12 @@ input {
       }
     }
   }
-  
 }
-
+@keyframes rotate {
+  from {  transform: rotate(0deg);}
+  to {  transform: rotate(360deg);
+}
+}
 .dropdown {
   &-toggle {
     &:after {

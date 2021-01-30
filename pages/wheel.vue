@@ -12,7 +12,12 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <spinner />
+            <spinner
+              v-for="(planet, index) in PLANETS"
+              :key="index"
+              :index="index"
+              @enter="bet(planet)"
+            />
           </div>
         </div>
       </div>
@@ -21,7 +26,34 @@
 </template>
 
 <script>
-export default {};
-</script>
+import player from "@/mixins/player";
+import { PLANETS } from "@/constants/planets.js";
 
-<style lang="scss" scoped></style>
+export default {
+  data() {
+    return {
+      PLANETS,
+    };
+  },
+  mixins: [player],
+  methods: {
+    async bet({ entry }) {
+      if (!this.address) this.$nuxt.$emit("openPopup");
+      try {
+        this.$nuxt.$emit("openWaitingPopup");
+        await this.$contracts
+          .drum()
+          .bet()
+          .send({
+            from: this.address,
+            callValue: this.$tronWeb().toSun(entry),
+          });
+        this.$nuxt.$emit("openWaitingPopup");
+      } catch (err) {
+        this.$nuxt.$emit("openWaitingPopup");
+        console.error(err);
+      }
+    },
+  },
+};
+</script>

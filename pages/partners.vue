@@ -34,8 +34,7 @@
               <div class="d-xl-flex text-center align-items-center p-4">
                 <p class="mb-xl-0 pr-2 small">
                   <u ref="refId">
-                    {{ refLink.slice(4, 0)
-                    }}{{ refLink.slice(-30, refLink.length) }}
+                    {{ refLink }}
                   </u>
                 </p>
                 <div class="tooltip-container ml-auto">
@@ -85,7 +84,10 @@
               </div>
             </statistics>
           </div>
-          <div v-inview:animate="'animate__fadeInUp'" class="col-lg-6 animate__animated">
+          <div
+            v-inview:animate="'animate__fadeInUp'"
+            class="col-lg-6 animate__animated"
+          >
             <statistics icon="users" :title="$t('partners.title_team')">
               <div class="table-responsive">
                 <table class="table table-statistics text-align-center mb-0">
