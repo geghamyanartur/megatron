@@ -104,7 +104,7 @@
                   <nuxt-link
                     v-for="locale of $i18n.locales"
                     :key="locale.code"
-                    class="dropdown-item dropdown-language-item pl-0"
+                    class="dropdown-item dropdown-language-item pl-0 mb-0"
                     :to="switchLocalePath(locale.code)"
                     @click.native="handleNavBar"
                   >
