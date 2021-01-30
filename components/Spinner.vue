@@ -1,166 +1,161 @@
 <template>
-  <div>
-    <form
-      v-inview:animate="'animate__fadeInUp'"
-      v-for="(planet, index) of planets"
-      :key="index"
-      class="col-sm-10 mx-auto"
-      @submit.prevent="bet(index)"
-    >
-      <div class="card" :class="planet.shadow">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-lg-5 text-center mx-auto px-lg-4">
-              <div class="square-block">
-                <div class="square-box"></div>
-                <div class="square-box">
-                  <div class="polygon">
-                    <p class="mb-0 user-address">
-                      <small>jkgh..jf9</small>
-                    </p>
-                    <div class="user-avatar-content square-block">
-                      <img
-                        src="~/assets/images/pluton.png"
-                        class="user-avatar square-img"
-                      />
-                    </div>
-                  </div>
-                  <div class="polygon">
-                    <p class="mb-0 user-address">
-                      <small>jkgh..jf9</small>
-                    </p>
-                    <div class="user-avatar-content square-block">
-                      <img
-                        src="~/assets/images/earth.png"
-                        class="user-avatar square-img"
-                      />
-                    </div>
-                  </div>
-                  <div class="polygon">
-                    <p class="mb-0 user-address">
-                      <small>jkgh..jf9</small>
-                    </p>
-                    <div class="user-avatar-content square-block">
-                      <img
-                        src="~/assets/images/mars.png"
-                        class="user-avatar square-img"
-                      />
-                    </div>
-                  </div>
-                  <div class="polygon">
-                    <p class="mb-0 user-address">
-                      <small>jkgh..jf9</small>
-                    </p>
-                    <div class="user-avatar-content square-block">
-                    
-                    </div>
-                  </div>
-                  <div class="polygon">
-                    <p class="mb-0 user-address">
-                      <small>jkgh..jf9</small>
-                    </p>
-                    <div class="user-avatar-content square-block">
-                      
-                    </div>
+  <form
+    v-inview:animate="'animate__fadeInUp'"
+    @submit.prevent="$emit('enter')"
+    class="col-sm-10 mx-auto"
+  >
+    <div class="card" :class="planet.shadow">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-lg-5 text-center mx-auto px-lg-4">
+            <div class="square-block">
+              <div class="square-box"></div>
+              <div class="square-box">
+                <div class="polygon" v-for="n in 5" :key="n">
+                  <p class="mb-0 user-address" v-if="players[n - 1]">
+                    <small
+                      >{{ players[n - 1].slice(0, 5) }}...{{
+                        players[n - 1].slice(-5)
+                      }}</small
+                    >
+                  </p>
+                  <div class="user-avatar-content square-block">
+                    <img
+                      v-if="players[n - 1]"
+                      :src="$identicon(players[n - 1])"
+                      class="user-avatar square-img"
+                    />
                   </div>
                 </div>
               </div>
             </div>
-            <div class="col-lg-7 pr-lg-5">
-              <div class="planet-block-border">
-                <h5 class="planet-block-title">{{ planet.title }} wheel</h5>
-                <div class="planet-block-group justify-content-between">
-                  <div class="mr-sm-5">
-                    <img class="planet-block-icon" src="~/assets/images/icon/entery.svg"/>
-                    <p class="mb-0">Entery </p>
-                    <p class="planet-block-border-text font-weight-bold">
-                      2000 TRX
-                    </p>
-                  </div>
-                  <div class="mr-sm-5">
-                    <img class="planet-block-icon" src="~/assets/images/icon/prize.svg"/>
-                    <p class="mb-0"> Prize pool</p>
-                    <p class="planet-block-border-text font-weight-bold">
-                      <i-count-up
-                        :delay="1000"
-                        :end-val="8000"
-                        :options="{ separator: ',' }"
-                      />
-                      TRX
-                    </p>
-                  </div>
-                  <div class="">
-                    <img class="planet-block-icon" src="~/assets/images/icon/second-user.svg"/>
-                    <p class="mb-0">Users</p>
-                    <p class="planet-block-border-text">
-                      <span class="font-weight-bold">3</span>/5
-                    </p>
-                  </div>
+          </div>
+          <div class="col-lg-7 pr-lg-5">
+            <div class="planet-block-border">
+              <h5 class="planet-block-title">{{ planet.title }} wheel</h5>
+              <div class="planet-block-group justify-content-between">
+                <div class="mr-sm-5">
+                  <img
+                    class="planet-block-icon"
+                    src="~/assets/images/icon/entery.svg"
+                  />
+                  <p class="mb-0">Entery</p>
+                  <p class="planet-block-border-text font-weight-bold">
+                    <i-count-up
+                      :delay="1000"
+                      :end-val="planet.entry"
+                      :options="{ separator: ',' }"
+                    />
+                    TRX
+                  </p>
                 </div>
+                <div class="mr-sm-5">
+                  <img
+                    class="planet-block-icon"
+                    src="~/assets/images/icon/prize.svg"
+                  />
+                  <p class="mb-0">Prize pool</p>
+                  <p class="planet-block-border-text font-weight-bold">
+                    <i-count-up
+                      :delay="1000"
+                      :end-val="planet.entry * 4"
+                      :options="{ separator: ',' }"
+                    />
+                    TRX
+                  </p>
+                </div>
+                <div class="">
+                  <img
+                    class="planet-block-icon"
+                    src="~/assets/images/icon/second-user.svg"
+                  />
+                  <p class="mb-0">Users</p>
+                  <p class="planet-block-border-text">
+                    <span class="font-weight-bold">{{ players.length }}</span
+                    >/5
+                  </p>
+                </div>
+              </div>
 
-                <div class="input-group mb-3">
-                  <div class="input-group-button order-lg-2 order-3">
-                    <button
-                      class="btn btn-sm font-weight-bold shadow-none border-0"
-                      :class="planet.btnClass"
-                      type="submit"
-                    >
-                      Enter
-                    </button>
-                  </div>
+              <div class="input-group mb-3">
+                <div class="input-group-button order-lg-2 order-3">
+                  <button
+                    class="btn btn-sm font-weight-bold shadow-none border-0"
+                    :class="planet.btnClass"
+                    type="submit"
+                  >
+                    Enter
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </form>
-  </div>
+    </div>
+  </form>
 </template>
 
 <script>
+import { mapGetters } from "vuex";
 import { PLANETS } from "@/constants/planets.js";
-import player from "@/mixins/player";
 
 export default {
+  props: {
+    index: {
+      type: Number,
+      required: true,
+    },
+  },
   data() {
     return {
       planets: PLANETS,
-      entry: 1,
+      gameId: null,
+      players: [],
     };
   },
-  mixins: [player],
-  methods: {
-    async bet(index) {
-      console.log(index);
-      if (!this.address) this.$nuxt.$emit("openPopup");
-      try {
-        // this.$nuxt.$emit("openWaitingPopup");
-        await this.$contracts
-          .drum()
-          .bet()
-          .send({
-            from: this.address,
-            callValue: Number(this.$tronWeb().toSun(this.entry)),
-          });
-      } catch (err) {
-        // this.$nuxt.$emit("openWaitingPopup");
-        console.error(err);
-      }
+  computed: {
+    ...mapGetters({
+      address: "auth/address",
+    }),
+    planet() {
+      return PLANETS[this.index];
     },
-
-    async games() {
+  },
+  async mounted() {
+    this.loadGame();
+    this.gameId = await this.$contracts
+      .drum()
+      .count()
+      .call({
+        from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
+      })
+      .then((r) => Number(r));
+    setInterval(() => {
+      this.loadGame();
+    }, 5000);
+  },
+  methods: {
+    async loadGame() {
       try {
-        let count = await this.$contracts.drum().count().call();
-        count = Number(count);
-        console.log("games -> count", count);
-
-        const players = await this.$contracts
+        this.players = await this.$contracts
           .drum()
-          .getPlayersByGame(count)
-          .call();
-
-        console.log("games -> players", players);
+          .getPlayersByGame(this.gameId)
+          .call({
+            from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
+          })
+          .then((r) =>
+            [r.player1, r.player2, r.player3, r.player4, r.player5].filter(
+              (address) =>
+                this.$tronWeb().address.fromHex(address) !==
+                "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb"
+            )
+          );
+        if (this.players.length === 5) {
+          setTimeout(() => {
+            this.gameId++;
+          }, 5000);
+        }
       } catch (err) {
         console.error(err);
       }
@@ -169,30 +164,6 @@ export default {
     dailyProfit(percent, investAmount) {
       return (percent * investAmount) / 100;
     },
-    async approve() {
-      if (!this.address) {
-        this.$nuxt.$emit("openPopup");
-      }
-      try {
-        await this.$contracts
-          .mtr()
-          .approve(
-            this.$contracts.tokenPool().address,
-            "115792089237316195423570985008687907853269984665640564039457584007913129639935"
-          )
-          .send({
-            from: this.address,
-          });
-      } catch (e) {
-        console.error(e);
-      }
-    },
-  },
-
-  async mounted() {
-    await setTimeout(() => {
-      this.games();
-    }, 5000);
   },
 };
 </script>
@@ -203,12 +174,14 @@ export default {
       margin-top: -30px;
       margin-bottom: -30px;
       &.user-avatar-content {
+        border-radius: 50%;
         width: 30%;
         margin: 0;
         margin-left: auto;
         margin-top: -10px;
       }
       .user-avatar {
+        border-radius: 50%;
         width: 90%;
         height: 90%;
       }

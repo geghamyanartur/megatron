@@ -16,6 +16,7 @@ export const PLANETS = [
     mtrPercent: 1,
     minInvest: 10,
     maxInvest: 25000,
+    entry: 1,
   },
   {
     investAmount: 50000,
@@ -27,6 +28,7 @@ export const PLANETS = [
     planetClass: "ovaled",
     minInvest: 50000,
     maxInvest: 250000,
+    entry: 3000,
   },
   {
     investAmount: 500000,
@@ -38,6 +40,7 @@ export const PLANETS = [
     planetClass: "ovaled",
     minInvest: 500000,
     maxInvest: 1000000,
+    entry: 5000,
   },
   {
     investAmount: 1500000,
@@ -49,6 +52,7 @@ export const PLANETS = [
     planetClass: "",
     minInvest: 1500000,
     maxInvest: 3000000,
+    entry: 10000,
   },
   {
     investAmount: 5000000,
@@ -60,5 +64,6 @@ export const PLANETS = [
     planetClass: "ovaled",
     minInvest: 5000000,
     maxInvest: null,
+    entry: 25000,
   },
 ];
