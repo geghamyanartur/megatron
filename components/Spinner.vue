@@ -2,17 +2,16 @@
   <form
     v-inview:animate="'animate__fadeInUp'"
     @submit.prevent="$emit('enter')"
-    class="col-sm-10 mx-auto"
   >
     <div class="card" :class="planet.shadow">
       <div class="card-body">
-        <div class="row">
-          <div class="col-lg-5 text-center mx-auto px-lg-4">
+        <div class="row justify-content-end">
+          <div class="col-lg-4 col-md-7 col-sm-9 col-10 text-center mx-auto px-lg-4">
             <div class="square-block">
               <div class="square-box"></div>
-              <div class="square-box">
+              <div class="square-box" :class="{'active': index==0 }">
                 <div class="polygon" v-for="n in 5" :key="n">
-                  <p class="mb-0 user-address" v-if="players[n - 1]">
+                  <p class="mb-2 user-address" v-if="players[n - 1]">
                     <small
                       >{{ players[n - 1].slice(0, 5) }}...{{
                         players[n - 1].slice(-5)
@@ -40,8 +39,9 @@
                     src="~/assets/images/icon/entery.svg"
                   />
                   <p class="mb-0">Entery</p>
-                  <p class="planet-block-border-text font-weight-bold">
+                  <p class="planet-block-border-text">
                     <i-count-up
+                      class="font-weight-bold"
                       :delay="1000"
                       :end-val="planet.entry"
                       :options="{ separator: ',' }"
@@ -55,8 +55,9 @@
                     src="~/assets/images/icon/prize.svg"
                   />
                   <p class="mb-0">Prize pool</p>
-                  <p class="planet-block-border-text font-weight-bold">
+                  <p class="planet-block-border-text">
                     <i-count-up
+                      class="font-weight-bold"
                       :delay="1000"
                       :end-val="planet.entry * 4"
                       :options="{ separator: ',' }"
@@ -84,7 +85,7 @@
                     :class="planet.btnClass"
                     type="submit"
                   >
-                    Enter
+                    <span class="px-3">Enter</span>
                   </button>
                 </div>
               </div>
@@ -171,14 +172,10 @@ export default {
 .card {
   .square {
     &-block {
-      margin-top: -30px;
-      margin-bottom: -30px;
-      &.user-avatar-content {
-        border-radius: 50%;
-        width: 30%;
-        margin: 0;
-        margin-left: auto;
-        margin-top: -10px;
+      margin-top: -30%;
+      @include media-breakpoint-up(lg) {
+        margin-top: -30px;
+        margin-bottom: -30px;
       }
       .user-avatar {
         border-radius: 50%;

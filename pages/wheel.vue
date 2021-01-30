@@ -1,28 +1,30 @@
 <template>
-  <div class="container">
-    <div class="text-center">
-      <h1 class="top-block-title animate__animated animate__fadeInUp">
-        Spin Up and Gain Rewards
-      </h1>
-      <p class="top-block-text animate__animated animate__fadeInUp">
-        Try your Wheel of Fortune NOW!
-      </p>
-    </div>
-    <section class="planet-block">
-      <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <spinner
-              v-for="(planet, index) in PLANETS"
-              :key="index"
-              :index="index"
-              @enter="bet(planet)"
-            />
+  <section>
+    <div class="container">
+      <div class="text-center">
+        <h1 class="top-block-title animate__animated animate__fadeInUp">
+          Spin Up and Gain Rewards
+        </h1>
+        <p class="top-block-text animate__animated animate__fadeInUp">
+          Try your Wheel of Fortune NOW!
+        </p>
+      </div>
+      <section class="planet-block">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <spinner
+                v-for="(planet, index) in PLANETS"
+                :key="index"
+                :index="index"
+                @enter="bet(planet)"
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  </section>
 </template>
 
 <script>
