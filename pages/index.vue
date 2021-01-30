@@ -23,7 +23,7 @@
         </div>
         <div class="top-block">
           <div class="top-block-content">
-            <div class="mt-5 order-1 animate__animated animate__fadeInUp">
+            <div v-inview:animate="'animate__fadeInUp'" class="mt-5 order-1 animate__animated">
               <p class="top-block-border-title">
                 {{ $t("header.title_invested") }}
               </p>
@@ -40,7 +40,8 @@
               </div>
             </div>
             <div
-              class="mt-lg-0 order-2 mt-5 animate__animated animate__fadeInUp"
+              v-inview:animate="'animate__fadeInUp'"
+              class="mt-lg-0 order-2 mt-5 animate__animated"
             >
               <p class="top-block-border-title">
                 {{ $t("header.title_users") }}
@@ -56,7 +57,8 @@
           </div>
           <div class="top-block-content">
             <div
-              class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
+              v-inview:animate="'animate__fadeInUp'"
+              class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2 mt-5 animate__animated"
             >
               <p class="top-block-border-title m-0">
                 {{ $t("header.title_until") }}
@@ -82,7 +84,8 @@
               </nuxt-link>
             </div>
             <div
-              class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__fadeInUp"
+              v-inview:animate="'animate__fadeInUp'"
+              class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated"
             >
               <p class="top-block-border-title">
                 {{ $t("header.title_withdrawals") }}
