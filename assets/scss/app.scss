@@ -779,11 +779,12 @@ input {
     }
     &-wallet {
       padding-top: 21px;
-      background-color: #232435;
+      margin-top: 21px;
+      background-color: #2324354d;
       text-align: center;
-      // @include media-breakpoint-up(lg) {
-      //   display: none;
-      // }
+      @include media-breakpoint-up(lg) {
+        padding-top: 0;
+      }
       &-item {
         &:first-child {
           color: #a54011;
