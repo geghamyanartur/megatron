@@ -33,7 +33,7 @@ module.exports = {
       },
       {
         property: "og:image",
-        content: "https://cybertron.live/android-chrome-512x512.png",
+        content: "/android-chrome-512x512.png",
       },
       {
         property: "og:url",
