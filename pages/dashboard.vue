@@ -3,145 +3,58 @@
     <div class="container">
       <div class="col-lg-11 p-0 m-auto">
         <div class="dashboard-alert-size">
-          <div
-            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+          <alert-ui
             v-if="player.matchingReferralReward"
+            :on-click="claimMatchingReferralReward"
           >
-            <div class="dashboard-alert-text d-flex align-items-center">
-              <img
-                src="../assets/images/icon/info-circle.svg"
-                class="image-content-img"
-              />
-            </div>
-            <div
-              class="d-flex flex-md-row align-items-center border-left w-100"
-            >
-              <div class="d-flex dashboard-alert">
-                <span class="dashboard-alert-text">
-                  You have
-                  <b>{{ player.matchingReferralReward }} MTR</b> unclaimed ROI
-                  matching bonus
-                </span>
-              </div>
-              <button
-                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
-                @click="claimMatchingReferralReward"
-              >
-                Claim
-              </button>
-            </div>
-          </div>
-          <div
-            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            <template v-slot:body>
+              You have
+              <b>{{ player.matchingReferralReward }}</b> unclaimed ROI matching
+              bonus
+            </template>
+          </alert-ui>
+
+          <alert-ui
             v-if="player.directReferralReward"
+            :on-click="claimDirectReferralReward"
           >
-            <div class="dashboard-alert-text d-flex align-items-center">
-              <img
-                src="../assets/images/icon/info-circle.svg"
-                class="image-content-img"
-              />
-            </div>
-            <div
-              class="d-flex flex-md-row align-items-center border-left w-100"
-            >
-              <div class="d-flex dashboard-alert">
-                <span class="dashboard-alert-text">
-                  You have
-                  <b>{{ player.directReferralReward }} MTR</b> unclaimed direct
-                  referral bonus
-                </span>
-              </div>
-              <button
-                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
-                @click="claimDirectReferralReward"
-              >
-                Claim
-              </button>
-            </div>
-          </div>
-          <div
-            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            <template v-slot:body>
+              You have
+              <b>{{ player.directReferralReward }}</b> unclaimed direct referral
+              bonus
+            </template>
+          </alert-ui>
+
+          <alert-ui
             v-if="player.superBonusReward"
+            :on-click="claimSuperBonusReward"
           >
-            <div class="dashboard-alert-text d-flex align-items-center">
-              <img
-                src="../assets/images/icon/info-circle.svg"
-                class="image-content-img"
-              />
-            </div>
-            <div
-              class="d-flex flex-md-row align-items-center border-left w-100"
-            >
-              <div class="d-flex dashboard-alert">
-                <span class="dashboard-alert-text">
-                  You have
-                  <b>{{ player.superBonusReward }} MTR</b> unclaimed Super Bonus
-                </span>
-              </div>
-              <button
-                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
-                @click="claimSuperBonusReward"
-              >
-                Claim
-              </button>
-            </div>
-          </div>
-          <div
-            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            <template v-slot:body>
+              You have
+              <b>{{ player.superBonusReward }}</b> unclaimed Super Bonus bonus
+            </template>
+          </alert-ui>
+
+          <alert-ui
             v-if="player.topInvestorReward"
+            :on-click="claimTopInvestorReward"
           >
-            <div class="dashboard-alert-text d-flex align-items-center">
-              <img
-                src="../assets/images/icon/info-circle.svg"
-                class="image-content-img"
-              />
-            </div>
-            <div
-              class="d-flex flex-md-row align-items-center border-left w-100"
-            >
-              <div class="d-flex dashboard-alert">
-                <span class="dashboard-alert-text">
-                  You have
-                  <b>{{ player.topInvestorReward }} MTR</b> unclaimed Top
-                  Investor Reward
-                </span>
-              </div>
-              <button
-                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
-                @click="claimTopInvestorReward"
-              >
-                Claim
-              </button>
-            </div>
-          </div>
-          <div
-            class="alert d-flex flex-row p-0 mb-4 animate__animated animate__fadeIn"
+            <template v-slot:body>
+              You have
+              <b>{{ player.topInvestorReward }}</b> unclaimed Top Investor
+              Reward
+            </template>
+          </alert-ui>
+
+          <alert-ui
             v-if="player.topSponsorReward"
+            :on-click="claimTopSponsorReward"
           >
-            <div class="dashboard-alert-text d-flex align-items-center">
-              <img
-                src="../assets/images/icon/info-circle.svg"
-                class="image-content-img"
-              />
-            </div>
-            <div
-              class="d-flex flex-md-row align-items-center border-left w-100"
-            >
-              <div class="d-flex dashboard-alert">
-                <span class="dashboard-alert-text">
-                  You have
-                  <b>{{ player.topSponsorReward }} MTR</b> unclaimed Top
-                  Investor Reward
-                </span>
-              </div>
-              <button
-                class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
-                @click="claimTopSponsorReward"
-              >
-                Claim
-              </button>
-            </div>
-          </div>
+            <template v-slot:body>
+              You have
+              <b>{{ player.topSponsorReward }}</b> unclaimed Top Sponsor Reward
+            </template>
+          </alert-ui>
         </div>
 
         <div class="row">

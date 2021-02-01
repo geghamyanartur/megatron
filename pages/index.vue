@@ -181,90 +181,11 @@
     <transformer @claim-all="claimAll" />
 
     <faq-section id="faq" />
-
-    <div class="modal" :class="{ open: !!message }" tabindex="-1" role="dialog">
-      <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-          <div class="modal-body">
-            <h5 class="mt-3">{{ messageTitle }}</h5>
-            <p v-html="messageBody">
-              {{ messageBody }}
-              <br />
-              <a
-                v-if="txid"
-                :href="`https://tronscan.org/#/transaction/${txid}`"
-                target="_blank"
-                rel="noopener norefferer"
-              >
-                TxId: {{ txid.substr(0, 10) }}...
-              </a>
-            </p>
-          </div>
-          <div v-if="messageCloseable" class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              @click="
-                message = null;
-                txid = null;
-              "
-            >
-              {{ $t("ok") }}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 </template>
 <script>
-import { mapGetters } from "vuex";
 import player from "~/mixins/player";
 import stats from "~/mixins/stats";
-
-const MESSAGES = {
-  NO_TRONWEB: {
-    title: "Please install Tron Wallet",
-    body:
-      '<a href="https://www.tronlink.org/" target="_blank">www.tronlink.org</a>',
-    closeable: true,
-  },
-  NO_CONNECTION: {
-    title: "Please activate Tron Wallet",
-    body: "",
-    closeable: true,
-  },
-  WRONG_NETWORK: {
-    title: "Please Switch to supported network",
-    body: "",
-    closeable: true,
-  },
-  CONFIRM: {
-    title: "Please confirm the poped up transaction",
-    body: "",
-    closeable: false,
-  },
-  WAIT: {
-    title: "Please wait...",
-    body: "Waiting for the transaction confirmation",
-    closeable: false,
-  },
-  CANCELLED: {
-    title: "Ooops...",
-    body: "Transaction has been cancelled",
-    closeable: true,
-  },
-  INVESTED: {
-    title: "Congrats!",
-    body: "You've successfully joined",
-    closeable: true,
-  },
-  WITHDRAWN: {
-    title: "Congrats!",
-    body: "You've successfully claimed your income!",
-    closeable: true,
-  },
-};
 
 export default {
   mixins: [player, stats],
@@ -279,21 +200,7 @@ export default {
       referrer: "TAKAT24Bgi9pczxPkPXLnmrtQNcB2yEakW",
     };
   },
-  computed: {
-    ...mapGetters({
-      isConnected: "auth/isConnected",
-      // stats: "stats/data",
-    }),
-    messageTitle() {
-      return MESSAGES[this.message]?.title;
-    },
-    messageBody() {
-      return MESSAGES[this.message]?.body;
-    },
-    messageCloseable() {
-      return MESSAGES[this.message]?.closeable;
-    },
-  },
+
   async mounted() {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("r")) {

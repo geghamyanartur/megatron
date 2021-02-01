@@ -33,7 +33,7 @@ module.exports = {
       },
       {
         property: "og:image",
-        content: "https://cybertron.live/android-chrome-512x512.png",
+        content: "/android-chrome-512x512.png",
       },
       {
         property: "og:url",
@@ -95,7 +95,6 @@ module.exports = {
    ** Nuxt.js dev-modules
    */
   buildModules: [
-    "@nuxtjs/eslint-module",
     "@nuxtjs/svg",
     "@nuxtjs/style-resources",
     "@nuxtjs/localforage",
