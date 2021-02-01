@@ -33,11 +33,11 @@ module.exports = {
       },
       {
         property: "og:image",
-        content: "/android-chrome-512x512.png",
+        content: process.env.APP_URL || "https://megatron.live" + "/android-chrome-512x512.png",
       },
       {
         property: "og:url",
-        content: process.env.APP_URL || "https://cybertron.live/",
+        content: process.env.APP_URL || "https://megatron.live/",
       },
       {
         property: "og:type",
