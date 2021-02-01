@@ -321,8 +321,8 @@ export default {
           font-size: 10px;
 
           &:nth-child(1) {
-            top: 15%;
-            right: 23%;
+            top: 16%;
+            right: 22%;
             transform: rotate(45deg);
           }
           &:nth-child(2) {
@@ -332,7 +332,7 @@ export default {
           }
           &:nth-child(3) {
             bottom: 5%;
-            right: 50%;
+            right: 49%;
             transform: rotate(180deg);
           }
           &:nth-child(4) {

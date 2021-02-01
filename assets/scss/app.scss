@@ -658,9 +658,9 @@ input {
               color: $dark;
               display: inline-block;
               font-size: 6px;
-              transform: rotate(45deg) translate(45%, 235%);
+              transform: rotate(45deg) translate(65%, 235%);
               & + .user-avatar-content {
-                transform: rotate(45deg) translate(-17%, -70%)
+                transform: rotate(45deg) translate(-11%, -70%)
               }
             }
 
@@ -670,7 +670,7 @@ input {
                 margin: 0;
                 border-radius: 50%;
                 background-color: $dark;
-                transform: rotate(45deg) translate(10%, -30%);
+                transform: rotate(45deg) translate(10%, -50%);
                 // margin-left: 23%;
               }
             }
