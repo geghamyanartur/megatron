@@ -39,7 +39,7 @@
             <div class="planet-block-border">
               <h5 class="planet-block-title">{{ planet.title }} wheel</h5>
               <div class="planet-block-group justify-content-between">
-                <div class="mr-sm-5">
+                <div class="mr-2">
                   <svg
                     width="20"
                     height="20"
@@ -77,7 +77,7 @@
                     TRX
                   </p>
                 </div>
-                <div class="mr-sm-5">
+                <div class="mr-2">
                   <svg
                     width="20"
                     height="20"
