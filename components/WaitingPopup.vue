@@ -96,7 +96,7 @@ export default {
 
 .modal-header {
   background: #08071a;
-  border: 3px solid #5c8d89;
+  border: 3px solid #757A8E;
   border-radius: 20px;
 
   justify-content: center;
@@ -128,7 +128,7 @@ export default {
 
 .modal-body {
   border-radius: 20px;
-  border: 3px solid #5c8d89;
+  border: 3px solid #757A8E;
   background: #08071a;
   padding: 34px 27px 44px;
   @include media-breakpoint-up(lg) {
