@@ -39,7 +39,7 @@
                     class="planet-block-icon"
                     src="~/assets/images/icon/entery.svg"
                   />
-                  <p class="mb-0">Entery</p>
+                  <p class="mb-0">Entry</p>
                   <p class="planet-block-border-text font-weight-bold">
                     <i-count-up
                       :delay="1000"
