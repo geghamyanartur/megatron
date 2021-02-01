@@ -55,7 +55,7 @@
             <statistics icon="users" :title="$t('partners.title_partners')">
               <div class="table-responsive">
                 <table class="table p-2">
-                  <tbody v-if="!isPartnersAre" class="text-center">
+                  <tbody v-if="!refs.length" class="text-center">
                     <p class="mb-0 mt-3 text-uppercase">
                       {{ $t("partners.text") }}
                     </p>
@@ -63,7 +63,7 @@
                   <tbody v-else>
                     <tr>
                       <td>
-                        <span class="pl-3"> #1 </span>
+                        <span class="pl-3"> # </span>
                       </td>
                       <td>
                         <span
@@ -73,10 +73,28 @@
                         </span>
                       </td>
                       <td class="text-uppercase font-weight-bold">
-                        {{ $t("partners.invested") }}
+                        {{ $t("partners.amount") }}
+                      </td>
+                      <td class="text-uppercase small"></td>
+                    </tr>
+                    <tr v-for="(ref, index) of refs" :key="ref.id">
+                      <td>
+                        <span class="pl-3"> {{ index + 1 }} </span>
+                      </td>
+                      <td>
+                        <span
+                          class="text-uppercase text-gradient-warning-border"
+                        >
+                          {{ ref.investor.slice(0, 5) }}
+                          ...
+                          {{ ref.investor.slice(-5) }}
+                        </span>
+                      </td>
+                      <td class="text-uppercase font-weight-bold">
+                        {{ $tronWeb().fromSun(ref.amount) }}
                       </td>
                       <td class="text-uppercase small">
-                        <span class="pr-3"> 28/10/2020, 14:78 </span>
+                        <span class="pr-3">{{ $moment(ref.timestamp).format('d/m/Y H:m:s') }}</span>
                       </td>
                     </tr>
                   </tbody>
@@ -95,7 +113,7 @@
                     <tr>
                       <th scope="col">{{ $t("partners.level") }}</th>
                       <th scope="col">{{ $t("partners.count") }}</th>
-                      <th scope="col">{{ $t("partners.amount") }}</th>
+                      <!-- <th scope="col">{{ $t("partners.amount") }}</th> -->
                     </tr>
                   </thead>
                   <tbody>
@@ -108,18 +126,18 @@
                       <td class="text-uppercase font-weight-bold text-center">
                         <i-count-up
                           :delay="1000"
-                          :end-val="0"
+                          :end-val="player.teamPartners[n - 1]"
                           :options="{ separator: ',' }"
                         />
                       </td>
-                      <td class="text-uppercase text-center">
+                      <!-- <td class="text-uppercase text-center">
                         <i-count-up
                           :delay="1000"
                           :end-val="0"
                           :options="{ separator: ',' }"
                         />
                         mtr
-                      </td>
+                      </td> -->
                     </tr>
                   </tbody>
                 </table>
@@ -132,12 +150,16 @@
   </section>
 </template>
 <script>
+import { mapGetters } from "vuex";
 import player from "~/mixins/player";
 
 export default {
   mixins: [player],
 
   computed: {
+    ...mapGetters({
+      refs: "auth/refs",
+    }),
     refLink() {
       return `${location.origin}/?r=${this.address}`;
     },

@@ -64,7 +64,7 @@ export default {
   partners: {
     title_ref: "Your referrer",
     title_link: "Your referral link",
-    title_partners: "direct partners",
+    title_partners: "direct investments",
     title_team: "Team Partners",
     copy: "Copy",
     text: "You have no direct partners",

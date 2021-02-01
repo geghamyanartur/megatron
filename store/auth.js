@@ -5,6 +5,7 @@ export const state = () => {
     tokenBalance: 0,
     isLoggedIn: false,
     isConnected: false,
+    refs: [],
     player: {
       totalIncome: 0,
       mtrBalance: 0,
@@ -21,6 +22,7 @@ export const state = () => {
       referrer: '',
       needsMigration: false,
       deposits: [],
+      teamPartners: [],
     },
   };
 };
@@ -121,21 +123,17 @@ export const actions = {
           from: address,
         }));
       }
-      commit('SET_PLAYER', { mtrAllowance, totalIncome, mtrBalance, ...data, deposits, needsMigration });
+      const teamPartners = (await this.$axios.get(`https://api.megatron.live/investors/${address}`)).data?.referralsPerLevel || [];
+      commit('SET_PLAYER', { mtrAllowance, totalIncome, mtrBalance, ...data, deposits, needsMigration, teamPartners });
     } catch (err) {
       console.error(err);
     }
   },
-  async loadReferrals(address) {
-    const refs =
-      (await this.$tronWeb().getEventResult(this.$contracts.megatron().address, {
-        eventName: "Investment",
-        size: 200,
-        filters: {
-          _referrer: this.$tronWeb().address.toHex(address).replace("41", "0x"),
-        },
-      })).map(({ result }) => result);
-      console.log(refs);
+  async loadReferrals({ commit }, address) {
+    const refs = (await this.$axios.get(`https://api.megatron.live/investments?referrer=${address}`)).data?.items || [];
+
+    console.log(refs);
+    commit('SET_REFS', refs);
   },
 };
 
@@ -153,11 +151,15 @@ export const mutations = {
   SET_CONNECTED(state, isConnected = true) {
     state.isConnected = isConnected;
   },
+  SET_REFS(state, refs) {
+    state.refs = refs;
+  },
 };
 
 export const getters = {
   address: ({ address }) => address,
   player: ({ player }) => player,
+  refs: ({ refs }) => refs,
   isLoggedIn: ({ isLoggedIn }) => isLoggedIn,
   isConnected: ({ isConnected }) => isConnected,
 };
