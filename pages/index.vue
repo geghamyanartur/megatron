@@ -23,7 +23,7 @@
         </div>
         <div class="top-block">
           <div class="top-block-content">
-            <div class="mt-5 order-1 animate__animated animate__fadeInUp">
+            <div class="mt-5 order-1  animate__animated animate__zoomIn">
               <p class="top-block-border-title">
                 {{ $t("header.title_invested") }}
               </p>
@@ -40,7 +40,7 @@
               </div>
             </div>
             <div
-              class="mt-lg-0 order-2 mt-5 animate__animated animate__fadeInUp"
+              class="mt-lg-0 order-2 mt-5 animate__animated animate__zoomIn"
             >
               <p class="top-block-border-title">
                 {{ $t("header.title_users") }}
@@ -56,7 +56,7 @@
           </div>
           <div class="top-block-content">
             <div
-              class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2 mt-5 animate__animated animate__fadeInUp"
+              class="mt-lg-0 px-0 px-lg-auto order-lg-1 order-2 mt-5 animate__animated animate__zoomIn"
             >
               <p class="top-block-border-title m-0">
                 {{ $t("header.title_until") }}
@@ -82,7 +82,7 @@
               </nuxt-link>
             </div>
             <div
-              class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__fadeInUp"
+              class="mt-lg-4 px-0 px-lg-auto mt-5 order-lg-2 order-1 animate__animated animate__zoomIn"
             >
               <p class="top-block-border-title">
                 {{ $t("header.title_withdrawals") }}
@@ -129,7 +129,7 @@
     <section class="hero-block">
       <div class="container">
         <div class="row">
-          <div v-inview:animate="'animate__fadeInUp'" class="col-md-10 col-md-8 col-xl-7 m-auto  animate__animated">
+          <div v-inview:animate="'animate__fadeInUp'" class="col-md-10 col-md-8 col-xl-7 m-auto animate__animated">
             <div class="circled-tron">
               <div class="card px-md-3">
                 <div class="card-body text-center px-md-5">

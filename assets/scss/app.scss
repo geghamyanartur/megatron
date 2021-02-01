@@ -514,6 +514,9 @@ input {
   &-danger,
   &-info {
     .square-box {
+      &.active {
+        animation: rotate 5s infinite linear;
+      }
       &:first-child {
         border-width: 15px;
         border-style: solid;
@@ -524,7 +527,7 @@ input {
           position: absolute;
           height: 40px;
           width: 40px;
-          top: -40px;
+          top: -36px;
           left: 0;
           right: 0;
           margin: auto;
@@ -540,7 +543,7 @@ input {
         &:before {
           width: 85px;
           height: 0;
-          top: -20px;
+          top: -16px;
           border-bottom: 15px solid;
           border-bottom-color: inherit;
           border-left: 15px solid transparent;
@@ -549,20 +552,19 @@ input {
       }
       &:nth-child(2) {
         background-color: #1E1B2E;
-        top: 35px;
-        bottom: 35px;
-        left: 35px;
-        right: 35px;
+        top: 13%;
+        bottom: 13%;
+        left: 13%;
+        right: 13%;
         width: auto;
         height: auto;
         overflow: hidden;
-        // animation: rotate 5s infinite linear;
 
         &::after  {
           position: absolute;
           content: '';
-          width: 22px;
-          height: 22px;
+          width: 15%;
+          height: 15%;
           left: 0;
           right: 0;
           top: 0;
@@ -574,54 +576,62 @@ input {
       }
       .polygon {
         position: absolute;
-        height: 25%;
+        height: 50%;
         width: 50%;
         color: black;
-        clip-path: polygon(0% 50%, 100% 100%, 100% 0%);
+        clip-path: polygon(50% 0%, 0% 100%, 100% 50%);
         display: flex;
         align-items: center;
         flex-direction: column;
         justify-content: center;
         padding-right: 7px;
+    
         &:first-child {
-          top: 35px;
-          left: 19px;
-          transform: rotate(233deg);
+          top: 0%;
+          left: 4%;
+          transform: rotate(-84deg);
         }
         &:nth-child(2) {
-          top: 35px;
-          right: 19px;
-          transform: rotate(-53deg);
+          top: 0%;
+          right: 4%;
+          transform: rotate(-6deg);
         }
         &:nth-child(3) {
-          top: 45%;
-          right: 0px;
-          transform: rotate(15deg);
+          top: 36%;
+          right: -7%;
+          transform: rotate(63deg);
         }
         &:nth-child(4) {
-          bottom: 25px;
+          bottom: -9%;
           left: 0;
           right: 0;
           margin: auto;
-          transform: rotate(90deg);
+          transform: rotate(135deg);
         }
         &:nth-child(5) {
-          top: 45%;
-          left: 0px;
-          transform: rotate(-195deg);
+          top: 36%;
+          left: -7%;
+          transform: rotate(207deg);
         }
         .user {
           &-address {
             color: $dark;
             display: inline-block;
             font-size: 6px;
-            transform: rotate(90deg) translate(35%, -100%);
+            transform: rotate(45deg) translate(45%, 235%);
+            & + .user-avatar-content {
+              transform: rotate(45deg) translate(-17%, -70%)
+            }
           }
 
           &-avatar {
             &-content {
+              width: 30%;
+              margin: 0;
               border-radius: 50%;
               background-color: $dark;
+              transform: rotate(45deg) translate(10%, -30%);
+              // margin-left: 23%;
             }
           }
         }
@@ -677,7 +687,6 @@ input {
 
   & .btn {
     border-radius: unset;
-
     @include media-breakpoint-up(lg) {
       padding-top: 0;
       padding-bottom: 0;
@@ -716,7 +725,7 @@ input {
     }
 
     @include media-breakpoint-up(lg) {
-      border-radius: 8px;
+      border-radius: 8px !important;
       width: 220px;
       top: 175%;
       left: auto;
@@ -739,10 +748,11 @@ input {
 
     &-item {
       &:first-child,
-      &:last-child {
+      &:nth-child(2) {
         @include media-breakpoint-up(lg) {
           padding-left: 30px;
           padding-right: 30px;
+          margin-bottom: 21px;
         }
       }
       
@@ -759,6 +769,8 @@ input {
   }
 
   &-address {
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px;
     &-item {
       width: 200px;
       transform: translateX(calc(50% - 50px));
@@ -772,6 +784,29 @@ input {
       content: none;
       @include media-breakpoint-up(lg) {
         content: "";
+      }
+    }
+    &-wallet {
+      padding-top: 21px;
+      margin-top: 21px;
+      background-color: #2324354d;
+      text-align: center;
+      @include media-breakpoint-up(lg) {
+        padding-top: 0;
+      }
+      &-item {
+        &:first-child {
+          color: #a54011;
+          padding-right: 20px;
+          border-right: 1px solid $table-border-color;
+        }
+        &:last-child {
+          padding-left: 20px;
+        }
+      }
+      &-items {
+        display: inline-flex;
+        width: min-content;
       }
     }
   }
