@@ -88,13 +88,14 @@
                 {{ $t("header.title_withdrawals") }}
               </p>
               <div class="top-block-border fourth">
-                <i-count-up
-                  :delay="1000"
-                  :end-val="stats.totalWithdrawn"
-                  :options="{ separator: ',' }"
-                />
-                MTR
-                <!-- {{ stats.totalWithdrawn.toLocaleString() }} -->
+                <div class="total-invest">
+                  <i-count-up
+                    :delay="1000"
+                    :end-val="stats.totalWithdrawn"
+                    :options="{ separator: ',' }"
+                  />
+                  MTR
+                </div>
               </div>
             </div>
           </div>
