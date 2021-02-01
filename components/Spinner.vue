@@ -7,8 +7,7 @@
             class="col-lg-4 col-md-7 col-sm-9 col-10 text-center mx-auto px-lg-4"
           >
             <div class="square-block" :class="{ active: index == 0 }">
-              <div class="square-box">
-              </div>
+              <div class="square-box"></div>
 
               <div class="square-box">
                 <div v-for="n in 5" :key="n" class="user-number">
@@ -36,7 +35,7 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-7 pr-lg-5">
+          <div class="col-lg-7 col-sm-10 mx-auto pr-lg-5">
             <div class="planet-block-border">
               <h5 class="planet-block-title">{{ planet.title }} wheel</h5>
               <div class="planet-block-group justify-content-between">
@@ -321,8 +320,8 @@ export default {
           font-size: 10px;
 
           &:nth-child(1) {
-            top: 16%;
-            right: 22%;
+            top: 14%;
+            right: 25%;
             transform: rotate(45deg);
           }
           &:nth-child(2) {
@@ -341,14 +340,47 @@ export default {
             transform: rotate(-111deg);
           }
           &:nth-child(5) {
-            top: 15%;
+            top: 16%;
             left: 22%;
             transform: rotate(-35deg);
           }
         }
       }
+      &.win {
+        &-1 {
+          & .square-box:not(:first-child) {
+            transform: rotate(324deg) !important;
+            animation-play-state: paused;
+          }
+        }
+        &-2 {
+          & .square-box:not(:first-child) {
+            transform: rotate(252deg) !important;
+            animation-play-state: paused;
+          }
+        }
+        &-3 {
+          & .square-box:not(:first-child) {
+            transform: rotate(180deg) !important;
+            animation-play-state: paused;
+          }
+        }
+        &-4 {
+          & .square-box:not(:first-child) {
+            transform: rotate(108deg) !important;
+            animation-play-state: paused;
+          }
+        }
+        &-5 {
+          & .square-box:not(:first-child) {
+            transform: rotate(40deg) !important;
+            animation-play-state: paused;
+          }
+        }
+      }
     }
     &-box {
+      transition: 1s;
       border-radius: 50%;
     }
   }
@@ -358,8 +390,8 @@ export default {
   content: none;
 }
 
-.square {
-  &-box {
+.win {
+  &-1 {
     .user {
       &-number {
       }

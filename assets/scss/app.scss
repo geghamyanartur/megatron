@@ -104,6 +104,11 @@ body {
   color: #9ba9ba;
   border: 0;
 
+  &-body {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
   &-header {
     font-size: 18px;
     font-weight: 600;
@@ -551,7 +556,7 @@ input {
       &-block {
         &.active {
           & .square-box:not(:first-child) {
-            animation: rotate 5s infinite linear;
+            animation: rotate .5s infinite linear;
           }
         }
       }
@@ -632,12 +637,12 @@ input {
             transform: rotate(-84deg);
           }
           &:nth-child(2) {
-            top: 0%;
-            right: 4%;
-            transform: rotate(-6deg);
+            top: -2%;
+            right: 6%;
+            transform: rotate(-9deg);
           }
           &:nth-child(3) {
-            top: 36%;
+            top: 35%;
             right: -7%;
             transform: rotate(63deg);
           }
@@ -681,9 +686,12 @@ input {
   }
 }
 @keyframes rotate {
-  from {  transform: rotate(0deg);}
-  to {  transform: rotate(360deg);
-}
+  from {
+    transform: rotate(0deg);
+  }
+  to {  
+    transform: rotate(360deg);
+  }
 }
 .dropdown {
   &-toggle {
