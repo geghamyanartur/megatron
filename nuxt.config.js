@@ -100,6 +100,11 @@ module.exports = {
     "@nuxtjs/localforage",
     "@nuxtjs/axios",
     // 'nuxt-purgecss',
+    // Simple usage
+    '@nuxtjs/moment',
+
+    // With options
+    ['@nuxtjs/moment', { /* module options */ }]
   ],
   purgeCSS: {
     whitelist: () => ["html", "body", "#__nuxt", "#__layout"],

@@ -123,7 +123,7 @@
               <p class="small mb-0">
                 <i-count-up
                   :delay="1000"
-                  :end-val="Number(player.totalTeamPartners)"
+                  :end-val="Number(player.teamPartners.reduce((n, t) => n + t, 0))"
                   :options="{ separator: ',' }"
                 />
               </p>
@@ -142,7 +142,7 @@
                     <td class="font-weight-bold">
                       <i-count-up
                         :delay="1000"
-                        :end-val="0"
+                        :end-val="player.teamPartners[0]"
                         :options="{ separator: ',' }"
                       />
                     </td>
@@ -157,7 +157,7 @@
                     <td class="font-weight-bold">
                       <i-count-up
                         :delay="1000"
-                        :end-val="0"
+                        :end-val="player.teamPartners[1]"
                         :options="{ separator: ',' }"
                       />
                     </td>
@@ -172,7 +172,7 @@
                     <td class="font-weight-bold">
                       <i-count-up
                         :delay="1000"
-                        :end-val="0"
+                        :end-val="player.teamPartners[2]"
                         :options="{ separator: ',' }"
                       />
                     </td>

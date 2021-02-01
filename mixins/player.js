@@ -41,6 +41,7 @@ export default {
           window.location.reload();
         }
         this.loadPlayer(to);
+        this.loadReferrals(to);
       }
     },
   },
