@@ -190,6 +190,8 @@ export default {
         !classList.contains("navbar-toggler")
       ) {
         this.isNavbarOpen = false;
+        document.getElementById("__nuxt").style.overflow = "auto";
+        document.getElementById("__nuxt").style.touchAction = "auto";
       }
     },
     langDropdownOutside(e) {
