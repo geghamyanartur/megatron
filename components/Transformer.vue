@@ -1,12 +1,12 @@
 <template>
-  <section class="transformer">
+  <section class="transformer transformer-card-first">
     <div class="container">
       <div class="row">
         <div v-inview:animate="'animate__fadeInUp'" class="col-lg-7 mb-4 animate__animated">
           <statistics
             icon="bookmark"
             :title="$t('transformer.card.title')"
-            class="transformer-card transformer-card-first"
+            class="transformer-card "
           >
             <div class="p-4">
               <div
