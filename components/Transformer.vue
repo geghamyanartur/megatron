@@ -89,7 +89,7 @@
             icon="ticket"
             :title="$t('partners.title_link')"
           >
-            <CopyLink />
+            <copy-link />
           </statistics>
 
           <statistics
@@ -232,12 +232,7 @@
 <script>
 import player from "@/mixins/player";
 
-import CopyLink from "@/components/CopyLink.vue";
-
 export default {
-  components: {
-    CopyLink,
-  },
   mixins: [player],
   computed: {
     refLink() {

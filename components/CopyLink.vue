@@ -34,6 +34,11 @@ import player from "@/mixins/player";
 export default {
   
   mixins: [player],
+  data() {
+    return {
+      tooltipText: "copy",
+    };
+  },
   computed: {
     refLink() {
       return `${window.location.origin}/?r=${this.address}`;
@@ -50,11 +55,6 @@ export default {
         alert("Oops, unable to copy");
       }
     },
-  },
-  data() {
-    return {
-      tooltipText: "copy",
-    };
   },
 };
 </script>

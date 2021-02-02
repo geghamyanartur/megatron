@@ -25,7 +25,7 @@
               icon="ticket"
               :title="$t('partners.title_link')"
             >
-            <CopyLink/>
+              <copy-link/>
             </statistics>
             <statistics icon="users" :title="$t('partners.title_partners')">
               <div class="table-responsive">
@@ -127,11 +127,8 @@
 <script>
 import { mapGetters } from "vuex";
 import player from "~/mixins/player";
-import CopyLink from "@/components/CopyLink.vue";
+
 export default {
-    components: {
-    CopyLink,
-  },
   mixins: [player],
 
   computed: {
@@ -139,6 +136,5 @@ export default {
       refs: "auth/refs",
     }),
   },
- 
 };
 </script>
