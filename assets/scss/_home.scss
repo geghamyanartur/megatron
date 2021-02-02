@@ -521,12 +521,12 @@
     &-first {
       position: relative;
       &:before {
-        @include media-breakpoint-up(xl) {
+        @include media-breakpoint-up(xxl) {
           content: "";
           position: absolute;
           top: calc(17% - 128px);
-          right: 76%;
-          width: 121px;
+          right: 72%;
+          width: 254px;
           height: 100px;
           background-image: radial-gradient(
               12px circle at 8px 15px,
