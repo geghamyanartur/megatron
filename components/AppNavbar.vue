@@ -1,8 +1,8 @@
 <template>
-  <header 
-  id="header" 
-  class="fixed-lg-static fixed-top"
-  :class="{'bg-dark': isNavbarOpen, 'right-0': isNavbarOpen}"
+  <header
+    id="header"
+    class="fixed-lg-static fixed-top"
+    :class="{ 'bg-dark': isNavbarOpen, 'right-0': isNavbarOpen }"
   >
     <div id="navbar" class="navbar navbar-expand-lg">
       <div class="container flex-nowrap">
@@ -77,21 +77,16 @@
             class="order-lg-2 order-1 animate__animated animate__fadeInRight"
           >
             <div class="dropdown">
-              <div v-for="locale of $i18n.locales"
-                :key="locale.code"
-              >
-
+              <div v-for="locale of $i18n.locales" :key="locale.code">
                 <button
+                  @click="isDropdownActive = !isDropdownActive"
                   id="dropdownMenuButton"
                   class="btn text-primary dropdown-toggle text-uppercase ml-lg-4 py-lg-0 py-3"
-                  :class="{'dropdown-toggle-open': isDropdownActive}"
+                  :class="{ 'dropdown-toggle-open': isDropdownActive }"
                   type="button"
-                  @click.stop="isDropdownActive = !isDropdownActive"
-                  v-if="locale.code == $i18n.locale" 
+                  v-if="locale.code == $i18n.locale"
                 >
-                  <span class="dropdown-toggle-text">
-                    {{ locale.name }}
-                  </span>
+                  {{ locale.name }}
                 </button>
               </div>
 
@@ -177,10 +172,10 @@ export default {
       }
       if (this.isNavbarOpen && e.target.classList.contains("navbar-toggler")) {
         document.getElementById("__nuxt").style.overflow = "hidden";
-        document.getElementById("__nuxt").style.touchAction = "none";
+        // document.getElementById("__nuxt").style.touchAction = "none";
       } else {
         document.getElementById("__nuxt").style.overflow = "auto";
-        document.getElementById("__nuxt").style.touchAction = "auto";
+        // document.getElementById("__nuxt").style.touchAction = "auto";
       }
     },
     externalClick(e) {
@@ -191,7 +186,7 @@ export default {
       ) {
         this.isNavbarOpen = false;
         document.getElementById("__nuxt").style.overflow = "auto";
-        document.getElementById("__nuxt").style.touchAction = "auto";
+        // document.getElementById("__nuxt").style.touchAction = "auto";
       }
     },
     langDropdownOutside(e) {
@@ -217,3 +212,18 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+.dropdown-toggle {
+  @include media-breakpoint-up(lg) {
+    width: 39px;
+    overflow: hidden;
+  }
+  &:after {
+    @include media-breakpoint-up(lg) {
+      position: absolute;
+      left: 60px;
+      top: 8px;
+    }
+  }
+}
+</style>
