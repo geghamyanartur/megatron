@@ -2,11 +2,14 @@
   <section class="transformer transformer-card-first">
     <div class="container">
       <div class="row">
-        <div v-inview:animate="'animate__fadeInUp'" class="col-lg-7 mb-4 animate__animated">
+        <div
+          v-inview:animate="'animate__fadeInUp'"
+          class="col-lg-7 mb-4 animate__animated"
+        >
           <statistics
             icon="bookmark"
             :title="$t('transformer.card.title')"
-            class="transformer-card "
+            class="transformer-card"
           >
             <div class="p-4">
               <div
@@ -76,39 +79,17 @@
           </statistics>
         </div>
 
-        <div v-inview:animate="'animate__fadeInUp'" class="col-lg-7 animate__animated">
+        <div
+          v-inview:animate="'animate__fadeInUp'"
+          class="col-lg-7 animate__animated"
+        >
           <statistics
             class="transformer-card"
             v-if="address"
             icon="ticket"
             :title="$t('partners.title_link')"
           >
-            <input
-              class="tron-link position-absolute"
-              style="opacity: 0"
-              type="text"
-              :value="refLink"
-            />
-            <div class="d-xl-flex text-center align-items-center p-4">
-              <p class="mb-xl-0 pr-xl-2 small">
-                <u ref="refId">
-                  {{ refLink }}
-                </u>
-              </p>
-              <div class="tooltip-container ml-auto mb-2 mb-xl-0">
-                <button
-                  class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
-                  @click="copyLink"
-                >
-                  <span class="btn-outline-danger-text px-4 py-1">
-                    {{ $t("partners.copy") }}
-                  </span>
-                </button>
-                <span class="tooltip tron-tooltip" v-html="tooltipText">
-                  {{ $t("partners.copy") }}
-                </span>
-              </div>
-            </div>
+            <CopyLink />
           </statistics>
 
           <statistics
@@ -123,7 +104,9 @@
               <p class="small mb-0">
                 <i-count-up
                   :delay="1000"
-                  :end-val="Number(player.teamPartners.reduce((n, t) => n + t, 0))"
+                  :end-val="
+                    Number(player.teamPartners.reduce((n, t) => n + t, 0))
+                  "
                   :options="{ separator: ',' }"
                 />
               </p>
@@ -191,7 +174,10 @@
           </statistics>
         </div>
 
-        <div v-inview:animate="'animate__fadeInUp'" class="col-12 animate__animated">
+        <div
+          v-inview:animate="'animate__fadeInUp'"
+          class="col-12 animate__animated"
+        >
           <div class="card mt-sm-5 mt-4">
             <div class="card-body">
               <div class="row">
@@ -246,29 +232,17 @@
 <script>
 import player from "@/mixins/player";
 
+import CopyLink from "@/components/CopyLink.vue";
+
 export default {
+  components: {
+    CopyLink,
+  },
   mixins: [player],
   computed: {
     refLink() {
       return `${window.location.origin}/?r=${this.address}`;
     },
-  },
-  methods: {
-    copyLink() {
-      let textToCopy = document.querySelector(".tron-link");
-      textToCopy.select();
-      try {
-        document.execCommand("copy");
-        this.tooltipText = "Copied";
-      } catch (err) {
-        alert("Oops, unable to copy");
-      }
-    },
-  },
-  data() {
-    return {
-      tooltipText: "copy",
-    };
   },
 };
 </script>

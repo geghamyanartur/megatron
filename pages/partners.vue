@@ -25,32 +25,7 @@
               icon="ticket"
               :title="$t('partners.title_link')"
             >
-              <input
-                class="tron-link position-absolute"
-                style="opacity: 0"
-                type="text"
-                :value="refLink"
-              />
-              <div class="d-xl-flex text-center align-items-center p-4">
-                <p class="mb-xl-0 pr-2 small">
-                  <u ref="refId">
-                    {{ refLink }}
-                  </u>
-                </p>
-                <div class="tooltip-container ml-auto">
-                  <button
-                    class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
-                    @click="copyLink"
-                  >
-                    <span class="btn-outline-danger-text px-4 py-1">
-                      {{ $t("partners.copy") }}
-                    </span>
-                  </button>
-                  <span class="tooltip tron-tooltip" v-html="tooltipText">
-                    {{ $t("partners.copy") }}
-                  </span>
-                </div>
-              </div>
+            <CopyLink/>
             </statistics>
             <statistics icon="users" :title="$t('partners.title_partners')">
               <div class="table-responsive">
@@ -152,30 +127,17 @@
 <script>
 import { mapGetters } from "vuex";
 import player from "~/mixins/player";
-
+import CopyLink from "@/components/CopyLink.vue";
 export default {
+    components: {
+    CopyLink,
+  },
   mixins: [player],
 
   computed: {
     ...mapGetters({
       refs: "auth/refs",
     }),
-    refLink() {
-      return `${location.origin}/?r=${this.address}`;
-    },
-  },
-  methods: {
-    copyLink() {
-      let textToCopy = document.querySelector(".tron-link");
-      textToCopy.select();
-
-      try {
-        document.execCommand("copy");
-        this.tooltipText = "Copied";
-      } catch (err) {
-        alert("Oops, unable to copy");
-      }
-    },
   },
   data() {
     return {

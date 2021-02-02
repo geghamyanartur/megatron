@@ -187,10 +187,11 @@
 <script>
 import player from "~/mixins/player";
 import stats from "~/mixins/stats";
-
 export default {
+ 
   mixins: [player, stats],
   data() {
+  
     return {
       isAllVisible: false,
       amount: 2000,
