@@ -139,40 +139,6 @@ export default {
       refs: "auth/refs",
     }),
   },
-  data() {
-    return {
-      isPartnersAre: false,
-      tooltipText: "copy",
-      planets: [
-        {
-          img: "mars",
-          investment: "20 MTR",
-          percent: "8.7",
-          firstDate: "28/10/2020",
-          withdrawal: "0 MTR",
-          lastDate: "02/12/2020",
-          planetClass: "",
-        },
-        {
-          img: "earth",
-          investment: "20 MTR",
-          percent: "7.7",
-          firstDate: "28/10/2020",
-          withdrawal: "0 MTR",
-          lastDate: "02/12/2020",
-          planetClass: "ovaled",
-        },
-        {
-          img: "pluton",
-          investment: "20 MTR",
-          percent: "7.7",
-          firstDate: "28/10/2020",
-          withdrawal: "0 MTR",
-          lastDate: "02/12/2020",
-          planetClass: "",
-        },
-      ],
-    };
-  },
+ 
 };
 </script>

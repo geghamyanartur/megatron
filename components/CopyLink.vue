@@ -6,13 +6,13 @@
       type="text"
       :value="refLink"
     />
-    <div class="d-xl-flex text-center align-items-center p-4">
+    <div class="d-md-flex flex-column text-center align-items-center p-4">
       <p class="mb-xl-0 pr-xl-2 small">
         <u ref="refId">
           {{ refLink }}
         </u>
       </p>
-      <div class="tooltip-container ml-auto mb-2 mb-xl-0">
+      <div class="tooltip-container mt-3 mb-2 mb-xl-0">
         <button
           class="btn btn-outline-danger p-0 text-uppercase smaller copy-btn font-weight-bold"
           @click="copyLink"
