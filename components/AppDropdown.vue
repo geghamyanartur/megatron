@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="dropdown-address-content"
-    v-click-outside="handle"
-  >
+  <div class="dropdown-address-content" v-click-outside="handle">
     <button
       class="text-gradient-warning-border mb-0 shadow-none btn p-0 border-0"
       @click="isAddresActive = !isAddresActive"
@@ -11,7 +8,7 @@
         {{ address.slice(0, 6) }}....{{ address.slice(-4, address.length) }}
       </small>
     </button>
-    <transition name="fade">  
+    <transition name="fade">
       <div
         v-if="isAddresActive"
         class="dropdown-menu shadow dropdown-address show overflow-hidden p-0 border-0"
@@ -60,13 +57,14 @@ export default {
   data() {
     return {
       isAddresActive: false,
-    };
+    }
   },
   computed: {
     ...mapGetters({
       address: "auth/address",
     }),
   },
+
   methods: {
     ...mapActions({
       login: "auth/login",
@@ -79,11 +77,15 @@ export default {
 </script>
 <style lang="scss" scoped>
 .fade-enter-active,
-.fade-leave-active{
+.fade-leave-active {
   transition: 0.4s;
+
+  @include media-breakpoint-up(lg) {
+    transition: inherit;
+  }
 }
 .fade-enter,
-.fade-leave-to{
+.fade-leave-to {
   max-height: 0;
 }
 </style>

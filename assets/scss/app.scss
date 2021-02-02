@@ -709,13 +709,6 @@ input {
         transform: rotate(225deg);
       }
     }
-    &-text {
-      @include media-breakpoint-up(lg) {
-        width: 21px;
-        overflow: hidden;
-        display: inline-grid;
-      }
-    }
   }
 
   &-menu {
@@ -852,14 +845,14 @@ input {
       left: 83%;
       @include media-breakpoint-up(lg) {
         left: auto;
-        right: -10px;
-        top: 20px;
+        right: -40px;
+        top: 13px;
       }
     }
 
     @include media-breakpoint-up(lg) {
-      right: -10px;
-      top: 45px;
+      right: -35px;
+      top: 40px;
     }
 
     &-item {
