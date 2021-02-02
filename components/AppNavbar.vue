@@ -2,7 +2,7 @@
   <header 
   id="header" 
   class="fixed-lg-static fixed-top"
-  :class="{'bg-dark': isNavbarOpen}"
+  :class="{'bg-dark': isNavbarOpen, 'right-0': isNavbarOpen}"
   >
     <div id="navbar" class="navbar navbar-expand-lg">
       <div class="container flex-nowrap">
