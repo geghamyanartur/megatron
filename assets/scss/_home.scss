@@ -524,10 +524,9 @@
         @include media-breakpoint-up(xl) {
           content: "";
           position: absolute;
-
-          top: calc(17% - 129px);
-          right: 84%;
-          width: 117px;
+          top: calc(17% - 128px);
+          right: 76%;
+          width: 121px;
           height: 100px;
           background-image: radial-gradient(
               12px circle at 8px 15px,
