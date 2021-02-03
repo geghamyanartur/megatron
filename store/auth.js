@@ -22,7 +22,7 @@ export const state = () => {
       referrer: '',
       needsMigration: false,
       deposits: [],
-      teamPartners: [],
+      teamPartners: new Array(30).fill(0, 0, 30),
     },
   };
 };
@@ -30,12 +30,12 @@ export const state = () => {
 export const actions = {
   login({ commit }) {
     window.addEventListener('message', (e) => {
-      // if (e.data?.message?.action === "tabReply") {
-      //   console.log("tabReply event", e.data.message);
-      //   if (e.data?.message?.data?.data?.address) {
-      //     commit('LOGIN', { address: e.data.message.data.data.address });
-      //   }
-      // }
+      if (e.data?.message?.action === "tabReply") {
+        console.log("tabReply event", e.data.message);
+        if (e.data?.message?.data?.data?.address) {
+          commit('LOGIN', { address: e.data.message.data.data.address });
+        }
+      }
       if (e.data?.message?.action === 'setAccount') {
         if (e.data.message.data.address) {
           commit('LOGIN', { address: e.data.message.data.address });
@@ -123,7 +123,7 @@ export const actions = {
           from: address,
         }));
       }
-      const teamPartners = (await this.$axios.get(`https://api.megatron.live/investors/${address}`)).data?.referralsPerLevel || [];
+      const teamPartners = (await this.$axios.get(`https://api.megatron.live/investors/${address}`)).data?.referralsPerLevel || new Array(30).fill(0, 0, 30);
       commit('SET_PLAYER', { mtrAllowance, totalIncome, mtrBalance, ...data, deposits, needsMigration, teamPartners });
     } catch (err) {
       console.error(err);
@@ -132,7 +132,6 @@ export const actions = {
   async loadReferrals({ commit }, address) {
     const refs = (await this.$axios.get(`https://api.megatron.live/investments?referrer=${address}`)).data?.items || [];
 
-    console.log(refs);
     commit('SET_REFS', refs);
   },
 };

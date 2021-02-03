@@ -22,7 +22,7 @@ export default {
       if (this.address) {
         this.loadPlayer(this.address);
       }
-    }, 3000);
+    }, 5000);
   },
   destroyed() {
     clearInterval(this.updateInterval);
@@ -35,11 +35,8 @@ export default {
     }),
   },
   watch: {
-    address(to, from) {
+    address(to) {
       if (to) {
-        if (from) {
-          window.location.reload();
-        }
         this.loadPlayer(to);
         this.loadReferrals(to);
       }

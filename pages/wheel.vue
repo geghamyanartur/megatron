@@ -17,7 +17,7 @@
                 v-for="(planet, index) in PLANETS"
                 :key="index"
                 :index="index"
-                @enter="bet(planet)"
+                @enter="bet(planet, index)"
               />
             </div>
           </div>
@@ -28,7 +28,7 @@
 </template>
 
 <script>
-import player from "@/mixins/player";
+import { mapGetters, mapActions } from "vuex";
 import { PLANETS } from "@/constants/planets.js";
 
 export default {
@@ -37,14 +37,29 @@ export default {
       PLANETS,
     };
   },
-  mixins: [player],
+  computed: {
+    ...mapGetters({
+      address: "auth/address",
+    }),
+  },
+  async mounted() {
+    await this.login();
+    if (this.address) {
+      await this.loadPlayer(this.address);
+    }
+  },
   methods: {
-    async bet({ entry }) {
+    ...mapActions({
+      login: "auth/login",
+      loadPlayer: "auth/loadPlayer",
+      loadReferrals: "auth/loadReferrals",
+    }),
+    async bet({ entry }, index) {
       if (!this.address) this.$nuxt.$emit("openPopup");
       try {
         this.$nuxt.$emit("openWaitingPopup");
         await this.$contracts
-          .drum()
+          .drum(index)
           .bet()
           .send({
             from: this.address,
@@ -54,6 +69,13 @@ export default {
       } catch (err) {
         this.$nuxt.$emit("openWaitingPopup");
         console.error(err);
+      }
+    },
+  },
+  watch: {
+    address(to) {
+      if (to) {
+        this.loadPlayer(to);
       }
     },
   },

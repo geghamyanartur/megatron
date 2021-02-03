@@ -1,80 +1,217 @@
 {
   "entrys": [
     {
-      "inputs": [{ "name": "_croupier", "type": "address" }],
+      "inputs": [
+        {
+          "name": "_croupier",
+          "type": "address"
+        }
+      ],
       "stateMutability": "Nonpayable",
       "type": "Constructor"
     },
     {
+      "name": "FullWheel",
+      "type": "Event"
+    },
+    {
       "inputs": [
-        { "name": "_player1", "type": "address" },
-        { "name": "_player2", "type": "address" },
-        { "name": "_player3", "type": "address" },
-        { "name": "_player4", "type": "address" },
-        { "name": "_player5", "type": "address" },
-        { "name": "_amount", "type": "uint256" },
-        { "name": "_winner", "type": "address" }
+        {
+          "name": "_player1",
+          "type": "address"
+        },
+        {
+          "name": "_player2",
+          "type": "address"
+        },
+        {
+          "name": "_player3",
+          "type": "address"
+        },
+        {
+          "name": "_player4",
+          "type": "address"
+        },
+        {
+          "name": "_player5",
+          "type": "address"
+        },
+        {
+          "name": "_winner",
+          "type": "address"
+        }
       ],
       "name": "Role",
       "type": "Event"
     },
-    { "name": "readyForRole", "type": "Event" },
     {
-      "outputs": [{ "type": "uint256" }],
-      "constant": true,
-      "inputs": [{ "type": "uint256" }],
-      "name": "amount",
-      "stateMutability": "View",
-      "type": "Function"
-    },
-    {
-      "payable": true,
       "name": "bet",
       "stateMutability": "Payable",
       "type": "Function"
     },
     {
-      "outputs": [{ "type": "uint256" }],
-      "constant": true,
-      "name": "count",
-      "stateMutability": "View",
-      "type": "Function"
-    },
-    {
-      "outputs": [{ "type": "address" }],
-      "constant": true,
+      "outputs": [
+        {
+          "type": "address"
+        }
+      ],
       "name": "croupier",
       "stateMutability": "View",
       "type": "Function"
     },
     {
-      "outputs": [{ "type": "address" }],
-      "constant": true,
-      "inputs": [{ "type": "uint256" }, { "type": "uint256" }],
+      "outputs": [
+        {
+          "type": "address"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "uint256"
+        },
+        {
+          "type": "uint256"
+        }
+      ],
       "name": "games",
       "stateMutability": "View",
       "type": "Function"
     },
     {
       "outputs": [
-        { "name": "player1", "type": "address" },
-        { "name": "player2", "type": "address" },
-        { "name": "player3", "type": "address" },
-        { "name": "player4", "type": "address" },
-        { "name": "player5", "type": "address" }
+        {
+          "name": "player1",
+          "type": "address"
+        },
+        {
+          "name": "player2",
+          "type": "address"
+        },
+        {
+          "name": "player3",
+          "type": "address"
+        },
+        {
+          "name": "player4",
+          "type": "address"
+        },
+        {
+          "name": "player5",
+          "type": "address"
+        },
+        {
+          "name": "winner",
+          "type": "address"
+        }
       ],
-      "constant": true,
-      "inputs": [{ "name": "_count", "type": "uint256" }],
-      "name": "getPlayersByGame",
+      "name": "getCurrentGame",
       "stateMutability": "View",
       "type": "Function"
     },
     {
-      "inputs": [{ "name": "_winId", "type": "uint256" }],
+      "outputs": [
+        {
+          "name": "player1",
+          "type": "address"
+        },
+        {
+          "name": "player2",
+          "type": "address"
+        },
+        {
+          "name": "player3",
+          "type": "address"
+        },
+        {
+          "name": "player4",
+          "type": "address"
+        },
+        {
+          "name": "player5",
+          "type": "address"
+        },
+        {
+          "name": "winner",
+          "type": "address"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "_id",
+          "type": "uint256"
+        }
+      ],
+      "name": "getGameById",
+      "stateMutability": "View",
+      "type": "Function"
+    },
+    {
+      "outputs": [
+        {
+          "type": "uint256"
+        }
+      ],
+      "name": "lastGameId",
+      "stateMutability": "View",
+      "type": "Function"
+    },
+    {
+      "outputs": [
+        {
+          "type": "address"
+        }
+      ],
+      "name": "owner",
+      "stateMutability": "View",
+      "type": "Function"
+    },
+    {
+      "inputs": [
+        {
+          "name": "_number",
+          "type": "uint256"
+        }
+      ],
       "name": "role",
       "stateMutability": "Nonpayable",
       "type": "Function"
     },
-    { "name": "withdraw", "stateMutability": "Nonpayable", "type": "Function" }
+    {
+      "inputs": [
+        {
+          "name": "_croupier",
+          "type": "address"
+        }
+      ],
+      "name": "setCroupier",
+      "stateMutability": "Nonpayable",
+      "type": "Function"
+    },
+    {
+      "inputs": [
+        {
+          "name": "_owner",
+          "type": "address"
+        }
+      ],
+      "name": "setOwner",
+      "stateMutability": "Nonpayable",
+      "type": "Function"
+    },
+    {
+      "outputs": [
+        {
+          "type": "address"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "uint256"
+        }
+      ],
+      "name": "winners",
+      "stateMutability": "View",
+      "type": "Function"
+    }
   ]
 }

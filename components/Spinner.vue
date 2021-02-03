@@ -6,7 +6,7 @@
           <div
             class="col-lg-4 col-md-7 col-sm-9 col-10 text-center mx-auto px-lg-4"
           >
-            <div class="square-block" :class="{ active: index == 0 }">
+            <div class="square-block" :class="wheelClass">
               <div class="square-box"></div>
 
               <div class="square-box">
@@ -66,7 +66,7 @@
                       </linearGradient>
                     </defs>
                   </svg>
-                  <p class="mb-0">Entery</p>
+                  <p class="mb-0">Entry</p>
                   <p class="planet-block-border-text">
                     <i-count-up
                       class="font-weight-bold"
@@ -202,13 +202,37 @@
 
               <div class="input-group mb-3">
                 <div class="input-group-button order-lg-2 order-3">
+                  <div v-if="!this.winner && this.players.length === 5">
+                    Please wait, rolling...
+                  </div>
                   <button
                     class="btn btn-sm font-weight-bold shadow-none border-0"
                     :class="planet.btnClass"
                     type="submit"
+                    v-else-if="!userNumber || userNumber"
+                    :disabled="this.players.length === 5"
                   >
                     <span class="px-3">Enter</span>
                   </button>
+                  <div v-else>
+                    <img
+                      :src="$identicon(players[userNumber - 1])"
+                      class="rounded-circle mr-2"
+                      style="width: 32px"
+                    />
+                    <span v-if="this.userNumber && !this.winner" class="mt-1">
+                      You're in, waiting for other players
+                    </span>
+                    <span
+                      v-else-if="this.userNumber === this.winner"
+                      class="text-success mt-1"
+                    >
+                      You Won {{ planet.entry * 4 }} TRX
+                    </span>
+                    <span v-else class="text-danger mt-1">
+                      Sorry, you lost!
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -223,6 +247,14 @@
 import { mapGetters } from "vuex";
 import { PLANETS } from "@/constants/planets.js";
 
+function sleep(time = 100) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve();
+    }, time);
+  });
+}
+
 export default {
   props: {
     index: {
@@ -232,6 +264,7 @@ export default {
   },
   data() {
     return {
+      winner: 0,
       planets: PLANETS,
       gameId: null,
       players: [],
@@ -244,39 +277,59 @@ export default {
     planet() {
       return PLANETS[this.index];
     },
+    wheelClass() {
+      if (this.winner) {
+        return `win-${this.winner}`;
+      }
+      return this.players.length === 5 ? "active" : null;
+    },
+    userNumber() {
+      return this.players.indexOf(this.address) + 1;
+    },
   },
   async mounted() {
-    this.loadGame();
-    this.gameId = await this.$contracts
-      .drum()
-      .count()
-      .call({
-        from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
-      })
-      .then((r) => Number(r));
-    setInterval(() => {
-      this.loadGame();
-    }, 5000);
+    await sleep(1000 * this.index);
+    await this.loadGameId();
+    await this.loadGame();
   },
   methods: {
+    async loadGameId() {
+      this.gameId = await this.$contracts
+        .drum(this.index)
+        .lastGameId()
+        .call({
+          from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
+        })
+        .then((r) => Number(r));
+    },
     async loadGame() {
       try {
-        this.players = await this.$contracts
-          .drum()
-          .getPlayersByGame(this.gameId)
+        const game = await this.$contracts
+          .drum(this.index)
+          .getGameById(this.gameId)
           .call({
             from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
-          })
-          .then((r) =>
-            [r.player1, r.player2, r.player3, r.player4, r.player5].filter(
-              (address) =>
-                this.$tronWeb().address.fromHex(address) !==
-                "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb"
-            )
-          );
-        if (this.players.length === 5) {
+          });
+        this.players = [
+          game.player1,
+          game.player2,
+          game.player3,
+          game.player4,
+          game.player5,
+        ].map(this.$tronWeb().address.fromHex)
+         .filter((address) => address !== "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb");
+        this.winner =
+          this.players.indexOf(this.$tronWeb().address.fromHex(game.winner)) +
+          1;
+        if (this.winner) {
+          setTimeout(async () => {
+            this.winner = 0;
+            await this.loadGameId();
+            await this.loadGame();
+          }, 10000);
+        } else {
           setTimeout(() => {
-            this.gameId++;
+            this.loadGame();
           }, 5000);
         }
       } catch (err) {
@@ -388,14 +441,5 @@ export default {
 
 .planet-block-border:after {
   content: none;
-}
-
-.win {
-  &-1 {
-    .user {
-      &-number {
-      }
-    }
-  }
 }
 </style>

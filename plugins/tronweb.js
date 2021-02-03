@@ -5,13 +5,6 @@ import MegatronOld from "~/build/contracts/MegatronOld.json";
 import TokenPool from "~/build/contracts/TokenPool.json";
 import Drum from "~/build/contracts/Drum.json";
 
-// function sleep(time = 100) {
-//   return new Promise((resolve) => {
-//     setTimeout(() => {
-//       resolve();
-//     }, time);
-//   });
-// }
 
 export default (ctx, inject) => {
   const contracts = {};
@@ -50,10 +43,16 @@ export default (ctx, inject) => {
     );
   };
 
-  contracts.drum = () => {
+  contracts.drum = (id) => {
     return tronWeb().contract(
       Drum.entrys,
-      "TGtfPgG1WpAHMrAUwMYfEKLZzPTa32XZJo"
+      [
+        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
+        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
+        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
+        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
+        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
+      ][id]
     );
   };
 

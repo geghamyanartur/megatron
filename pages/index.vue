@@ -188,10 +188,10 @@
 import player from "~/mixins/player";
 import stats from "~/mixins/stats";
 export default {
- 
+
   mixins: [player, stats],
   data() {
-  
+
     return {
       isAllVisible: false,
       amount: 2000,
@@ -219,7 +219,7 @@ export default {
         feeLimit: 4e8,
       });
     },
-    
+
     async invest(planId, amount) {
       this.$nuxt.$emit("openWaitingPopup");
       let referrer = await this.$localForage.getItem("r");
@@ -260,10 +260,11 @@ export default {
     scrollToHashElement(hash) {
       hash = hash.slice(1)
       let element = document.getElementById(hash);
-
-      setTimeout(function () {
-        element.scrollIntoView(true);
-      }, 1000);
+      if (element) {
+        setTimeout(function () {
+          element.scrollIntoView(true);
+        }, 1000);
+      }
     },
   },
 };
