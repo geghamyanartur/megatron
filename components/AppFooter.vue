@@ -2,7 +2,7 @@
   <footer class="footer">
     <div class="container">
       <div class="row justify-content-between align-items-center">
-        <div class="col-lg-4 text-lg-left text-center">
+        <div class="col-lg-3 text-lg-left text-center">
           <nuxt-link class="navbar-brand mr-0" to="/">
             <img class="w-100" src="~/assets/images/icon/logo-text.svg" />
             <!-- <p class="navbar-brand-text">
@@ -11,8 +11,20 @@
             </p> -->
           </nuxt-link>
         </div>
-        <div class="col-lg-4 text-center"></div>
-        <div class="col-lg-4">
+        <div class="col-lg-6 text-center">
+          <ul class="navbar-nav flex-lg-row flex-column justify-content-center">
+            <li class="nav-item mr-2">
+              <a class="nav-link p-3" href="#"> Smart Contract </a>
+            </li>
+            <li class="nav-item mr-2">
+              <a class="nav-link p-3" href="#"> Whitepaper </a>
+            </li>
+            <li class="nav-item mr-2">
+              <a class="nav-link p-3" href="#"> Statistics </a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
           <ul
             class="navbar-nav flex-row justify-content-lg-end justify-content-center"
           >
