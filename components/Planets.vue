@@ -182,3 +182,9 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+  .card {
+      margin-top: 25%;
+  }
+</style>
