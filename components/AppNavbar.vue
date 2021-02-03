@@ -2,9 +2,13 @@
   <header
     id="header"
     class="fixed-lg-static fixed-top"
-    :class="{ 'bg-dark': isNavbarOpen, 'right-0': isNavbarOpen }"
+    :class="{' bg-dark': isNavbarOpen }"
   >
-    <div id="navbar" class="navbar navbar-expand-lg">
+    <div 
+      id="navbar" 
+      class="navbar navbar-expand-lg navbar navbar-expand-lg"
+      :class="{ 'bg-dark': isAddressActive }"
+    >
       <div class="container flex-nowrap">
         <div class="w-100 w-lg-auto">
           <nuxt-link
@@ -111,7 +115,7 @@
           </div>
         </div>
         <div class="w-100 text-center d-lg-none d-block">
-          <app-dropdown v-if="address" />
+          <app-dropdown :isMobile="true" v-if="address" />
         </div>
 
         <div class="w-100 text-right d-lg-none d-block">
@@ -144,6 +148,7 @@ export default {
       isDropdownActive: false,
       isNavbarOpen: false,
       isModalOpen: false,
+      isAddressActive: false,
     };
   },
   computed: {

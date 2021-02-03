@@ -103,10 +103,6 @@ body {
   background: #060718;
   color: #9ba9ba;
   border: 0;
-  
-  &:last-child {
-    margin-bottom: 150px;
-  }
 
   &-body {
     padding-left: 32px;
@@ -1074,10 +1070,6 @@ input {
 }
 
 .fixed {
-  &-top {
-    right: 7px;
-  }
-
   &-lg-static {
     @include media-breakpoint-up(lg) {
       position: static;
@@ -1089,9 +1081,4 @@ input {
   @include media-breakpoint-up(lg) {
     width: auto !important;
   }
-}
-
-.right-0 {
-  transition: 0.2s;
-  right: 0;
 }

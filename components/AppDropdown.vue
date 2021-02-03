@@ -2,15 +2,14 @@
   <div class="dropdown-address-content" v-click-outside="handle">
     <button
       class="text-gradient-warning-border mb-0 shadow-none btn p-0 border-0"
-      @click="isAddresActive = !isAddresActive"
-    >
+      @click="toggleDropdown">
       <small>
         {{ address.slice(0, 6) }}....{{ address.slice(-4, address.length) }}
       </small>
     </button>
     <transition name="fade">
       <div
-        v-if="isAddresActive"
+        v-if="isDropdownActive"
         class="dropdown-menu shadow dropdown-address show overflow-hidden p-0 border-0"
       >
         <div class="dropdown-address-item mr-lg-0 mr-auto ml-auto mb-3">
@@ -52,11 +51,12 @@
 </template>
 <script>
 import { mapGetters, mapActions } from "vuex";
-
 export default {
+  props:['isMobile'],
+  
   data() {
     return {
-      isAddresActive: false,
+      isDropdownActive: false,
     }
   },
   computed: {
@@ -70,8 +70,14 @@ export default {
       login: "auth/login",
     }),
     handle() {
-      this.isAddresActive = false;
+      this.isAddresAvtive = false;
     },
+    toggleDropdown() {
+      if (this.$props.isMobile) {
+        this.$parent.isAddressActive = !this.$parent.isAddressActive ;
+      }
+      this.isDropdownActive = !this.isDropdownActive ;
+    }
   },
 };
 </script>
