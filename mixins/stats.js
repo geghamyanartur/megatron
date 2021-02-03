@@ -30,7 +30,7 @@ export default {
         this.loadStats(this.address);
         this.loadLeaderboard(this.address);
       }
-    }, 5000);
+    }, 9000);
   },
 
   destroyed() {

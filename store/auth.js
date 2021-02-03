@@ -30,12 +30,12 @@ export const state = () => {
 export const actions = {
   login({ commit }) {
     window.addEventListener('message', (e) => {
-      // if (e.data?.message?.action === "tabReply") {
-      //   console.log("tabReply event", e.data.message);
-      //   if (e.data?.message?.data?.data?.address) {
-      //     commit('LOGIN', { address: e.data.message.data.data.address });
-      //   }
-      // }
+      if (e.data?.message?.action === "tabReply") {
+        console.log("tabReply event", e.data.message);
+        if (e.data?.message?.data?.data?.address) {
+          commit('LOGIN', { address: e.data.message.data.data.address });
+        }
+      }
       if (e.data?.message?.action === 'setAccount') {
         if (e.data.message.data.address) {
           commit('LOGIN', { address: e.data.message.data.address });

@@ -64,19 +64,19 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f13d; 
+  background: #f1f1f13d;
   border-radius: 5px;
 }
- 
+
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #ffffff3d; 
+  background: #ffffff3d;
   border-radius: 5px;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffffff7c; 
+  background: #ffffff7c;
 }
 
 .small {
@@ -430,7 +430,7 @@ input {
 
   &-warning {
     box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
-    
+
     path {
       fill: $warning;
     }
@@ -460,7 +460,7 @@ input {
 
   &-slate {
     box-shadow: 0px 5px 42px rgba(182, 179, 246, 0.26);
-  
+
     path {
       fill: $slate;
     }
@@ -490,7 +490,7 @@ input {
 
   &-danger {
     box-shadow: 0px 5px 42px rgba(255, 203, 200, 0.26);
-    
+
     path {
       fill: $danger;
     }
@@ -520,7 +520,7 @@ input {
 
   &-info {
     box-shadow: 0px 5px 42px rgba(252, 220, 207, 0.26);
-   
+
     path {
       fill: $info-block-color;
     }
@@ -554,6 +554,9 @@ input {
   &-info {
     .square {
       &-block {
+        & .square-box:not(:first-child) {
+          animation: rotate 15s infinite linear;
+        }
         &.active {
           & .square-box:not(:first-child) {
             animation: rotate .5s infinite linear;
@@ -630,7 +633,7 @@ input {
           flex-direction: column;
           justify-content: center;
           padding-right: 7px;
-      
+
           &:first-child {
             top: 0%;
             left: 4%;
@@ -689,7 +692,7 @@ input {
   from {
     transform: rotate(0deg);
   }
-  to {  
+  to {
     transform: rotate(360deg);
   }
 }
@@ -715,7 +718,7 @@ input {
     right: 0;
     text-align: left;
   }
-  
+
   &-item {
     color: $primary;
     font-size: 14px;
@@ -777,7 +780,7 @@ input {
 
     &-content {
       position: static;
-      
+
       @include media-breakpoint-up(lg) {
         position: relative;
       }
@@ -797,7 +800,7 @@ input {
           margin-bottom: 21px;
         }
       }
-      
+
       &:first-child {
         @include media-breakpoint-up(lg) {
           padding-top: 21px;
