@@ -6,7 +6,7 @@
           <div
             class="col-lg-4 col-md-7 col-sm-9 col-10 text-center mx-auto px-lg-4"
           >
-            <div class="square-block" :class="{ active: index == 0 }">
+            <div class="square-block" :class="{ active: players.length === 5 }">
               <div class="square-box"></div>
 
               <div class="square-box">
@@ -246,19 +246,22 @@ export default {
     },
   },
   async mounted() {
-    this.loadGame();
-    this.gameId = await this.$contracts
-      .drum()
-      .count()
-      .call({
-        from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
-      })
-      .then((r) => Number(r));
+    await this.loadGameId();
+    await this.loadGame();
     setInterval(() => {
       this.loadGame();
     }, 5000);
   },
   methods: {
+    async loadGameId() {
+      this.gameId = await this.$contracts
+        .drum()
+        .count()
+        .call({
+          from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
+        })
+        .then((r) => Number(r));
+    },
     async loadGame() {
       try {
         this.players = await this.$contracts
@@ -276,7 +279,7 @@ export default {
           );
         if (this.players.length === 5) {
           setTimeout(() => {
-            this.gameId++;
+            this.loadGameId();
           }, 5000);
         }
       } catch (err) {

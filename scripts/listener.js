@@ -47,7 +47,6 @@ async function listenForNetwork(netId) {
   const gasLimit = 3000000;
 
   const contract = new web3.eth.Contract(Contract.abi, network.address);
-  console.log(contract.options.address);
 
 
   // await checkOldGames(contract, web3);
