@@ -103,6 +103,10 @@ body {
   background: #060718;
   color: #9ba9ba;
   border: 0;
+  
+  &:last-child {
+    margin-bottom: 150px;
+  }
 
   &-body {
     padding-left: 32px;
