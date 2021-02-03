@@ -186,5 +186,6 @@ export default {
 <style lang="scss" scoped>
   .card {
       margin-top: 25%;
+      margin-bottom: 0;
   }
 </style>
