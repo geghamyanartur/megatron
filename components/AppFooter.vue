@@ -14,13 +14,13 @@
         <div class="col-lg-6 text-center">
           <ul class="navbar-nav flex-lg-row flex-column justify-content-center">
             <li class="nav-item mr-2">
-              <a class="nav-link p-3" href="#"> Smart Contract </a>
-            </li>
-            <li class="nav-item mr-2">
-              <a class="nav-link p-3" href="#"> Whitepaper </a>
-            </li>
-            <li class="nav-item mr-2">
-              <a class="nav-link p-3" href="#"> Statistics </a>
+              <a
+                class="nav-link p-3"
+                href="https://tronscan.io/#/contract/TEan1cq98bq8c1rPTsdysssw57gv7V8cfL/code"
+                target="_blank"
+              >
+                Smart Contract
+              </a>
             </li>
           </ul>
         </div>
