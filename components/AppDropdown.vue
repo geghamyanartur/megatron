@@ -70,7 +70,7 @@ export default {
       login: "auth/login",
     }),
     handle() {
-      this.isAddresAvtive = false;
+      this.isDropdownActive = false;
     },
     toggleDropdown() {
       if (this.$props.isMobile) {
