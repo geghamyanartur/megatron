@@ -12,19 +12,11 @@
             {{ $t("header.title") }}
           </p>
           <button
-            v-if="address"
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
             v-scroll-to="{
               el: '#investPacks',
               container: '#__nuxt',
             }"
-          >
-            {{ $t("header.button") }}
-          </button>
-          <button
-            v-else
-            disabled
-            class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book btn-disabled"
           >
             {{ $t("header.button") }}
           </button>

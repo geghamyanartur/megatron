@@ -258,19 +258,11 @@
                     <small>YOU have no investments yet</small>
                   </h5>
                   <nuxt-link
-                    v-if="address"
                     :to="{ path: '/', hash: 'investPacks' }"
                     class="btn btn-sm btn-danger-second px-5 py-2 rounded text-uppercase"
                   >
                     Invest
                   </nuxt-link>
-                  <button
-                    v-else
-                    disabled
-                    class="btn btn-sm btn-danger-second px-5 py-2 rounded text-uppercase btn-disabled"
-                  >
-                    Invest
-                  </button>
                 </div>
               </div>
             </statistics>

@@ -1091,14 +1091,3 @@ input {
     width: auto !important;
   }
 }
-
-.btn-disabled {
-  color: #817f93;
-  background: #2c243c;
-  box-shadow: none;
-
-  &:hover {
-    background: #2c243c;
-    color: #817f93;
-  }
-}

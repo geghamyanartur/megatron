@@ -96,7 +96,7 @@
                       class="btn btn-sm font-weight-bold shadow-none border-0"
                       :class="planet.btnClass"
                       type="submit"
-                      disable
+                      disabled
                     >
                       {{ $t("planets.invest_button") }}
                     </button>
@@ -106,6 +106,7 @@
                       :class="planet.btnClass"
                       type="button"
                       @click="approve"
+                      disabled
                     >
                       {{ $t("planets.unlock_button") }} MTR
                     </button>
@@ -185,8 +186,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .card {
-      margin-top: 25%;
-      margin-bottom: 0;
-  }
+.card {
+  margin-top: 25%;
+  margin-bottom: 0;
+}
 </style>
