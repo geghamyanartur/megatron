@@ -96,6 +96,7 @@
                       class="btn btn-sm font-weight-bold shadow-none border-0"
                       :class="planet.btnClass"
                       type="submit"
+                      disable
                     >
                       {{ $t("planets.invest_button") }}
                     </button>
