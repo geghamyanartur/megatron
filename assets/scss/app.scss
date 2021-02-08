@@ -124,7 +124,6 @@ body {
   &,
   &-header {
     &.border {
-
       &,
       &-bottom,
       &-right,
@@ -230,9 +229,11 @@ input {
   }
 
   &-danger {
-    background: linear-gradient(136.67deg,
-        rgba(251, 37, 70, 0.8) 8.34%,
-        #601a31 95.26%);
+    background: linear-gradient(
+      136.67deg,
+      rgba(251, 37, 70, 0.8) 8.34%,
+      #601a31 95.26%
+    );
     box-shadow: 0px 0px 15px #b61d39;
 
     &-second {
@@ -242,35 +243,43 @@ input {
 
       &:hover {
         color: white;
-        background: linear-gradient(136.67deg,
-            #ed7710cc 8.34%,
-            #da3238cc 95.26%);
+        background: linear-gradient(
+          136.67deg,
+          #ed7710cc 8.34%,
+          #da3238cc 95.26%
+        );
       }
     }
 
     &:hover {
-      background: linear-gradient(136.67deg,
-          #601a31 8.34%,
-          rgba(251, 37, 70, 0.8) 95.26%);
+      background: linear-gradient(
+        136.67deg,
+        #601a31 8.34%,
+        rgba(251, 37, 70, 0.8) 95.26%
+      );
     }
   }
 
   &-primary {
     border: 0;
     color: #060718;
-    background: linear-gradient(185.92deg,
-        #e6faff 15.02%,
-        #d2e3fe 44.22%,
-        #aab1fd 98.3%);
+    background: linear-gradient(
+      185.92deg,
+      #e6faff 15.02%,
+      #d2e3fe 44.22%,
+      #aab1fd 98.3%
+    );
 
     &:hover {
       color: #060718;
       background-position: 50% 0%;
       transition: background-position 0.1s;
-      background: linear-gradient(185.92deg,
-          #aab1fd 15.02%,
-          #d2e3fe 44.22%,
-          #e6faff 98.3%);
+      background: linear-gradient(
+        185.92deg,
+        #aab1fd 15.02%,
+        #d2e3fe 44.22%,
+        #e6faff 98.3%
+      );
     }
   }
 
@@ -283,32 +292,40 @@ input {
   }
 
   &-info {
-    background: linear-gradient(180deg,
-        #1b417b 8.97%,
-        #2e3e8c 60.29%,
-        #111716 110.55%);
+    background: linear-gradient(
+      180deg,
+      #1b417b 8.97%,
+      #2e3e8c 60.29%,
+      #111716 110.55%
+    );
 
     &:hover {
-      background: linear-gradient(180deg,
-          #111716 8.97%,
-          #2e3e8c 60.29%,
-          #1b417b 110.55%);
+      background: linear-gradient(
+        180deg,
+        #111716 8.97%,
+        #2e3e8c 60.29%,
+        #1b417b 110.55%
+      );
     }
   }
 
   &-slate {
     color: #060718;
-    background: linear-gradient(180deg,
-        #5e4499 0%,
-        #9b99ff 48.44%,
-        rgba(63, 70, 104, 0.96) 100%);
+    background: linear-gradient(
+      180deg,
+      #5e4499 0%,
+      #9b99ff 48.44%,
+      rgba(63, 70, 104, 0.96) 100%
+    );
 
     &:hover {
       color: #060718;
-      background: linear-gradient(180deg,
-          rgba(63, 70, 104, 0.96) 0%,
-          #9b99ff 48.44%,
-          #5e4499 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(63, 70, 104, 0.96) 0%,
+        #9b99ff 48.44%,
+        #5e4499 100%
+      );
     }
   }
 }
@@ -376,7 +393,6 @@ input {
 
   &,
   &-secondary {
-
     &,
     &::placeholder {
       font-family: "Montserrat";
@@ -559,7 +575,7 @@ input {
         }
         &.active {
           & .square-box:not(:first-child) {
-            animation: rotate .5s infinite linear;
+            animation: rotate 0.5s infinite linear;
           }
         }
       }
@@ -599,7 +615,7 @@ input {
           }
         }
         &:nth-child(3) {
-          background-color: #1E1B2E;
+          background-color: #1e1b2e;
           top: 10%;
           bottom: 10%;
           left: 10%;
@@ -608,9 +624,9 @@ input {
           height: auto;
           overflow: hidden;
 
-          &::after  {
+          &::after {
             position: absolute;
-            content: '';
+            content: "";
             width: 15%;
             height: 15%;
             left: 0;
@@ -668,7 +684,7 @@ input {
               font-size: 6px;
               transform: rotate(45deg) translate(65%, 235%);
               & + .user-avatar-content {
-                transform: rotate(45deg) translate(-11%, -70%)
+                transform: rotate(45deg) translate(-11%, -70%);
               }
             }
 
@@ -708,7 +724,7 @@ input {
       margin-left: 10px;
     }
     &-open {
-      &:after{
+      &:after {
         transform: rotate(225deg);
       }
     }
@@ -882,27 +898,22 @@ input {
     &-content {
       max-height: 130px;
       overflow-y: auto;
-      &::-webkit-scrollbar-track
-      {
+      &::-webkit-scrollbar-track {
         border-radius: 10px;
         background-color: $dark;
       }
 
-      &::-webkit-scrollbar
-      {
+      &::-webkit-scrollbar {
         width: 2px;
         background-color: $dark;
       }
 
-      &::-webkit-scrollbar-thumb
-      {
+      &::-webkit-scrollbar-thumb {
         border-radius: 10px;
         background-color: $primary;
-
       }
     }
   }
-
 }
 
 .accordion {
@@ -943,7 +954,6 @@ input {
   }
 
   & .btn-link {
-
     &:focus,
     &:hover {
       text-decoration: none;
@@ -969,7 +979,6 @@ input {
   }
 
   tr {
-
     th,
     &:not(:last-child) td {
       border-bottom: 1px solid $table-border-color;
@@ -1080,5 +1089,16 @@ input {
 .w-lg-auto {
   @include media-breakpoint-up(lg) {
     width: auto !important;
+  }
+}
+
+.btn-disabled {
+  color: #817f93;
+  background: #2c243c;
+  box-shadow: none;
+
+  &:hover {
+    background: #2c243c;
+    color: #817f93;
   }
 }

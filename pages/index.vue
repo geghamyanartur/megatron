@@ -12,6 +12,7 @@
             {{ $t("header.title") }}
           </p>
           <button
+            v-if="address"
             class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book"
             v-scroll-to="{
               el: '#investPacks',
@@ -20,10 +21,17 @@
           >
             {{ $t("header.button") }}
           </button>
+          <button
+            v-else
+            disabled
+            class="btn btn-danger-second btn-lg rounded text-uppercase font-helvetica-book btn-disabled"
+          >
+            {{ $t("header.button") }}
+          </button>
         </div>
         <div class="top-block">
           <div class="top-block-content">
-            <div class="mt-5 order-1  animate__animated animate__zoomIn">
+            <div class="mt-5 order-1 animate__animated animate__zoomIn">
               <p class="top-block-border-title">
                 {{ $t("header.title_invested") }}
               </p>
@@ -39,9 +47,7 @@
                 <!-- {{stats.totalInvestment.toLocaleString()}}-->
               </div>
             </div>
-            <div
-              class="mt-lg-0 order-2 mt-5 animate__animated animate__zoomIn"
-            >
+            <div class="mt-lg-0 order-2 mt-5 animate__animated animate__zoomIn">
               <p class="top-block-border-title">
                 {{ $t("header.title_users") }}
               </p>
@@ -130,7 +136,10 @@
     <section class="hero-block">
       <div class="container">
         <div class="row">
-          <div v-inview:animate="'animate__fadeInUp'" class="col-md-10 col-md-8 col-xl-7 m-auto animate__animated">
+          <div
+            v-inview:animate="'animate__fadeInUp'"
+            class="col-md-10 col-md-8 col-xl-7 m-auto animate__animated"
+          >
             <div class="circled-tron">
               <div class="card px-md-3">
                 <div class="card-body text-center px-md-5">
@@ -188,10 +197,8 @@
 import player from "~/mixins/player";
 import stats from "~/mixins/stats";
 export default {
-
   mixins: [player, stats],
   data() {
-
     return {
       isAllVisible: false,
       amount: 2000,
@@ -258,7 +265,7 @@ export default {
     },
 
     scrollToHashElement(hash) {
-      hash = hash.slice(1)
+      hash = hash.slice(1);
       let element = document.getElementById(hash);
       if (element) {
         setTimeout(function () {
