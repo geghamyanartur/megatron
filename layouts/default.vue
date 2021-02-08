@@ -35,6 +35,8 @@
     <unlock-wallet v-model="isPopupOpen" :open="openPopup" />
 
     <waiting-popup v-model="isWaiting" :open="openWaitingPopup" />
+    
+    <history-popup v-model="isOpenHistoryPopup" :open="openHistoryPopup" />
   </div>
 </template>
 
@@ -50,6 +52,7 @@ export default {
       isPopupOpen: false,
       isWaiting: false,
       upgrading: false,
+      isOpenHistoryPopup: false,
     };
   },
   mixins: [player],
@@ -98,6 +101,9 @@ export default {
     this.$nuxt.$on("openWaitingPopup", () => {
       this.isWaiting = !this.isWaiting;
     });
+    this.$nuxt.$on('openHistoryPopup', () => {
+      this.isOpenHistoryPopup = true
+    })
   },
   beforeDestroy() {
     if (this.interval) {
@@ -105,6 +111,7 @@ export default {
     }
     this.$nuxt.$off("openPopup");
     this.$nuxt.$off("openWaitingPopup");
+    this.$nuxt.$off('openHistoryPopup')
   },
 
   methods: {
@@ -113,6 +120,9 @@ export default {
     },
     openWaitingPopup() {
       this.isWaiting = true;
+    },
+    openHistoryPopup() {
+      this.isOpenHistoryPopup = true;
     },
     async upgrade() {
       this.upgrading = true;

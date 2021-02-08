@@ -204,6 +204,7 @@
                 <div class="input-group-button order-lg-2 order-3">
                   <div v-if="!this.winner && this.players.length === 5">
                     Please wait, rolling...
+                  <button class="btn-game"  @click="$nuxt.$emit('openHistoryPopup')">GAME HISTORY</button>
                   </div>
                   <button
                     class="btn btn-sm font-weight-bold shadow-none border-0"
@@ -344,6 +345,7 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+
 .shadow-danger {
   .planet-block-border-text {
     color: $danger;
@@ -441,5 +443,22 @@ export default {
 
 .planet-block-border:after {
   content: none;
+}
+.btn-game {
+    width: auto;
+    @include media-breakpoint-up(sm) {
+      margin: auto;
+    }
+    @include media-breakpoint-up(lg) {
+      width: auto;
+    }
+    border: none;
+    font-size: 14px;
+    line-height: 14px;
+    background: #060718;
+    padding: 20px 34px;
+     background: -webkit-linear-gradient($warning-gradient);
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text;
 }
 </style>

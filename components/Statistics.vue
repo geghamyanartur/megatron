@@ -25,3 +25,10 @@ export default {
   ],
 };
 </script>
+<style lang="scss" scoped>
+.card-header {
+    background: -webkit-linear-gradient($warning-gradient);
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text;
+}
+</style>
