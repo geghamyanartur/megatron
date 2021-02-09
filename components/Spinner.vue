@@ -212,12 +212,12 @@
                   />
                   <div v-if="!this.winner && this.players.length === 5" class="pt-3 d-inline-block">
                     {{ $t("spinner.text") }}
-                    <button
+                    <!-- <button
                       class="btn-game"
                       @click="$nuxt.$emit('openHistoryPopup')"
                     >
                       {{ $t("spinner.button") }}
-                    </button>
+                    </button> -->
                   </div>
                   <button
                     class="btn btn-sm font-weight-bold shadow-none border-0"
