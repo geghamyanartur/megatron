@@ -204,7 +204,6 @@
                 <div class="input-group-button order-lg-2 order-3">
                   <div v-if="!this.winner && this.players.length === 5">
                     Please wait, rolling...
-                  <button class="btn-game"  @click="$nuxt.$emit('openHistoryPopup')">GAME HISTORY</button>
                   </div>
                   <button
                     class="btn btn-sm font-weight-bold shadow-none border-0"
@@ -214,6 +213,9 @@
                     :disabled="this.players.length === 5"
                   >
                     <span class="px-3">Enter</span>
+                  <button class="btn-game"  @click="$nuxt.$emit('openHistoryPopup', true, index)">
+                    GAME HISTORY {{planet.title}}
+                  </button>
                   </button>
                   <div v-else>
                     <img

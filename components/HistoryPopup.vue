@@ -30,18 +30,23 @@
             </button>
           </div>
           <div class="modal-body text-center">
-            <statistics title="Wheel">
+            <statistics title="Wheel" icon="">
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
                   <tr>
-                    <th class="pl-3">USER</th>
-                    <th>ADDRESS</th>
+                    <th class="pl-3">GAME ID</th>
+
                     <th>DATE</th>
+                    <th>ADDRESS 1</th>
+                    <th>ADDRESS 2</th>
+                    <th>ADDRESS 3</th>
+                    <th>ADDRESS 4</th>
+                    <th>ADDRESS 5</th>
                   </tr>
                   <tr v-for="n in 5" :key="n">
-                    <td class="font-weight-normal pl-3"><img v-if="n==1" src="~/assets/images/first.svg"><p v-if="n!=1" class="mb-0">{{ n }}</p></td>
-                    <td>0xfa3b...A8K9</td>
+                    <td class="font-weight-normal pl-3">0000000{{ n }}</td>
                     <td class="text-nowrap">02/12/2020</td>
+                    <td v-for="n in 5" :key="n">0xfa3b...A8K9</td>
                   </tr>
                 </table>
               </div>
@@ -55,10 +60,10 @@
         type="button"
         @click="$emit('input', false)"
       ></button>
+      <!-- <h1>{{ indexOfHistoryPopup }}h{{ planet }}k {{ key }}</h1> -->
     </div>
   </div>
 </template>
-
 <script>
 import { mapGetters } from "vuex";
 import { PLANETS } from "@/constants/planets.js";
@@ -69,10 +74,15 @@ export default {
       type: Boolean,
       required: true,
     },
+    index: {
+      type: Number,
+      required: true,
+    },
   },
-    data() {
+  data() {
     return {
       planets: PLANETS,
+      key: this.$props.index,
     };
   },
   computed: {
@@ -83,6 +93,9 @@ export default {
       set: function (val) {
         this.$emit("input", val);
       },
+    },
+    planet() {
+      return this.indexOfHistoryPopup;
     },
 
     ...mapGetters({
@@ -106,6 +119,7 @@ export default {
   font-weight: 500;
   @include media-breakpoint-up(md) {
     font-size: 28px;
+    font-weight: 700;
   }
 }
 
@@ -163,7 +177,7 @@ export default {
   padding: 10px 10px 0;
   border-radius: 4px;
   min-width: auto;
-  max-width: 552px;
+  max-width: 1000px;
   width: auto;
   box-shadow: 0px 5px 42px rgb(252 220 207 / 26%);
 
@@ -204,23 +218,25 @@ export default {
     &:first-child {
       background: #232435;
     }
-    &:nth-child(2) {
-      td {
-        background: -webkit-linear-gradient($warning-gradient);
-        -webkit-text-fill-color: transparent;
-        -webkit-background-clip: text;
+    td {
+      text-decoration: underline;
+      &:first-child,
+      &:nth-child(2) {
+        text-decoration: none;
       }
-
     }
     td,
     th {
       text-align: center;
+      &:last-child {
+        padding-right: 10px;
+      }
     }
   }
 
   td,
   th {
-    width: calc(100% / 3);
+    width: calc(100% / 7);
   }
 }
 </style>

@@ -36,7 +36,11 @@
 
     <waiting-popup v-model="isWaiting" :open="openWaitingPopup" />
     
-    <history-popup v-model="isOpenHistoryPopup" :open="openHistoryPopup" />
+    <history-popup 
+      v-model="isOpenHistoryPopup"
+      :index="indexOfHistoryPopup"
+      :open="openHistoryPopup"
+    />
   </div>
 </template>
 
@@ -53,6 +57,7 @@ export default {
       isWaiting: false,
       upgrading: false,
       isOpenHistoryPopup: false,
+      indexOfHistoryPopup: '',
     };
   },
   mixins: [player],
@@ -101,10 +106,13 @@ export default {
     this.$nuxt.$on("openWaitingPopup", () => {
       this.isWaiting = !this.isWaiting;
     });
-    this.$nuxt.$on('openHistoryPopup', () => {
-      this.isOpenHistoryPopup = true
+    this.$nuxt.$on('openHistoryPopup', (isOpened, index) => {
+      console.log(index)
+      this.indexOfHistoryPopup = index;
+      this.isOpenHistoryPopup = isOpened;
     })
   },
+  
   beforeDestroy() {
     if (this.interval) {
       clearInterval(this.interval);
