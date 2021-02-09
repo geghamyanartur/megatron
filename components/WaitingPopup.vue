@@ -6,7 +6,7 @@
           <div class="modal-content">
             <div class="modal-header mb-4 mb-sm-5">
               <h4 class="modal-title text-light m-auto pt-0">
-                Waiting for confirm
+                 {{ $t("popup.waiting") }}
               </h4>
               <button
                 type="button"
@@ -33,7 +33,7 @@
 
             <div class="modal-body">
               <p class="text mb-0 text-center">
-                Please confirm the transaction
+                {{ $t("popup.transaction") }}
               </p>
             </div>
           </div>

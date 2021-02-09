@@ -1,6 +1,5 @@
 export default {
   home: "Home",
-  about: "About",
   faq: "Faq",
   contract: "Contract",
   unlock_wallet: "Unlock Wallet",
@@ -15,6 +14,7 @@ export default {
     title_users: "Total users",
     title_until: "Until Reward Distribution",
     title_withdrawals: "Total WITHDRAWALS",
+    leaderboard: "View leaderboard",
     time: {
       hour: "Hours",
       min: "Mins",
@@ -45,6 +45,7 @@ export default {
   transformer: {
     card: {
       title: "Dividends",
+      income: "Passive income:",
       referal_rewards: "Referral rewards:",
       withdrawable: "Total Withdrawable:",
       referral_included: "Referral rewards included",
@@ -58,6 +59,7 @@ export default {
       payout: "Total team partners:",
       details: "Details",
       view_all: "View All",
+      level: "Level",
     },
   },
 
@@ -95,11 +97,24 @@ export default {
 
     title_investment: "INVESTMENT",
     package: "Package",
-    roi: "Roi",
+    roi: "DAILY ROI",
     investment: "Investment",
     last: "LAST",
-    withdrawal: "Withdrawal",
+    withdrawal: "Withdrawn",
     date: "date",
+    income: "Pending Income",
+
+    you_have: "You have",
+    bonus: "bonus",
+    roi: "unclaimed ROI matching",
+    referral: "unclaimed direct referral",
+    super_bonus: "unclaimed Super Bonus bonus",
+    investor: "unclaimed Top Investor Reward",
+    sponsor: "unclaimed Top Sponsor Reward",
+    claim: "Claim income",
+    text: "YOU have no investments yet",
+    invest: "Invest",
+    button_claim: "Claim",
   },
 
   faqSection: {
@@ -135,10 +150,13 @@ export default {
   },
 
   unlockWallet: {
+    title: "Megatron",
     connect: "Connect with your wallet",
     please: "Please, log in to your TRON wallet to connect with",
     tron_wallet:
       "Don't have a TRON wallet yet? Click below to install the  TronLink browser extension for Chrome or Klever app for mobile.",
+    tron_link: "TronLink",
+    token: "TokenPocket",
   },
 
   planets: {
@@ -156,8 +174,56 @@ export default {
     plus_above: "plus above MTR",
     per_day: "per day",
     estimated_income: "Estimated income",
+    balance:"Not enough MTR balance",
   },
   footer: {
     title: "Contact",
+    contract: "Smart Contract",
+  },
+  popup: {
+    waiting: "Waiting for confirm",
+    transaction: "Please confirm the transaction",
+  },
+  appDropdown: {
+    dashboard: "Dashboard",
+    partner_stats: "Partner Stats",
+    balance: "Wallet Balance",
+  },
+  alert: {
+    claim: "Claim",
+  },
+
+  history: {
+    game:"Game History",
+    user: "USER",
+    address: "ADDRESS",
+    date: "DATE",
+  },
+  spinner: {
+    wheel: "wheel",
+    entry: "Entry",
+    prize: "Prize pool",
+    user:"Users",
+    text: "Please wait, rolling...",
+    button: "GAME HISTORY",
+    enter: "Enter",
+    waiting: "You're in, waiting for other players",
+    you_won: "You Won",
+    sorry: "Sorry, you lost!",
+  },
+  upgrade: {
+    title: "Megatron is back",
+    text: "Please upgrade your account to continue earning",
+    button: "Upgrade",
+  },
+
+  leaderboard: {
+    sponsors: "Top Sponsors",
+    investors: "top investors",
+    per_pool:"per pool",
+  },
+  wheel: {
+    title: "Spin Up and Gain Rewards",
+    text: "Try your Wheel of Fortune NOW!",
   },
 };

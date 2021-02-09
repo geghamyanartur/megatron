@@ -19,14 +19,14 @@
       "
     >
       <div style="max-width: 400px">
-        <h1>Megatron is back<br />🚀🚀</h1>
-        <p>Please upgrade your account to continue earning</p>
+        <h1>{{ $t("upgrade.title") }}<br />🚀🚀</h1>
+        <p>{{ $t("upgrade.text") }}</p>
         <button
           class="btn btn-danger-second btn-sm text-uppercase No shadow"
           @click="upgrade"
           :disabled="upgrading"
         >
-          Upgrade
+          {{ $t("upgrade.button") }}
         </button>
       </div>
     </div>
@@ -35,7 +35,7 @@
     <unlock-wallet v-model="isPopupOpen" :open="openPopup" />
 
     <waiting-popup v-model="isWaiting" :open="openWaitingPopup" />
-    
+
     <history-popup v-model="isOpenHistoryPopup" :open="openHistoryPopup" />
   </div>
 </template>
@@ -101,9 +101,9 @@ export default {
     this.$nuxt.$on("openWaitingPopup", () => {
       this.isWaiting = !this.isWaiting;
     });
-    this.$nuxt.$on('openHistoryPopup', () => {
-      this.isOpenHistoryPopup = true
-    })
+    this.$nuxt.$on("openHistoryPopup", () => {
+      this.isOpenHistoryPopup = true;
+    });
   },
   beforeDestroy() {
     if (this.interval) {
@@ -111,7 +111,7 @@ export default {
     }
     this.$nuxt.$off("openPopup");
     this.$nuxt.$off("openWaitingPopup");
-    this.$nuxt.$off('openHistoryPopup')
+    this.$nuxt.$off("openHistoryPopup");
   },
 
   methods: {

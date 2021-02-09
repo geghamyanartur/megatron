@@ -1,6 +1,5 @@
 export default {
   home: "",
-  about: "",
   faq: "",
   contract: "",
   unlock_wallet: "",
@@ -15,7 +14,12 @@ export default {
     title_users: "",
     title_until: "",
     title_withdrawals: "",
-    time: "",
+    leaderboard: "",
+    time: {
+      hour: "",
+      min: "",
+      sec: "",
+    },
   },
 
   title: "",
@@ -38,6 +42,7 @@ export default {
   transformer: {
     card: {
       title: "",
+      income: "",
       referal_rewards: " :",
       withdrawable: ":",
       referral_included: "",
@@ -92,6 +97,19 @@ export default {
     last: "",
     withdrawal: "",
     date: "",
+    income: "",
+
+    you_have: " ",
+    bonus: "",
+    roi: "",
+    referral: "",
+    super_bonus: "",
+    investor: "",
+    sponsor: "",
+    claim: "",
+    text: "",
+    invest: "",
+    button_claim: "",
   },
 
   faqSection: {
@@ -124,9 +142,12 @@ export default {
   },
 
   unlockWallet: {
+    title: "",
     connect: "",
     please: "",
     tron_wallet: "",
+    tron_link: "",
+    token: "",
   },
 
   planets: {
@@ -144,8 +165,57 @@ export default {
     per_day: "",
     estimated_income: "",
     plus_above: "",
+    per_day: "",
+    estimated_income: "",
+    balance:"",
   },
   footer: {
     title: "",
+    contract: "",
+  },
+
+  popup: {
+    waiting: "",
+    transaction: "",
+  },
+  appDropdown: {
+    dashboard: "",
+    partner_stats: "",
+    balance: " ",
+  },
+  alert: {
+    claim: "",
+  },
+
+  history: {
+    user: "",
+    address: "",
+    date: "",
+  },
+  spinner: {
+    wheel: "",
+    entry: "",
+    prize: "",
+    text: " ",
+    button: " ",
+    enter: "",
+    waiting: "",
+    you_won: "",
+    sorry: "",
+  },
+  upgrade: {
+    title: "",
+    text: "",
+    button: "",
+  },
+
+  leaderboard: {
+    sponsors: " ",
+    investors: "",
+    per_pool:"",
+  },
+  wheel: {
+    title: "",
+    text: "",
   },
 };

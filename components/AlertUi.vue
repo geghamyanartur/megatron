@@ -16,7 +16,7 @@
         class="btn btn-danger-second btn-sm text-uppercase No shadow ml-auto mr-4"
         @click="handle"
       >
-        Claim
+        {{ $t("alert.claim") }}
       </button>
     </div>
   </div>

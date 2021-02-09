@@ -17,17 +17,17 @@
 
               <div class="square-box">
                 <div v-for="n in 5" :key="n" class="polygon">
-                  <p class="mb-2 user-address" v-if="players[n - 1]">
+                  <p class="mb-2 user-address" v-if="players[n - 2]">
                     <small
-                      >{{ players[n - 1].slice(0, 5) }}...{{
-                        players[n - 1].slice(-5)
+                      >{{ players[n - 2].slice(0, 5) }}...{{
+                        players[n - 2].slice(-5)
                       }}</small
                     >
                   </p>
                   <div class="user-avatar-content square-block">
                     <img
-                      v-if="players[n - 1]"
-                      :src="$identicon(players[n - 1])"
+                      v-if="players[n - 2]"
+                      :src="$identicon(players[n - 2])"
                       class="user-avatar square-img"
                     />
                   </div>
@@ -37,7 +37,9 @@
           </div>
           <div class="col-lg-7 col-sm-10 mx-auto pr-lg-5">
             <div class="planet-block-border">
-              <h5 class="planet-block-title">{{ planet.title }} wheel</h5>
+              <h5 class="planet-block-title">
+                {{ planet.title }} {{ $t("spinner.wheel") }}
+              </h5>
               <div class="planet-block-group justify-content-between">
                 <div class="mr-2">
                   <svg
@@ -66,7 +68,7 @@
                       </linearGradient>
                     </defs>
                   </svg>
-                  <p class="mb-0">Entry</p>
+                  <p class="mb-0">{{ $t("spinner.entry") }}</p>
                   <p class="planet-block-border-text">
                     <i-count-up
                       class="font-weight-bold"
@@ -105,7 +107,7 @@
                     </defs>
                   </svg>
 
-                  <p class="mb-0">Prize pool</p>
+                  <p class="mb-0">{{ $t("spinner.prize") }}</p>
                   <p class="planet-block-border-text">
                     <i-count-up
                       class="font-weight-bold"
@@ -192,7 +194,7 @@
                     </defs>
                   </svg>
 
-                  <p class="mb-0">Users</p>
+                  <p class="mb-0">{{ $t("spinner.user") }}</p>
                   <p class="planet-block-border-text">
                     <span class="font-weight-bold">{{ players.length }}</span
                     >/5
@@ -209,12 +211,12 @@
                     style="width: 32px"
                   />
                   <div v-if="!this.winner && this.players.length === 5" class="pt-3 d-inline-block">
-                    Please wait, rolling...
+                    {{ $t("spinner.text") }}
                     <button
                       class="btn-game"
                       @click="$nuxt.$emit('openHistoryPopup')"
                     >
-                      GAME HISTORY
+                      {{ $t("spinner.button") }}
                     </button>
                   </div>
                   <button
@@ -224,20 +226,20 @@
                     v-else-if="!userNumber"
                     :disabled="this.players.length === 5"
                   >
-                    <span class="px-3">Enter</span>
+                    <span class="px-3">{{ $t("spinner.enter") }}</span>
                   </button>
                   <div v-else class="pt-3 d-inline-block">
                     <span v-if="this.userNumber && !this.winner" class="mt-1">
-                      You're in, waiting for other players
+                      {{ $t("spinner.waiting") }}
                     </span>
                     <span
                       v-else-if="this.userNumber === this.winner"
                       class="text-success mt-1"
                     >
-                      You Won {{ planet.entry * 4 }} TRX
+                      {{ $t("spinner.you_won") }} {{ planet.entry * 4 }} TRX
                     </span>
                     <span v-else class="text-danger mt-1">
-                      Sorry, you lost!
+                      {{ $t("spinner.sorry") }}
                     </span>
                   </div>
                 </div>

@@ -34,7 +34,7 @@
             <div class="modal-body">
               <p class="text">
                 {{ $t("unlockWallet.please") }}
-                <span class="tron-link">Megatron</span>
+                <span class="tron-link">{{ $t("unlockWallet.title") }}</span>
                 <br />
                 {{ $t("unlockWallet.tron_wallet") }}
               </p>
@@ -43,14 +43,14 @@
                   href="https://www.tronlink.org/"
                   target="_blank"
                   class="btn btn-info btn-block mr-4 btn-tron font-helvetica-book"
-                  >TronLink</a
+                  >{{ $t("unlockWallet.tron_link") }}</a
                 >
                 <a
                   href="https://www.tokenpocket.pro/en/"
                   target="_blank"
                   class="btn btn-secondary btn-block mt-0 btn-klever font-helvetica-book"
                 >
-                  TokenPocket
+                  {{ $t("unlockWallet.token") }}
                 </a>
               </div>
             </div>

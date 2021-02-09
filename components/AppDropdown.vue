@@ -2,7 +2,8 @@
   <div class="dropdown-address-content" v-click-outside="handle">
     <button
       class="text-gradient-warning-border mb-0 shadow-none btn p-0 border-0"
-      @click="toggleDropdown">
+      @click="toggleDropdown"
+    >
       <small>
         {{ address.slice(0, 6) }}....{{ address.slice(-4, address.length) }}
       </small>
@@ -22,7 +23,7 @@
             class="text-gradient-secondary pb-1"
             @click.native="handle"
           >
-            Dashboard
+            {{ $t("appDropdown.dashboard") }}
           </nuxt-link>
         </div>
         <div class="dropdown-address-item mr-lg-0 mr-auto ml-auto">
@@ -35,14 +36,20 @@
             class="text-gradient-secondary pb-1"
             @click.native="handle"
           >
-            Partner Stats
+            {{ $t("appDropdown.partner_stats") }}
           </nuxt-link>
         </div>
         <div class="dropdown-address-wallet pt-4 mt-4 pt-lg-0 text-center">
-          <p class="font-weight-bold">Wallet Balance</p>
+          <p class="font-weight-bold">{{ $t("appDropdown.balance") }}</p>
           <div class="d-flex justify-content-center">
-            <p class="text-gradient-warning pr-3">12,983,290 <br> MTR</p>
-            <p class="pl-3 border-left">1,199,289 <br> TRX</p>
+            <p class="text-gradient-warning pr-3">
+              12,983,290 <br />
+              MTR
+            </p>
+            <p class="pl-3 border-left">
+              1,199,289 <br />
+              TRX
+            </p>
           </div>
         </div>
       </div>
@@ -52,12 +59,12 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 export default {
-  props:['isMobile'],
-  
+  props: ["isMobile"],
+
   data() {
     return {
       isDropdownActive: false,
-    }
+    };
   },
   computed: {
     ...mapGetters({
@@ -74,10 +81,10 @@ export default {
     },
     toggleDropdown() {
       if (this.$props.isMobile) {
-        this.$parent.isAddressActive = !this.$parent.isAddressActive ;
+        this.$parent.isAddressActive = !this.$parent.isAddressActive;
       }
-      this.isDropdownActive = !this.isDropdownActive ;
-    }
+      this.isDropdownActive = !this.isDropdownActive;
+    },
   },
 };
 </script>

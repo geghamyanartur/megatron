@@ -19,7 +19,7 @@
                 href="https://tronscan.io/#/contract/TEan1cq98bq8c1rPTsdysssw57gv7V8cfL/code"
                 target="_blank"
               >
-                Smart Contract
+                {{ $t("footer.contract") }}
               </a>
             </li>
           </ul>
