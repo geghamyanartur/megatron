@@ -48,10 +48,11 @@ export default (ctx, inject) => {
       Drum.entrys,
       [
         "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
-        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
-        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
-        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
-        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
+        // "TNGUgGutcYHWiSb5NrM4cZuhwSVkZgE2Wm",
+        "TMNfFDKzVLK8CDWv1daUqTb6bvYTw1rtE4",
+        "TFNqcdKz1qxkP1iiixMwv2UwmgU1gignwf",
+        "TJnjMCmCkVVX44F4fp5eihYeqitxNQ16WL",
+        "TS6DPiuCvYFM8FJWAUrC1MC1NpEnM9TR6o",
       ][id]
     );
   };

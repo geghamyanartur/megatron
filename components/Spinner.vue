@@ -202,25 +202,31 @@
 
               <div class="input-group mb-3">
                 <div class="input-group-button order-lg-2 order-3">
-                  <div v-if="!this.winner && this.players.length === 5">
+                  <img
+                    v-if="address"
+                    :src="$identicon(address)"
+                    class="rounded-circle mr-3 d-inline-block"
+                    style="width: 32px"
+                  />
+                  <div v-if="!this.winner && this.players.length === 5" class="pt-3 d-inline-block">
                     Please wait, rolling...
-                  <button class="btn-game"  @click="$nuxt.$emit('openHistoryPopup')">GAME HISTORY</button>
+                    <button
+                      class="btn-game"
+                      @click="$nuxt.$emit('openHistoryPopup')"
+                    >
+                      GAME HISTORY
+                    </button>
                   </div>
                   <button
                     class="btn btn-sm font-weight-bold shadow-none border-0"
                     :class="planet.btnClass"
                     type="submit"
-                    v-else-if="!userNumber || userNumber"
+                    v-else-if="!userNumber"
                     :disabled="this.players.length === 5"
                   >
                     <span class="px-3">Enter</span>
                   </button>
-                  <div v-else>
-                    <img
-                      :src="$identicon(players[userNumber - 1])"
-                      class="rounded-circle mr-2"
-                      style="width: 32px"
-                    />
+                  <div v-else class="pt-3 d-inline-block">
                     <span v-if="this.userNumber && !this.winner" class="mt-1">
                       You're in, waiting for other players
                     </span>
@@ -317,8 +323,11 @@ export default {
           game.player3,
           game.player4,
           game.player5,
-        ].map(this.$tronWeb().address.fromHex)
-         .filter((address) => address !== "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb");
+        ]
+          .map(this.$tronWeb().address.fromHex)
+          .filter(
+            (address) => address !== "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb"
+          );
         this.winner =
           this.players.indexOf(this.$tronWeb().address.fromHex(game.winner)) +
           1;
@@ -345,7 +354,6 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-
 .shadow-danger {
   .planet-block-border-text {
     color: $danger;
@@ -445,20 +453,20 @@ export default {
   content: none;
 }
 .btn-game {
+  width: auto;
+  @include media-breakpoint-up(sm) {
+    margin: auto;
+  }
+  @include media-breakpoint-up(lg) {
     width: auto;
-    @include media-breakpoint-up(sm) {
-      margin: auto;
-    }
-    @include media-breakpoint-up(lg) {
-      width: auto;
-    }
-    border: none;
-    font-size: 14px;
-    line-height: 14px;
-    background: #060718;
-    padding: 20px 34px;
-     background: -webkit-linear-gradient($warning-gradient);
-        -webkit-text-fill-color: transparent;
-        -webkit-background-clip: text;
+  }
+  border: none;
+  font-size: 14px;
+  line-height: 14px;
+  background: #060718;
+  padding: 20px 34px;
+  background: -webkit-linear-gradient($warning-gradient);
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
 }
 </style>
