@@ -47,8 +47,8 @@ export default (ctx, inject) => {
     return tronWeb().contract(
       Drum.entrys,
       [
-        "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
-        // "TNGUgGutcYHWiSb5NrM4cZuhwSVkZgE2Wm",
+        // "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
+        "TNGUgGutcYHWiSb5NrM4cZuhwSVkZgE2Wm",
         "TMNfFDKzVLK8CDWv1daUqTb6bvYTw1rtE4",
         "TFNqcdKz1qxkP1iiixMwv2UwmgU1gignwf",
         "TJnjMCmCkVVX44F4fp5eihYeqitxNQ16WL",

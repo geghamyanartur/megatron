@@ -16,7 +16,7 @@ export const PLANETS = [
     mtrPercent: 1,
     minInvest: 10,
     maxInvest: 25000,
-    entry: 1,
+    entry: 2000,
   },
   {
     investAmount: 50000,
