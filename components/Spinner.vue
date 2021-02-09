@@ -4,7 +4,7 @@
       <div class="card-body">
         <div class="row justify-content-end">
           <div
-            class="col-lg-4 col-md-7 col-sm-9 col-10 text-center mx-auto px-lg-4"
+            class="col-xl-4 col-lg-5 col-md-7 col-sm-9 col-10 text-center mx-auto"
           >
             <div class="square-block" :class="wheelClass">
               <div class="square-box"></div>
@@ -35,7 +35,7 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-8 col-sm-10 mx-auto">
+          <div class="col-xl-8 col-lg-7 col-sm-10 mx-auto">
             <div class="planet-block-border">
               <h5 class="planet-block-title">
                 {{ planet.title }} {{ $t("spinner.wheel") }}
@@ -371,7 +371,10 @@ export default {
 .card {
   &-body {
     @include media-breakpoint-up(lg) {
-      height: 265px;
+      height: 310px;
+    }
+    @include media-breakpoint-up(xl) {
+      height: 273px;
     }
   }
 
