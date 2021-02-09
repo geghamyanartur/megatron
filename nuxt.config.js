@@ -33,7 +33,9 @@ module.exports = {
       },
       {
         property: "og:image",
-        content: process.env.APP_URL || "https://megatron.live" + "/android-chrome-512x512.png",
+        content:
+          process.env.APP_URL ||
+          "https://megatron.live" + "/android-chrome-512x512.png",
       },
       {
         property: "og:url",
@@ -101,10 +103,15 @@ module.exports = {
     "@nuxtjs/axios",
     // 'nuxt-purgecss',
     // Simple usage
-    '@nuxtjs/moment',
+    "@nuxtjs/moment",
 
     // With options
-    ['@nuxtjs/moment', { /* module options */ }]
+    [
+      "@nuxtjs/moment",
+      {
+        /* module options */
+      },
+    ],
   ],
   purgeCSS: {
     whitelist: () => ["html", "body", "#__nuxt", "#__layout"],
@@ -126,10 +133,10 @@ module.exports = {
             code: "en",
             name: "English",
           },
-          // {
-          //   code: "ru",
-          //   name: "Russian",
-          // },
+          {
+            code: "ru",
+            name: "Russian",
+          },
           // {
           //   code: "arm",
           //   name: "Armenian",

@@ -37,7 +37,9 @@
           </div>
           <div class="col-lg-7 col-sm-10 mx-auto pr-lg-5">
             <div class="planet-block-border">
-              <h5 class="planet-block-title">{{ planet.title }} wheel</h5>
+              <h5 class="planet-block-title">
+                {{ planet.title }} {{ $t("spinner.wheel") }}
+              </h5>
               <div class="planet-block-group justify-content-between">
                 <div class="mr-2">
                   <svg
@@ -66,7 +68,7 @@
                       </linearGradient>
                     </defs>
                   </svg>
-                  <p class="mb-0">Entry</p>
+                  <p class="mb-0">{{ $t("spinner.entry") }}</p>
                   <p class="planet-block-border-text">
                     <i-count-up
                       class="font-weight-bold"
@@ -105,7 +107,7 @@
                     </defs>
                   </svg>
 
-                  <p class="mb-0">Prize pool</p>
+                  <p class="mb-0">{{ $t("spinner.prize") }}</p>
                   <p class="planet-block-border-text">
                     <i-count-up
                       class="font-weight-bold"
@@ -203,8 +205,13 @@
               <div class="input-group mb-3">
                 <div class="input-group-button order-lg-2 order-3">
                   <div v-if="!this.winner && this.players.length === 5">
-                    Please wait, rolling...
-                  <button class="btn-game"  @click="$nuxt.$emit('openHistoryPopup')">GAME HISTORY</button>
+                    {{ $t("spinner.text") }}
+                    <button
+                      class="btn-game"
+                      @click="$nuxt.$emit('openHistoryPopup')"
+                    >
+                      {{ $t("spinner.button") }}
+                    </button>
                   </div>
                   <button
                     class="btn btn-sm font-weight-bold shadow-none border-0"
@@ -213,7 +220,7 @@
                     v-else-if="!userNumber || userNumber"
                     :disabled="this.players.length === 5"
                   >
-                    <span class="px-3">Enter</span>
+                    <span class="px-3">{{ $t("spinner.enter") }}</span>
                   </button>
                   <div v-else>
                     <img
@@ -222,16 +229,16 @@
                       style="width: 32px"
                     />
                     <span v-if="this.userNumber && !this.winner" class="mt-1">
-                      You're in, waiting for other players
+                      {{ $t("spinner.waiting") }}
                     </span>
                     <span
                       v-else-if="this.userNumber === this.winner"
                       class="text-success mt-1"
                     >
-                      You Won {{ planet.entry * 4 }} TRX
+                      {{ $t("spinner.you_won") }} {{ planet.entry * 4 }} TRX
                     </span>
                     <span v-else class="text-danger mt-1">
-                      Sorry, you lost!
+                      {{ $t("spinner.sorry") }}
                     </span>
                   </div>
                 </div>
@@ -317,8 +324,11 @@ export default {
           game.player3,
           game.player4,
           game.player5,
-        ].map(this.$tronWeb().address.fromHex)
-         .filter((address) => address !== "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb");
+        ]
+          .map(this.$tronWeb().address.fromHex)
+          .filter(
+            (address) => address !== "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb"
+          );
         this.winner =
           this.players.indexOf(this.$tronWeb().address.fromHex(game.winner)) +
           1;
@@ -345,7 +355,6 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-
 .shadow-danger {
   .planet-block-border-text {
     color: $danger;
@@ -445,20 +454,20 @@ export default {
   content: none;
 }
 .btn-game {
+  width: auto;
+  @include media-breakpoint-up(sm) {
+    margin: auto;
+  }
+  @include media-breakpoint-up(lg) {
     width: auto;
-    @include media-breakpoint-up(sm) {
-      margin: auto;
-    }
-    @include media-breakpoint-up(lg) {
-      width: auto;
-    }
-    border: none;
-    font-size: 14px;
-    line-height: 14px;
-    background: #060718;
-    padding: 20px 34px;
-     background: -webkit-linear-gradient($warning-gradient);
-        -webkit-text-fill-color: transparent;
-        -webkit-background-clip: text;
+  }
+  border: none;
+  font-size: 14px;
+  line-height: 14px;
+  background: #060718;
+  padding: 20px 34px;
+  background: -webkit-linear-gradient($warning-gradient);
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
 }
 </style>

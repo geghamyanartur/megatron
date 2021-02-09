@@ -8,9 +8,10 @@
             :on-click="claimMatchingReferralReward"
           >
             <template v-slot:body>
-              You have
-              <b>{{ player.matchingReferralReward }}</b> unclaimed ROI matching
-              bonus
+              {{ $t("dashboard.you_have") }}
+              <b>{{ player.matchingReferralReward }}</b>
+              {{ $t("dashboard.roi") }}
+              {{ $t("dashboard.bonus") }}
             </template>
           </alert-ui>
 
@@ -19,9 +20,10 @@
             :on-click="claimDirectReferralReward"
           >
             <template v-slot:body>
-              You have
-              <b>{{ player.directReferralReward }}</b> unclaimed direct referral
-              bonus
+              {{ $t("dashboard.you_have") }}
+              <b>{{ player.directReferralReward }}</b>
+              {{ $t("dashboard.referral") }}
+              {{ $t("dashboard.bonus") }}
             </template>
           </alert-ui>
 
@@ -30,8 +32,9 @@
             :on-click="claimSuperBonusReward"
           >
             <template v-slot:body>
-              You have
-              <b>{{ player.superBonusReward }}</b> unclaimed Super Bonus bonus
+              {{ $t("dashboard.you_have") }}
+              <b>{{ player.superBonusReward }}</b>
+              {{ $t("dashboard.super_bonus") }}
             </template>
           </alert-ui>
 
@@ -40,9 +43,9 @@
             :on-click="claimTopInvestorReward"
           >
             <template v-slot:body>
-              You have
-              <b>{{ player.topInvestorReward }}</b> unclaimed Top Investor
-              Reward
+              {{ $t("dashboard.you_have") }}
+              <b>{{ player.topInvestorReward }}</b>
+              {{ $t("dashboard.investor") }}
             </template>
           </alert-ui>
 
@@ -51,8 +54,8 @@
             :on-click="claimTopSponsorReward"
           >
             <template v-slot:body>
-              You have
-              <b>{{ player.topSponsorReward }}</b> unclaimed Top Sponsor Reward
+              {{ $t("dashboard.you_have") }}
+              <b>{{ player.topSponsorReward }}</b> {{ $t("dashboard.sponsor") }}
             </template>
           </alert-ui>
         </div>
@@ -199,11 +202,11 @@
                   <thead>
                     <tr>
                       <th scope="col">{{ $t("dashboard.package") }}</th>
-                      <th scope="col">Daily ROI</th>
+                      <th scope="col">{{ $t("dashboard.roi") }}</th>
                       <th scope="col">{{ $t("dashboard.investment") }}</th>
-                      <th scope="col">Withdrawn</th>
+                      <th scope="col">{{ $t("dashboard.withdrawn") }}</th>
                       <th scope="col" class="text-left" colspan="2">
-                        Pending Income
+                        {{ $t("dashboard.income") }} 
                       </th>
                     </tr>
                   </thead>
@@ -238,7 +241,7 @@
                           class="btn btn-danger-second btn-sm text-uppercase No shadow"
                           @click="claim(index)"
                         >
-                          Claim
+                          {{ $t("dashboard.button_claim") }}
                         </button>
                       </td>
                     </tr>
@@ -251,17 +254,17 @@
                   class="btn btn-sm btn-danger-second px-5 py-2 rounded text-uppercase"
                   @click="claim(index)"
                 >
-                  Claim income
+                  {{ $t("dashboard.claim") }}
                 </button>
                 <div v-else>
                   <h5 class="text-uppercase mb-5">
-                    <small>YOU have no investments yet</small>
+                    <small> {{ $t("dashboard.text") }}</small>
                   </h5>
                   <nuxt-link
                     :to="{ path: '/', hash: 'investPacks' }"
                     class="btn btn-sm btn-danger-second px-5 py-2 rounded text-uppercase"
                   >
-                    Invest
+                    {{ $t("dashboard.invest") }}
                   </nuxt-link>
                 </div>
               </div>

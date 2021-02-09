@@ -63,7 +63,7 @@
                 to="/leaderboard"
                 class="text-gradient-warning-border mb-3 btn-sm p-0 border-0 text-capitalize"
               >
-                View leaderboard
+                {{ $t("header.leaderboard") }}
               </nuxt-link>
               <nuxt-link to="/leaderboard" class="top-block-border second">
                 <div class="line"></div>

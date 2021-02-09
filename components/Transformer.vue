@@ -15,7 +15,7 @@
               <div
                 class="mb-4 d-flex flex-sm-row flex-column justify-content-between align-items-center"
               >
-                <span>Passive income:</span>
+                <span>{{ $t("transformer.card.income") }}</span>
                 <span>{{ player.totalIncome.toFixed(2) }} MTR</span>
               </div>
               <div
@@ -117,7 +117,7 @@
                 <tbody>
                   <tr>
                     <td class="">
-                      1st Level
+                      1st {{ $t("transformer.card.level") }}
                       <span class="smaller text-muted ml-2"
                         >(10% {{ $t("transformer.card.ref_rewards") }})</span
                       >
@@ -132,7 +132,7 @@
                   </tr>
                   <tr>
                     <td>
-                      2nd Level
+                      2nd {{ $t("transformer.card.level") }}
                       <span class="smaller text-muted ml-2"
                         >(3% {{ $t("transformer.card.ref_rewards") }})</span
                       >
@@ -147,7 +147,7 @@
                   </tr>
                   <tr>
                     <td>
-                      3rd Level
+                      3rd {{ $t("transformer.card.level") }}
                       <span class="smaller text-muted ml-2"
                         >(3% {{ $t("transformer.card.ref_rewards") }})</span
                       >

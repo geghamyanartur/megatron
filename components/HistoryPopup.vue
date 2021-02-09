@@ -34,12 +34,15 @@
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
                   <tr>
-                    <th class="pl-3">USER</th>
-                    <th>ADDRESS</th>
-                    <th>DATE</th>
+                    <th class="pl-3">{{ $t("history.user") }}</th>
+                    <th>{{ $t("history.address") }}</th>
+                    <th>{{ $t("history.date") }}</th>
                   </tr>
                   <tr v-for="n in 5" :key="n">
-                    <td class="font-weight-normal pl-3"><img v-if="n==1" src="~/assets/images/first.svg"><p v-if="n!=1" class="mb-0">{{ n }}</p></td>
+                    <td class="font-weight-normal pl-3">
+                      <img v-if="n == 1" src="~/assets/images/first.svg" />
+                      <p v-if="n != 1" class="mb-0">{{ n }}</p>
+                    </td>
                     <td>0xfa3b...A8K9</td>
                     <td class="text-nowrap">02/12/2020</td>
                   </tr>
@@ -70,7 +73,7 @@ export default {
       required: true,
     },
   },
-    data() {
+  data() {
     return {
       planets: PLANETS,
     };
@@ -210,7 +213,6 @@ export default {
         -webkit-text-fill-color: transparent;
         -webkit-background-clip: text;
       }
-
     }
     td,
     th {

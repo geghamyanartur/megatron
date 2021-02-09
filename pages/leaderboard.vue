@@ -79,7 +79,7 @@
                   <p class="planet-block-title">{{ planet.title }}</p>
                 </div>
                 <div class="w-100 border border-left-xl-0">
-                  <h5 class="title m-0 p-3 border-bottom">Top Sponsors</h5>
+                  <h5 class="title m-0 p-3 border-bottom">{{ $t("leaderboard.sponsors") }}</h5>
                   <div class="table-responsive">
                     <table class="table table-statistics mb-0">
                       <tr v-for="l in topSponsors[index]" :key="l.id">
@@ -108,7 +108,7 @@
                   </div>
                 </div>
                 <div class="w-100 border border-left-xl-0">
-                  <h5 class="title m-0 p-3 border-bottom">top investors</h5>
+                  <h5 class="title m-0 p-3 border-bottom">{{ $t("leaderboard.investors") }}</h5>
                   <div class="table-responsive">
                     <table class="table table-statistics mb-0">
                       <tr v-for="l in topInvestors[index]" :key="l.id">
