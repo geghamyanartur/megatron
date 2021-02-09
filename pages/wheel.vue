@@ -3,10 +3,10 @@
     <div class="container">
       <div class="text-center">
         <h1 class="top-block-title animate__animated animate__fadeInUp">
-          Spin Up and Gain Rewards
+          {{ $t("wheel.title") }}
         </h1>
         <p class="top-block-text animate__animated animate__fadeInUp">
-          Try your Wheel of Fortune NOW!
+          {{ $t("wheel.text") }}
         </p>
       </div>
       <section class="planet-block">

@@ -127,7 +127,7 @@
                 <div class="input-group mb-3" v-else>
                   <input
                     type="text"
-                    value="Not enough MTR balance"
+                    :value="$t('planets.balance')"
                     class="form-control mr-3"
                     :min="planet.minInvest"
                     :max="

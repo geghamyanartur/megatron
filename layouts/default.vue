@@ -19,14 +19,14 @@
       "
     >
       <div style="max-width: 400px">
-        <h1>Megatron is back<br />🚀🚀</h1>
-        <p>Please upgrade your account to continue earning</p>
+        <h1>{{ $t("upgrade.title") }}<br />🚀🚀</h1>
+        <p>{{ $t("upgrade.text") }}</p>
         <button
           class="btn btn-danger-second btn-sm text-uppercase No shadow"
           @click="upgrade"
           :disabled="upgrading"
         >
-          Upgrade
+          {{ $t("upgrade.button") }}
         </button>
       </div>
     </div>
@@ -119,7 +119,7 @@ export default {
     }
     this.$nuxt.$off("openPopup");
     this.$nuxt.$off("openWaitingPopup");
-    this.$nuxt.$off('openHistoryPopup')
+    this.$nuxt.$off("openHistoryPopup");
   },
 
   methods: {

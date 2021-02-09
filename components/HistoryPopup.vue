@@ -4,7 +4,7 @@
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h4 class="modal-title m-auto pl-4">Game History</h4>
+            <h4 class="modal-title m-auto pl-4">{{ $t("history.game") }}</h4>
             <button type="button" class="close" @click="$emit('input', false)">
               <svg
                 viewBox="0 0 24 24"
@@ -33,15 +33,14 @@
             <statistics title="Wheel" icon="">
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
-                  <tr>
+                  <tr> 
                     <th class="pl-3">GAME ID</th>
-
-                    <th>DATE</th>
-                    <th>ADDRESS 1</th>
-                    <th>ADDRESS 2</th>
-                    <th>ADDRESS 3</th>
-                    <th>ADDRESS 4</th>
-                    <th>ADDRESS 5</th>
+                    <th>{{ $t("history.date") }}</th>
+                    <th>{{ $t("history.address") }} 1</th>
+                    <th>{{ $t("history.address") }} 2</th>
+                    <th>{{ $t("history.address") }} 3</th>
+                    <th>{{ $t("history.address") }} 4</th>
+                    <th>{{ $t("history.address") }} 5</th>
                   </tr>
                   <tr v-for="n in 5" :key="n">
                     <td class="font-weight-normal pl-3">0000000{{ n }}</td>
