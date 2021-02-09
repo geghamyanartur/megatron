@@ -133,10 +133,10 @@ module.exports = {
             code: "en",
             name: "English",
           },
-          {
-            code: "ru",
-            name: "Russian",
-          },
+          // {
+          //   code: "ru",
+          //   name: "Russian",
+          // },
           // {
           //   code: "arm",
           //   name: "Armenian",

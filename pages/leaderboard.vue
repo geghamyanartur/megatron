@@ -52,7 +52,7 @@
                         :end-val="stats.dailyPool / 5"
                         :options="{ separator: ',' }"
                       />
-                      MTR per pool
+                      MTR {{ $t("leaderboard.per_pool") }}
                     </div>
                   </div>
                 </div>

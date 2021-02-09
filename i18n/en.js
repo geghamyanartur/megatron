@@ -174,6 +174,7 @@ export default {
     plus_above: "plus above MTR",
     per_day: "per day",
     estimated_income: "Estimated income",
+    balance:"Not enough MTR balance",
   },
   footer: {
     title: "Contact",
@@ -193,6 +194,7 @@ export default {
   },
 
   history: {
+    game:"Game History",
     user: "USER",
     address: "ADDRESS",
     date: "DATE",
@@ -201,6 +203,7 @@ export default {
     wheel: "wheel",
     entry: "Entry",
     prize: "Prize pool",
+    user:"Users",
     text: "Please wait, rolling...",
     button: "GAME HISTORY",
     enter: "Enter",
@@ -217,6 +220,7 @@ export default {
   leaderboard: {
     sponsors: "Top Sponsors",
     investors: "top investors",
+    per_pool:"per pool",
   },
   wheel: {
     title: "Spin Up and Gain Rewards",

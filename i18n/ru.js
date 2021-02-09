@@ -164,6 +164,9 @@ export default {
     per_day: "",
     estimated_income: "",
     plus_above: "",
+    per_day: "",
+    estimated_income: "",
+    balance: "",
   },
   footer: {
     title: "",
@@ -183,6 +186,7 @@ export default {
   },
 
   history: {
+    game:"",
     user: "",
     address: "",
     date: "",
@@ -192,7 +196,7 @@ export default {
     entry: "",
     prize: "",
     text: " ",
-    button: " ",
+    button: "",
     enter: "",
     waiting: "",
     you_won: "",
@@ -207,6 +211,7 @@ export default {
   leaderboard: {
     sponsors: " ",
     investors: "",
+    per_pool: "",
   },
   wheel: {
     title: "",

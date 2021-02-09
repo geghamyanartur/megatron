@@ -194,7 +194,7 @@
                     </defs>
                   </svg>
 
-                  <p class="mb-0">Users</p>
+                  <p class="mb-0">{{ $t("spinner.user") }}</p>
                   <p class="planet-block-border-text">
                     <span class="font-weight-bold">{{ players.length }}</span
                     >/5

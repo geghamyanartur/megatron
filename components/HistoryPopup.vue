@@ -4,7 +4,7 @@
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h4 class="modal-title m-auto pl-4">Game History</h4>
+            <h4 class="modal-title m-auto pl-4">{{ $t("history.game") }}</h4>
             <button type="button" class="close" @click="$emit('input', false)">
               <svg
                 viewBox="0 0 24 24"
@@ -30,7 +30,7 @@
             </button>
           </div>
           <div class="modal-body text-center">
-            <statistics title="Wheel">
+            <statistics title="Wheel" >
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
                   <tr>
