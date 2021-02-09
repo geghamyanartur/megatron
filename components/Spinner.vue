@@ -17,17 +17,17 @@
 
               <div class="square-box">
                 <div v-for="n in 5" :key="n" class="polygon">
-                  <p class="mb-2 user-address" v-if="players[n - 1]">
+                  <p class="mb-2 user-address" v-if="players[n - 2]">
                     <small
-                      >{{ players[n - 1].slice(0, 5) }}...{{
-                        players[n - 1].slice(-5)
+                      >{{ players[n - 2].slice(0, 5) }}...{{
+                        players[n - 2].slice(-5)
                       }}</small
                     >
                   </p>
                   <div class="user-avatar-content square-block">
                     <img
-                      v-if="players[n - 1]"
-                      :src="$identicon(players[n - 1])"
+                      v-if="players[n - 2]"
+                      :src="$identicon(players[n - 2])"
                       class="user-avatar square-img"
                     />
                   </div>
