@@ -35,7 +35,7 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-7 col-sm-10 mx-auto pr-lg-5">
+          <div class="col-lg-8 col-sm-10 mx-auto">
             <div class="planet-block-border">
               <h5 class="planet-block-title">
                 {{ planet.title }} {{ $t("spinner.wheel") }}
@@ -369,6 +369,12 @@ export default {
   }
 }
 .card {
+  &-body {
+    @include media-breakpoint-up(lg) {
+      height: 265px;
+    }
+  }
+
   .square {
     &-block {
       margin-top: -25%;
