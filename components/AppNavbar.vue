@@ -4,8 +4,8 @@
     class="fixed-lg-static fixed-top"
     :class="{' bg-dark': isNavbarOpen }"
   >
-    <div 
-      id="navbar" 
+    <div
+      id="navbar"
       class="navbar navbar-expand-lg navbar navbar-expand-lg"
       :class="{ 'bg-dark': isAddressActive }"
     >
@@ -33,7 +33,7 @@
           v-click-outside="externalClick"
         >
           <ul class="navbar-nav">
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <nuxt-link
                 class="nav-link navbar-text"
                 to="/"
@@ -41,17 +41,17 @@
               >
                 {{ $t("home") }}
               </nuxt-link>
-            </li>
+            </li> -->
             <li class="nav-item">
               <nuxt-link
                 class="nav-link navbar-text"
-                :to="{ path: '/', hash: 'faq' }"
+                to="/wheel"
                 @click.native="handleNavBar"
               >
-                {{ $t("faq") }}
+                Wheel of Fortune
               </nuxt-link>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a
                 class="nav-link navbar-text"
                 :href="`https://tronscan.io/#/contract/${
@@ -61,7 +61,7 @@
                 rel="noopener noreferrer"
                 >{{ $t("contract") }}</a
               >
-            </li>
+            </li> -->
           </ul>
           <div
             class="animate__animated animate__fadeInRight btn-unlock-link order-2 order-lg-1"
