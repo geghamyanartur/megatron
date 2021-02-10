@@ -3,6 +3,13 @@
     <section class="top-block-section">
       <div class="container">
         <div class="text-center">
+          <!-- <button
+            class="btn btn-danger-second mb-5 btn-unlock-wallet rounded font-weight-bold mt-lg-0 mt-2 text-nowrap"
+            type="button"
+            @click="$nuxt.$emit('openWheelPopup')"
+          >
+            Open Wheel popup
+          </button> -->
           <h1 class="top-block-title animate__animated animate__fadeInUp">
             {{ $t("header.get") }}
             <span class="text-gradient-warning"> 1.5% - 4% </span>

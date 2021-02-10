@@ -35,6 +35,8 @@
     <unlock-wallet v-model="isPopupOpen" :open="openPopup" />
 
     <waiting-popup v-model="isWaiting" :open="openWaitingPopup" />
+
+    <wheel-popup v-model="isWheel" :open="openWheelPopup" />
     
     <history-popup 
       v-model="isOpenHistoryPopup"
@@ -55,6 +57,7 @@ export default {
       isDropdownActive: false,
       isPopupOpen: false,
       isWaiting: false,
+      isWheel: false,
       upgrading: false,
       isOpenHistoryPopup: false,
       indexOfHistoryPopup: '',
@@ -106,6 +109,9 @@ export default {
     this.$nuxt.$on("openWaitingPopup", () => {
       this.isWaiting = !this.isWaiting;
     });
+    this.$nuxt.$on("openWheelPopup", () => {
+      this.isWheel = !this.isWheel;
+    });
     this.$nuxt.$on('openHistoryPopup', (isOpened, index) => {
       this.indexOfHistoryPopup = index;
       this.isOpenHistoryPopup = isOpened;
@@ -118,6 +124,7 @@ export default {
     }
     this.$nuxt.$off("openPopup");
     this.$nuxt.$off("openWaitingPopup");
+    this.$nuxt.$off("openWheelPopup");
     this.$nuxt.$off("openHistoryPopup");
   },
 
@@ -127,6 +134,9 @@ export default {
     },
     openWaitingPopup() {
       this.isWaiting = true;
+    },
+    openWheelPopup() {
+      this.isWheel = true;
     },
     openHistoryPopup() {
       this.isOpenHistoryPopup = true;
