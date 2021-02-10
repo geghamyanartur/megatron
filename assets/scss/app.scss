@@ -111,7 +111,6 @@ body {
 
   &-header {
     font-size: 18px;
-    font-weight: 0;
     padding: 20px 25px;
     border-radius: 10px;
     border-color: #adb6cc66 !important;
@@ -682,7 +681,7 @@ input {
               color: $dark;
               display: inline-block;
               font-size: 6px;
-              transform: rotate(45deg) translate(56%, 235%);
+              transform: rotate(45deg) translate(49%, 235%);
               & + .user-avatar-content {
                 transform: rotate(45deg) translate(-11%, -70%);
               }

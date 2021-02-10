@@ -204,6 +204,7 @@
 
               <div class="input-group mb-3">
                 <div class="input-group-button order-lg-2 order-3">
+                   
                   <img
                     v-if="address"
                     :src="$identicon(address)"
@@ -225,12 +226,12 @@
                     type="submit"
                     v-else-if="!userNumber"
                     :disabled="this.players.length === 5"
+                    @click="bet(planet)"
+
                   >
                     <span class="px-3">{{ $t("spinner.enter") }}</span>
-                  <!-- <button class="btn-game"  @click="$nuxt.$emit('openHistoryPopup', true, index)">
-                    GAME HISTORY {{planet.title}}
-                  </button> -->
                   </button>
+                  
                   <div v-else class="pt-3 d-inline-block">
                     <span v-if="this.userNumber && !this.winner" class="mt-1">
                       {{ $t("spinner.waiting") }}
@@ -245,6 +246,9 @@
                       {{ $t("spinner.sorry") }}
                     </span>
                   </div>
+                  <button class="planet-block-title btn"  @click="$nuxt.$emit('openHistoryPopup', true, index)">
+                    GAME HISTORY {{planet.title}}
+                  </button>
                 </div>
               </div>
             </div>
@@ -313,6 +317,23 @@ export default {
           from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
         })
         .then((r) => Number(r));
+    },
+    async bet({ entry }) {
+      if (!this.address) this.$nuxt.$emit("openPopup");
+      try {
+        this.$nuxt.$emit("openWaitingPopup");
+        await this.$contracts
+          .drum(this.index)
+          .bet()
+          .send({
+            from: this.address,
+            callValue: this.$tronWeb().toSun(entry),
+          });
+        this.$nuxt.$emit("openWaitingPopup");
+      } catch (err) {
+        this.$nuxt.$emit("openWaitingPopup");
+        console.error(err);
+      }
     },
     async loadGame() {
       try {

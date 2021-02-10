@@ -107,7 +107,6 @@ export default {
       this.isWaiting = !this.isWaiting;
     });
     this.$nuxt.$on('openHistoryPopup', (isOpened, index) => {
-      console.log(index)
       this.indexOfHistoryPopup = index;
       this.isOpenHistoryPopup = isOpened;
     })

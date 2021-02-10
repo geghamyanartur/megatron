@@ -30,7 +30,12 @@
             </button>
           </div>
           <div class="modal-body text-center">
-            <statistics title="Wheel" icon="">
+            <statistics 
+              :title="`${planet.title} wheel`"
+              :icon="planet.img"
+              isPlanet='true'
+              :textClass="planet.generalClass"
+            >
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
                   <tr> 
@@ -59,7 +64,7 @@
         type="button"
         @click="$emit('input', false)"
       ></button>
-      <!-- <h1>{{ indexOfHistoryPopup }}h{{ planet }}k {{ key }}</h1> -->
+      <!--  -->
     </div>
   </div>
 </template>
@@ -81,7 +86,6 @@ export default {
   data() {
     return {
       planets: PLANETS,
-      key: this.$props.index,
     };
   },
   computed: {
@@ -94,7 +98,7 @@ export default {
       },
     },
     planet() {
-      return this.indexOfHistoryPopup;
+      return PLANETS[this.index];
     },
 
     ...mapGetters({
