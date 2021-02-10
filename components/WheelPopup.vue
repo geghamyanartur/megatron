@@ -2,7 +2,7 @@
   <transition name="fade">
     <div v-if="value">
       <div class="modal fade" :class="{ show: value }">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content shadow-primary">
             <div class="modal-header card bg-dark">
               <button
@@ -214,11 +214,8 @@ export default {
 
   .square {
     &-block {
-      margin-top: -25%;
-      @include media-breakpoint-up(lg) {
-        margin-top: -30px;
-        margin-bottom: -30px;
-      }
+      margin-top: -50%;
+      
       .user {
         &-avatar {
           border-radius: 50%;
