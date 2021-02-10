@@ -35,8 +35,8 @@
               </div>
             </div>
           </div>
-          <div class="col-xl-8 col-lg-7 col-sm-10 mx-auto">
-            <div class="planet-block-border">
+          <div class="col-lg-7 col-sm-10 mx-auto">
+            <div class="planet-block-border pr-lg-5">
               <h5 class="planet-block-title">
                 {{ planet.title }} {{ $t("spinner.wheel") }}
               </h5>
@@ -406,29 +406,29 @@ export default {
           font-size: 10px;
 
           &:nth-child(1) {
-            top: 14%;
-            right: 25%;
+            top: 15%;
+            right: 26%;
             transform: rotate(45deg);
           }
           &:nth-child(2) {
             top: 61%;
-            right: 9%;
-            transform: rotate(98deg);
+            right: 11%;
+            transform: rotate(107deg);
           }
           &:nth-child(3) {
-            bottom: 5%;
+            bottom: 7%;
             right: 49%;
             transform: rotate(180deg);
           }
           &:nth-child(4) {
             top: 61%;
-            left: 9%;
+            left: 11%;
             transform: rotate(-111deg);
           }
           &:nth-child(5) {
-            top: 16%;
-            left: 22%;
-            transform: rotate(-35deg);
+            top: 17%;
+            left: 23%;
+            transform: rotate(-41deg);
           }
         }
       }
