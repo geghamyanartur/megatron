@@ -227,9 +227,7 @@
                     :disabled="this.players.length === 5"
                   >
                     <span class="px-3">{{ $t("spinner.enter") }}</span>
-                  <!-- <button class="btn-game"  @click="$nuxt.$emit('openHistoryPopup', true, index)">
-                    GAME HISTORY {{planet.title}}
-                  </button> -->
+                  
                   </button>
                   <div v-else class="pt-3 d-inline-block">
                     <span v-if="this.userNumber && !this.winner" class="mt-1">
@@ -245,6 +243,9 @@
                       {{ $t("spinner.sorry") }}
                     </span>
                   </div>
+                  <!-- <button class="btn planet-block-title m-0 pl-0 pl-sm-3 text-big"  @click="$nuxt.$emit('openHistoryPopup', true, index)">
+                    GAME HISTORY
+                  </button> -->
                 </div>
               </div>
             </div>
@@ -465,22 +466,5 @@ export default {
 
 .planet-block-border:after {
   content: none;
-}
-.btn-game {
-  width: auto;
-  @include media-breakpoint-up(sm) {
-    margin: auto;
-  }
-  @include media-breakpoint-up(lg) {
-    width: auto;
-  }
-  border: none;
-  font-size: 14px;
-  line-height: 14px;
-  background: #060718;
-  padding: 20px 34px;
-  background: -webkit-linear-gradient($warning-gradient);
-  -webkit-text-fill-color: transparent;
-  -webkit-background-clip: text;
 }
 </style>
