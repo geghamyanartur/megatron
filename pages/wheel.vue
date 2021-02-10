@@ -47,13 +47,34 @@ export default {
       await this.loadPlayer(this.address);
     }
   },
+  created() {
+    this.$nuxt.$on('bet', (item, index) => {
+      this.bet(item, index);
+    })
+  },
   methods: {
     ...mapActions({
       login: "auth/login",
       loadPlayer: "auth/loadPlayer",
       loadReferrals: "auth/loadReferrals",
     }),
-
+    async bet({ entry }, index) {
+      if (!this.address) this.$nuxt.$emit("openPopup");
+      try {
+        this.$nuxt.$emit("openWaitingPopup");
+        await this.$contracts
+          .drum(index)
+          .bet()
+          .send({
+            from: this.address,
+            callValue: this.$tronWeb().toSun(entry),
+          });
+        this.$nuxt.$emit("openWaitingPopup");
+      } catch (err) {
+        this.$nuxt.$emit("openWaitingPopup");
+        console.error(err);
+      }
+    },
   },
   watch: {
     address(to) {

@@ -587,7 +587,9 @@ input {
           border-width: 15px;
           border-style: solid;
           background-color: $dark;
-
+          // @include media-breakpoint-up(sm) {
+          //   border-width: 15px;
+          // }
           &:after,
           &:before {
             content: "";
@@ -620,10 +622,10 @@ input {
 
         &:nth-child(3) {
           background-color: #1e1b2e;
-          top: 10%;
-          bottom: 10%;
-          left: 10%;
-          right: 10%;
+          top: 11%;
+          bottom: 11%;
+          left: 11%;
+          right: 11%;
           width: auto;
           height: auto;
           overflow: hidden;
@@ -693,7 +695,7 @@ input {
               display: inline-block;
               font-size: 6px;
               transform: rotate(45deg) translate(49%, 235%);
-              
+
               & + .user-avatar-content {
                 transform: rotate(45deg) translate(-11%, -70%);
               }
