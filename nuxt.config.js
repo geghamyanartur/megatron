@@ -53,10 +53,14 @@ module.exports = {
         href: `/megatron.svg?v=${pkg.version}`,
       },
       {
+        rel: "apple-touch-icon",
+        href: `/apple-touch-icon.png?v=${pkg.version}`,
+      },
+      {
         rel: "icon",
         type: "image/png",
         sizes: "16x16",
-        href: `/megatron.svg?v=${pkg.version}`,
+        href: `/favicon-16x16.png?v=${pkg.version}`,
       },
       {
         rel: "stylesheet",

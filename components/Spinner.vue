@@ -202,54 +202,56 @@
                 </div>
               </div>
 
-              <div class="input-group mb-3">
-                <div class="input-group-button order-lg-2 order-3">
-                   
-                  <img
-                    v-if="address"
-                    :src="$identicon(address)"
-                    class="rounded-circle mr-3 d-inline-block"
-                    style="width: 32px"
-                  />
-                  <div v-if="!this.winner && this.players.length === 5" class="pt-3 d-inline-block">
-                    {{ $t("spinner.text") }}
-                    <!-- <button
+              <div class="d-xl-flex align-items-center order-lg-2 order-3">
+                <img
+                  v-if="address"
+                  :src="$identicon(address)"
+                  class="rounded-circle mr-3 d-inline-block"
+                  style="width: 32px"
+                />
+                <div
+                  v-if="!this.winner && this.players.length === 5"
+                  class="pt-3 d-inline-block"
+                >
+                  {{ $t("spinner.text") }}
+                  <!-- <button
                       class="btn-game"
                       @click="$nuxt.$emit('openHistoryPopup')"
                     >
                       {{ $t("spinner.button") }}
                     </button> -->
-                  </div>
-                  <button
-                    class="btn btn-sm font-weight-bold shadow-none border-0"
-                    :class="planet.btnClass"
-                    type="submit"
-                    v-else-if="!userNumber"
-                    :disabled="this.players.length === 5"
-                    @click="bet(planet)"
-
-                  >
-                    <span class="px-3">{{ $t("spinner.enter") }}</span>
-                  </button>
-                  
-                  <div v-else class="pt-3 d-inline-block">
-                    <span v-if="this.userNumber && !this.winner" class="mt-1">
-                      {{ $t("spinner.waiting") }}
-                    </span>
-                    <span
-                      v-else-if="this.userNumber === this.winner"
-                      class="text-success mt-1"
-                    >
-                      {{ $t("spinner.you_won") }} {{ planet.entry * 4 }} TRX
-                    </span>
-                    <span v-else class="text-danger mt-1">
-                      {{ $t("spinner.sorry") }}
-                    </span>
-                  </div>
-                  <button class="planet-block-title btn"  @click="$nuxt.$emit('openHistoryPopup', true, index)">
-                    GAME HISTORY {{planet.title}}
-                  </button>
                 </div>
+                <button
+                  class="btn btn-sm font-weight-bold shadow-none border-0"
+                  :class="planet.btnClass"
+                  type="submit"
+                  v-else-if="!userNumber"
+                  :disabled="this.players.length === 5"
+                  @click="bet(planet)"
+                >
+                  <span class="px-3">{{ $t("spinner.enter") }}</span>
+                </button>
+
+                <div v-else class="pt-3 d-inline-block">
+                  <span v-if="this.userNumber && !this.winner" class="mt-1">
+                    {{ $t("spinner.waiting") }}
+                  </span>
+                  <span
+                    v-else-if="this.userNumber === this.winner"
+                    class="text-success mt-1"
+                  >
+                    {{ $t("spinner.you_won") }} {{ planet.entry * 4 }} TRX
+                  </span>
+                  <span v-else class="text-danger mt-1">
+                    {{ $t("spinner.sorry") }}
+                  </span>
+                </div>
+                <button
+                  class="planet-block-title border-0 py-3 pl-xl-3 text-left pl-0 text-big mb-0 w-100"
+                  @click="$nuxt.$emit('openHistoryPopup', true, index)"
+                >
+                  GAME HISTORY {{ planet.title }}
+                </button>
               </div>
             </div>
           </div>
@@ -486,22 +488,5 @@ export default {
 
 .planet-block-border:after {
   content: none;
-}
-.btn-game {
-  width: auto;
-  @include media-breakpoint-up(sm) {
-    margin: auto;
-  }
-  @include media-breakpoint-up(lg) {
-    width: auto;
-  }
-  border: none;
-  font-size: 14px;
-  line-height: 14px;
-  background: #060718;
-  padding: 20px 34px;
-  background: -webkit-linear-gradient($warning-gradient);
-  -webkit-text-fill-color: transparent;
-  -webkit-background-clip: text;
 }
 </style>
