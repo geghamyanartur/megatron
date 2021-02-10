@@ -227,7 +227,7 @@
                   type="submit"
                   v-else-if="!userNumber"
                   :disabled="this.players.length === 5"
-                  @click="bet(planet)"
+                  @click="bet"
                 >
                   <span class="px-3">{{ $t("spinner.enter") }}</span>
                 </button>
@@ -250,7 +250,7 @@
                   class="planet-block-title border-0 py-3 pl-xl-3 text-left pl-0 text-big mb-0 w-100"
                   @click="$nuxt.$emit('openHistoryPopup', true, index)"
                 >
-                  GAME HISTORY {{ planet.title }}
+                  GAME HISTORY
                 </button>
               </div>
             </div>
@@ -320,22 +320,8 @@ export default {
         })
         .then((r) => Number(r));
     },
-    async bet({ entry }) {
-      if (!this.address) this.$nuxt.$emit("openPopup");
-      try {
-        this.$nuxt.$emit("openWaitingPopup");
-        await this.$contracts
-          .drum(this.index)
-          .bet()
-          .send({
-            from: this.address,
-            callValue: this.$tronWeb().toSun(entry),
-          });
-        this.$nuxt.$emit("openWaitingPopup");
-      } catch (err) {
-        this.$nuxt.$emit("openWaitingPopup");
-        console.error(err);
-      }
+    bet () {
+      this.$nuxt.$emit('bet', PLANETS[this.index], this.index)
     },
     async loadGame() {
       try {
