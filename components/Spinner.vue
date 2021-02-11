@@ -216,13 +216,14 @@
                   class="rounded-circle mr-3 d-inline-block"
                   style="width: 32px"
                 />
-                <div
+                <p class="small m-0" :class="`text-gradient-${planet.generalClass}`">Waiting for other participant to join...</p>
+                <!-- <div
                   v-if="!this.winner && this.players.length === 5"
                   class="pt-3 d-inline-block"
                 >
                   {{ $t("spinner.text") }}
-                </div>
-                <button
+                </div> -->
+                <!-- <button
                   class="btn btn-sm font-weight-bold shadow-none border-0"
                   :class="planet.btnClass"
                   type="submit"
@@ -230,9 +231,9 @@
                   :disabled="this.players.length === 5"
                 >
                   <span class="px-3">{{ $t("spinner.enter") }}</span>
-                </button>
+                </button> -->
 
-                <div v-else class="d-inline-block">
+                <!-- <div v-else class="d-inline-block">
                   <small v-if="this.userNumber && !this.winner" class="">
                     {{ $t("spinner.waiting") }}
                   </small>
@@ -245,7 +246,7 @@
                   <small v-else class="text-danger mt-1">
                     {{ $t("spinner.sorry") }}
                   </small>
-                </div>
+                </div> -->
                 <div class="ml-auto mr-sm-0 mr-auto text-sm-left">
                   <button
                     class="border-0 my-3 text-left p-0 mb-0 small bg-transparent"

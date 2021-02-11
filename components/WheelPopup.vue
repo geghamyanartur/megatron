@@ -13,7 +13,7 @@
                 <img src="~/assets/images/icon/closep.svg" />
               </button>
               <div class="w-50 text-center mx-auto">
-                <div class="square-block">
+                <div class="square-block rounded-circle">
                     <img src="~/assets/images/wheel.svg" class="square-img">
                 </div>
               </div>
@@ -93,8 +93,20 @@ export default {
   top: 70px;
   max-width: 343px;
   margin: 0 auto;
+  position: relative;
   @include media-breakpoint-up(sm) {
     max-width: 512px;
+  }
+  &:after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: -4px;
+    bottom: -4px;
+    border-radius: inherit;
+    z-index: -1;
+    background:linear-gradient($warning-gradient);
   }
 }
 
@@ -116,6 +128,22 @@ export default {
   .square {
     &-block {
       margin-top: -50%;
+      &::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 6px;
+    padding-bottom: 100%;
+    right: 6px;
+    top: 6px;
+    bottom: 6px;
+    background:linear-gradient($orange-gradient);
+    border-radius: inherit;
+    z-index: -1;
+      }
+  }
+  &-img {
+    position: relative;
   }
 }
 
