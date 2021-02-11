@@ -42,7 +42,7 @@
                       </td>
                       <td>
                         <span
-                          class="text-uppercase text-gradient-warning-border"
+                          class="text-uppercase text-gradient-orange-border"
                         >
                           {{ $t("partners.address") }}
                         </span>
@@ -58,7 +58,7 @@
                       </td>
                       <td>
                         <span
-                          class="text-uppercase text-gradient-warning-border"
+                          class="text-uppercase text-gradient-orange-border"
                         >
                           {{ ref.investor.slice(0, 5) }}
                           ...

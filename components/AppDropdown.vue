@@ -1,7 +1,7 @@
 <template>
   <div class="dropdown-address-content" v-click-outside="handle">
     <button
-      class="text-gradient-warning-border mb-0 shadow-none btn p-0 border-0"
+      class="text-gradient-orange-border mb-0 shadow-none btn p-0 border-0"
       @click="toggleDropdown"
     >
       <small>
@@ -42,7 +42,7 @@
         <div class="dropdown-address-wallet pt-4 mt-4 pt-lg-0 text-center">
           <p class="font-weight-bold">{{ $t("appDropdown.balance") }}</p>
           <div class="d-flex justify-content-center">
-            <p class="text-gradient-warning pr-3">
+            <p class="text-gradient-orange pr-3">
               12,983,290 <br />
               MTR
             </p>

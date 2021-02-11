@@ -209,7 +209,7 @@
                 </div>
               </div>
 
-              <div class="d-xl-flex align-items-center order-lg-2 order-3 mt-3">
+              <div class="d-sm-flex align-items-center text-center order-lg-2 order-3 mt-3">
                 <img
                   v-if="address"
                   :src="$identicon(address)"
@@ -246,13 +246,16 @@
                     {{ $t("spinner.sorry") }}
                   </small>
                 </div>
-                <!-- <button
-                  class="planet-block-title border-0 py-3 pl-xl-3 text-left pl-0 text-big mb-0 w-100"
-                  @click="$nuxt.$emit('openHistoryPopup', true, index)"
-                  type="button"
-                >
-                  GAME HISTORY
-                </button> -->
+                <div class="ml-auto mr-sm-0 mr-auto text-sm-left">
+                  <button
+                    class="border-0 my-3 text-left p-0 mb-0 small bg-transparent"
+                    :class="`text-gradient-${planet.generalClass}-border`"
+                    @click="$nuxt.$emit('openHistoryPopup', true, index)"
+                    type="button"
+                  >
+                    HISTORY
+                  </button> 
+                </div>
               </div>
             </div>
           </div>
@@ -379,6 +382,10 @@ export default {
   }
 
   .card {
-    margin-top: 25%;
+    margin-top: 30%;
+
+    @include media-breakpoint-up(lg) {
+      margin-top: 10%;
+    }
   }
 </style>

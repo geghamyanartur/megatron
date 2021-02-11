@@ -9,7 +9,7 @@
             </h2>
           </div>
           <div>
-            <h2 class="text-gradient-warning font-helvetica-bold mb-4">
+            <h2 class="text-gradient-orange font-helvetica-bold mb-4">
               {{ $t("faqSection.look_here") }}
             </h2>
           </div>

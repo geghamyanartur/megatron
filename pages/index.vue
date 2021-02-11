@@ -12,7 +12,7 @@
           </button> -->
           <h1 class="top-block-title animate__animated animate__fadeInUp">
             {{ $t("header.get") }}
-            <span class="text-gradient-warning"> 1.5% - 4% </span>
+            <span class="text-gradient-orange"> 1.5% - 4% </span>
             {{ $t("header.per_day") }}
           </h1>
           <p class="top-block-text animate__animated animate__fadeInUp">
@@ -68,7 +68,7 @@
               </p>
               <nuxt-link
                 to="/leaderboard"
-                class="text-gradient-warning-border mb-3 btn-sm p-0 border-0 text-capitalize"
+                class="text-gradient-orange-border mb-3 btn-sm p-0 border-0 text-capitalize"
               >
                 {{ $t("header.leaderboard") }}
               </nuxt-link>
@@ -78,7 +78,7 @@
                   <countdown :initial-time="stats.secsUntilRewards" />
                 </div>
                 <div
-                  class="top-block-border second-footer text-gradient-warning"
+                  class="top-block-border second-footer text-gradient-orange"
                 >
                   <span class="time-item">{{ $t("header.time.hour") }}</span>
                   <span class="time-item">{{ $t("header.time.min") }}</span>
@@ -174,7 +174,7 @@
                   <div>
                     <nuxt-link
                       to="/dashboard"
-                      class="text-gradient-warning-border text-capitalize mb-3 pb-1"
+                      class="text-gradient-orange-border text-capitalize mb-3 pb-1"
                     >
                       {{ $t("card.dashboard") }}
                     </nuxt-link>

@@ -35,7 +35,7 @@
             </div>
             <div class="modal-body">
               <div class="text-center">
-                <h3 class="text-gradient-warning text-center mt-4">
+                <h3 class="text-gradient-orange text-center mt-4">
                   Try your luck &<br />
                   win 400% TRX instantly
                 </h3>

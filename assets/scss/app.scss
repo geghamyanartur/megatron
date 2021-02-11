@@ -333,14 +333,71 @@ input {
   &-gradient {
 
     &-danger {
-      background: linear-gradient($danger-gradient);
+
+      &,
+      &-border {
+        background: linear-gradient($danger-gradient);
+      }
+
+      &-border {
+        border-bottom: 1px solid $danger !important;
+      }
     }
 
-    &-secondary {
-      background: linear-gradient(#e6faff 15.02%, #d2e3fe 44%, #aab1fd 98%);
+    &-primary {
+
+      &,
+      &-border {
+        background: linear-gradient($primary-gradient);
+      }
+
+      &-border {
+        border-bottom: 1px solid $primary !important;
+      }
+    }
+
+    &-slate {
+
+      &,
+      &-border {
+        background: linear-gradient($slate-gradient);
+      }
+
+      &-border {
+        border-bottom: 1px solid $slate !important;
+      }
+    }
+
+    &-info {
+
+      &,
+      &-border {
+        background: linear-gradient($info-gradient);
+      }
+
+      &-border {
+        border-bottom: 1px solid $info !important;
+      }
     }
 
     &-warning {
+      display: block !important;
+
+      @include media-breakpoint-up(sm) {
+        display: inline-block !important;
+      }
+
+      &,
+      &-border {
+        background: linear-gradient($warning-gradient);
+      }
+
+      &-border {
+        border-bottom: 1px solid $warning !important;
+      }
+    }
+
+    &-orange {
       display: block !important;
 
       @include media-breakpoint-up(sm) {
@@ -353,19 +410,31 @@ input {
       }
 
       &-border {
-        border-radius: 0 !important;
         border-bottom: 1px solid $orange !important;
-        text-decoration: none !important;
       }
     }
 
     &-danger,
+    &-danger-border,
     &-warning,
     &-warning-border,
-    &-secondary {
+    &-orange,
+    &-orange-border,
+    &-danger,
+    &-danger-border,
+    &-slate,
+    &-slate-border,
+    &-info,
+    &-info-border,
+    &-primary,
+    &-primary-border {
       display: inline-block;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      &-border {
+        border-radius: 0 !important;
+        text-decoration: none !important;
+      }
     }
   }
 }

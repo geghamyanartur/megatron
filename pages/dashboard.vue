@@ -74,7 +74,7 @@
                         {{ $t("dashboard.address") }}
                       </td>
                       <td>
-                        <span class="text-gradient-warning-border">
+                        <span class="text-gradient-orange-border">
                           {{ address.slice(0, 6) }}....{{
                             address.slice(-4, address.length)
                           }}
@@ -99,7 +99,7 @@
                         {{ $t("dashboard.income") }}
                       </td>
                       <td>
-                        <span class="text-gradient-warning">
+                        <span class="text-gradient-orange">
                           <i-count-up
                             :delay="1000"
                             :end-val="Number(player.income)"
@@ -143,7 +143,7 @@
                         {{ $t("dashboard.reffer") }}
                       </td>
                       <td>
-                        <span class="text-gradient-warning-border">
+                        <span class="text-gradient-orange-border">
                           {{ player.referrer.slice(0, 6) }}....{{
                             player.referrer.slice(-4, address.length)
                           }}

@@ -16,7 +16,7 @@
                       <countdown :initial-time="stats.secsUntilRewards" />
                     </div>
                     <div
-                      class="top-block-border second-footer text-gradient-warning w-100"
+                      class="top-block-border second-footer text-gradient-orange w-100"
                     >
                       <span class="time-item">{{
                         $t("header.time.hour")
@@ -45,7 +45,7 @@
                       </div>
                     </div>
                     <div
-                      class="top-block-border second-footer text-gradient-warning"
+                      class="top-block-border second-footer text-gradient-orange"
                     >
                       <i-count-up
                         :delay="1000"
@@ -84,7 +84,7 @@
                     <table class="table table-statistics mb-0">
                       <tr v-for="l in topSponsors[index]" :key="l.id">
                         <td class="font-weight-normal">
-                          <span class="text-gradient-warning-border">
+                          <span class="text-gradient-orange-border">
                             {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
                           </span>
                         </td>
@@ -113,7 +113,7 @@
                     <table class="table table-statistics mb-0">
                       <tr v-for="l in topInvestors[index]" :key="l.id">
                         <td class="font-weight-normal">
-                          <span class="text-gradient-warning-border">
+                          <span class="text-gradient-orange-border">
                             {{ l.addr.slice(0, 6) }}....{{ l.addr.slice(-4) }}
                           </span>
                         </td>
