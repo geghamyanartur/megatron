@@ -14,35 +14,21 @@
               </button>
               <div class="w-50 text-center mx-auto">
                 <div class="square-block">
-                  <div class="square-box"></div>
-
-                  <div class="square-box">
-                    <div v-for="n in 5" :key="n" class="user-number">
-                      {{ n }}
-                    </div>
-                  </div>
-
-                  <div class="square-box">
-                    <div v-for="n in 5" :key="n" class="polygon">
-                      <p class="mb-2 user-address"></p>
-                      <div class="user-avatar-content square-block">
-                        <img class="user-avatar square-img" />
-                      </div>
-                    </div>
-                  </div>
+                    <img src="~/assets/images/wheel.svg" class="square-img">
                 </div>
               </div>
-            </div>
+            </div> 
             <div class="modal-body">
               <div class="text-center">
-                <h3 class="text-gradient-orange text-center mt-4">
-                  Try your luck &<br />
-                  win 400% TRX instantly
+                <h3 class="text-center mx-auto text-uppercase w-75">
+                  <span class="text-gradient-orange font-weight-bold">Try your luck </span> 
+                  <span class="text-white">&</span>
+                  <span class="text-gradient-orange font-weight-bold">win 400% TRX instantly</span>
                 </h3>
               </div>
               <div class="text-center">
                 <button
-                  class="btn btn-danger-second btn-unlock-wallet rounded font-weight-bold mt-5"
+                  class="btn btn-danger-second btn-unlock-wallet rounded font-weight-bold mt-4"
                   @click="
                     $nuxt.$emit('openWheelPopup');
                     $router.push('/wheel');
@@ -78,9 +64,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/_wheel.scss';
 
-// Animation
 .show {
   display: block;
   z-index: 9999;
