@@ -13,7 +13,7 @@
                 <img src="~/assets/images/icon/closep.svg" />
               </button>
               <div class="w-50 text-center mx-auto">
-                <div class="square-block" :class="wheelClass">
+                <div class="square-block">
                   <div class="square-box"></div>
 
                   <div class="square-box">
@@ -25,7 +25,6 @@
                   <div class="square-box">
                     <div v-for="n in 5" :key="n" class="polygon">
                       <p class="mb-2 user-address">
-                        <small>11hugy56</small>
                       </p>
                       <div class="user-avatar-content square-block">
                         <img class="user-avatar square-img" />
@@ -38,13 +37,14 @@
             <div class="modal-body">
               <div class="text-center">
                 <h3 class="text-gradient-warning text-center mt-4">
-                  Try your luck & 
-                  win 400% instantly
+                  Try your luck &<br />
+                  win 400% TRX instantly
                 </h3>
               </div>
               <div class="text-center">
                 <button
                   class="btn btn-danger-second btn-unlock-wallet rounded font-weight-bold mt-5"
+                  @click="$nuxt.$emit('openWheelPopup'); $router.push('/wheel')"
                   type="button"
                 >
                   TRY NOW
@@ -131,7 +131,7 @@ export default {
   }
 }
 .modal-body {
-    padding-bottom: 50px;
+  padding-bottom: 50px;
 }
 .modal-title {
   font-size: 16px;
@@ -215,7 +215,7 @@ export default {
   .square {
     &-block {
       margin-top: -50%;
-      
+
       .user {
         &-avatar {
           border-radius: 50%;

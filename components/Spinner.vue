@@ -17,17 +17,17 @@
 
               <div class="square-box">
                 <div v-for="n in 5" :key="n" class="polygon">
-                  <p class="mb-2 user-address" v-if="players[n - 2]">
+                  <p class="mb-2 user-address" v-if="players[n - 1]">
                     <small
-                      >{{ players[n - 2].slice(0, 5) }}...{{
-                        players[n - 2].slice(-5)
+                      >{{ players[n - 1].slice(0, 5) }}...{{
+                        players[n - 1].slice(-5)
                       }}</small
                     >
                   </p>
                   <div class="user-avatar-content square-block">
                     <img
-                      v-if="players[n - 2]"
-                      :src="$identicon(players[n - 2])"
+                      v-if="players[n - 1]"
+                      :src="$identicon(players[n - 1])"
                       class="user-avatar square-img"
                     />
                   </div>
@@ -202,7 +202,7 @@
                 </div>
               </div>
 
-              <div class="d-xl-flex align-items-center order-lg-2 order-3">
+              <div class="d-xl-flex align-items-center order-lg-2 order-3 mt-3">
                 <img
                   v-if="address"
                   :src="$identicon(address)"
@@ -214,12 +214,6 @@
                   class="pt-3 d-inline-block"
                 >
                   {{ $t("spinner.text") }}
-                  <!-- <button
-                      class="btn-game"
-                      @click="$nuxt.$emit('openHistoryPopup')"
-                    >
-                      {{ $t("spinner.button") }}
-                    </button> -->
                 </div>
                 <button
                   class="btn btn-sm font-weight-bold shadow-none border-0"
@@ -227,31 +221,31 @@
                   type="submit"
                   v-else-if="!userNumber"
                   :disabled="this.players.length === 5"
-                  @click="bet"
                 >
                   <span class="px-3">{{ $t("spinner.enter") }}</span>
                 </button>
 
-                <div v-else class="pt-3 d-inline-block">
-                  <span v-if="this.userNumber && !this.winner" class="mt-1">
+                <div v-else class="d-inline-block">
+                  <small v-if="this.userNumber && !this.winner" class="">
                     {{ $t("spinner.waiting") }}
-                  </span>
-                  <span
+                  </small>
+                  <small
                     v-else-if="this.userNumber === this.winner"
                     class="text-success mt-1"
                   >
                     {{ $t("spinner.you_won") }} {{ planet.entry * 4 }} TRX
-                  </span>
-                  <span v-else class="text-danger mt-1">
+                  </small>
+                  <small v-else class="text-danger mt-1">
                     {{ $t("spinner.sorry") }}
-                  </span>
+                  </small>
                 </div>
-                <button
+                <!-- <button
                   class="planet-block-title border-0 py-3 pl-xl-3 text-left pl-0 text-big mb-0 w-100"
                   @click="$nuxt.$emit('openHistoryPopup', true, index)"
+                  type="button"
                 >
                   GAME HISTORY
-                </button>
+                </button> -->
               </div>
             </div>
           </div>
@@ -319,9 +313,6 @@ export default {
           from: "THHtQS5UG3vSMnp3cSEdpMLVVBBvBVd94F",
         })
         .then((r) => Number(r));
-    },
-    bet () {
-      this.$nuxt.$emit('bet', PLANETS[this.index], this.index)
     },
     async loadGame() {
       try {

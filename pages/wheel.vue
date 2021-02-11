@@ -17,6 +17,7 @@
                 v-for="(planet, index) in PLANETS"
                 :key="index"
                 :index="index"
+                @enter="bet(planet, index)"
               />
             </div>
           </div>
@@ -47,11 +48,6 @@ export default {
       await this.loadPlayer(this.address);
     }
   },
-  created() {
-    this.$nuxt.$on('bet', (item, index) => {
-      this.bet(item, index);
-    })
-  },
   methods: {
     ...mapActions({
       login: "auth/login",
@@ -59,7 +55,10 @@ export default {
       loadReferrals: "auth/loadReferrals",
     }),
     async bet({ entry }, index) {
-      if (!this.address) this.$nuxt.$emit("openPopup");
+      if (!this.address) {
+        this.$nuxt.$emit("openPopup");
+        return;
+      }
       try {
         this.$nuxt.$emit("openWaitingPopup");
         await this.$contracts

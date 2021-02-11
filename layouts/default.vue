@@ -37,12 +37,12 @@
     <waiting-popup v-model="isWaiting" :open="openWaitingPopup" />
 
     <wheel-popup v-model="isWheel" :open="openWheelPopup" />
-    
-    <history-popup 
+
+    <!-- <history-popup
       v-model="isOpenHistoryPopup"
       :index="indexOfHistoryPopup"
       :open="openHistoryPopup"
-    />
+    /> -->
   </div>
 </template>
 
@@ -60,7 +60,7 @@ export default {
       isWheel: false,
       upgrading: false,
       isOpenHistoryPopup: false,
-      indexOfHistoryPopup: '',
+      indexOfHistoryPopup: null,
     };
   },
   mixins: [player],
@@ -117,7 +117,7 @@ export default {
       this.isOpenHistoryPopup = isOpened;
     })
   },
-  
+
   beforeDestroy() {
     if (this.interval) {
       clearInterval(this.interval);
