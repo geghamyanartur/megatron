@@ -132,6 +132,7 @@
         </div>
       </div>
     </section>
+
     <section class="hero-block">
       <div class="container">
         <div class="row">
@@ -189,6 +190,38 @@
 
     <transformer @claim-all="claimAll" />
 
+    <section class="wheel-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 m-auto px-lg-4">
+            <div class="card shadow-danger flex-lg-row align-items-center">
+              <div
+                class="card-body d-flex flex-xl-row flex-column justify-content-xl-start justify-content-center align-items-center"
+              >
+                <div class="col-3"></div>
+                <div
+                  class="text-xl-left text-center text-uppercase mr-xl-5 my-3"
+                >
+                  <h2 class="">Try your luck &</h2>
+                  <h2 class="text-gradient-orange font-weight-bold">
+                    win 400% TRX
+                  </h2>
+                  <h2>instantly</h2>
+                </div>
+                <div class="ml-xl-2 mb-3 mt-xl-3">
+                  <button
+                    class="btn btn-danger-second text-nowrap px-5 rounded text-uppercase font-helvetica-book"
+                  >
+                    try Now!
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <faq-section id="faq" />
   </section>
 </template>
@@ -216,7 +249,7 @@ export default {
     }
     this.loadStats();
     this.scrollToHashElement(window.location.hash);
-    this.$nuxt.$emit('openWheelPopup');
+    this.$nuxt.$emit("openWheelPopup");
   },
 
   methods: {
@@ -339,5 +372,19 @@ export default {
 
 .top-block-border {
   min-width: 290px;
+}
+
+.wheel-section {
+  margin-bottom: 100px;
+  @include media-breakpoint-up(md) {
+    margin-bottom: 260px;
+  }
+  .card {
+    @include media-breakpoint-up(md) {
+      background-image: url("~assets/images/half-wheel.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+  }
 }
 </style>
