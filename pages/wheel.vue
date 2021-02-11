@@ -12,7 +12,7 @@
       <section class="planet-block">
         <div class="container">
           <div class="row">
-            <div class="col-12">
+            <div class="col-lg-12 col-md-9 m-auto">
               <spinner
                 v-for="(planet, index) in PLANETS"
                 :key="index"

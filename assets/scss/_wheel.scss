@@ -32,35 +32,35 @@
         &-number {
           position: absolute;
           color: white;
-          font-size: 10px;
+          font-size: 9px;
           &:nth-child(1) {
             top: 16%;
-            left: 22%;
-            transform: rotate(-35deg);
+            left: 23%;
+            transform: rotate(-39deg);
           }
 
           &:nth-child(2) {
-            top: 14%;
-            right: 25%;
-            transform: rotate(45deg);
+            top: 12%;
+            right: 26%;
+            transform: rotate(35deg);
           }
 
           &:nth-child(3) {
             top: 61%;
-            right: 9%;
-            transform: rotate(98deg);
+            right: 10%;
+            transform: rotate(107deg);
           }
 
           &:nth-child(4) {
-            bottom: 5%;
-            right: 49%;
+            top: 88.5%;
+            left: 49%;
             transform: rotate(180deg);
           }
 
           &:nth-child(5) {
             top: 61%;
-            left: 9%;
-            transform: rotate(-111deg);
+            left: 10%;
+            transform: rotate(-107deg);
           }
 
           

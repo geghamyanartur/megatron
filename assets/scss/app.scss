@@ -584,12 +584,12 @@ input {
 
       &-box {
         &:first-child {
-          border-width: 15px;
+          border-width: 12px;
           border-style: solid;
           background-color: $dark;
-          // @include media-breakpoint-up(sm) {
-          //   border-width: 15px;
-          // }
+          @include media-breakpoint-up(sm) {
+            border-width: 15px;
+          }
           &:after,
           &:before {
             content: "";

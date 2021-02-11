@@ -4,14 +4,14 @@
       <div class="card-body">
         <div class="row justify-content-end">
           <div
-            class="col-xl-4 col-lg-5 col-md-7 col-sm-9 col-10 text-center mx-auto"
+            class="col-xl-4 col-lg-5 col-md-8 col-sm-9 px-sm-2 px-lg-3 text-center mx-auto"
           >
             <div class="square-block" :class="wheelClass">
               <div class="square-box"></div>
 
               <div class="square-box">
                 <div v-for="n in 5" :key="n" class="user-number">
-                  {{ -(n - 6) }}
+                  {{ n }}
                 </div>
               </div>
 
@@ -36,13 +36,14 @@
             </div>
           </div>
           <div class="col-lg-7 col-sm-10 mx-auto">
-            <div class="planet-block-border pr-lg-5">
+            <div class="planet-block-border pr-lg-5 pl-3 pl-sm-0">
               <h5 class="planet-block-title">
                 {{ planet.title }} {{ $t("spinner.wheel") }}
               </h5>
-              <div class="planet-block-group justify-content-between">
-                <div class="mr-2">
+              <div class="flex-sm-row flex-column planet-block-group justify-content-between">
+                <div class="d-flex flex-sm-column mr-2">
                   <svg
+                    class="mr-2 mb-2"
                     width="20"
                     height="20"
                     viewBox="0 0 20 20"
@@ -68,19 +69,22 @@
                       </linearGradient>
                     </defs>
                   </svg>
-                  <p class="mb-0">{{ $t("spinner.entry") }}</p>
-                  <p class="planet-block-border-text">
-                    <i-count-up
-                      class="font-weight-bold"
-                      :delay="1000"
-                      :end-val="planet.entry"
-                      :options="{ separator: ',' }"
-                    />
-                    TRX
-                  </p>
+                  <div>
+                    <p class="mb-0">{{ $t("spinner.entry") }}</p>
+                    <p class="planet-block-border-text">
+                      <i-count-up
+                        class="font-weight-bold"
+                        :delay="1000"
+                        :end-val="planet.entry"
+                        :options="{ separator: ',' }"
+                      />
+                      TRX
+                    </p>
+                  </div>
                 </div>
-                <div class="mr-2">
-                  <svg
+                <div class="d-flex flex-sm-column mr-2">
+                  <svg 
+                    class="mr-2 mb-2"
                     width="20"
                     height="20"
                     viewBox="0 0 20 20"
@@ -106,20 +110,22 @@
                       </linearGradient>
                     </defs>
                   </svg>
-
-                  <p class="mb-0">{{ $t("spinner.prize") }}</p>
-                  <p class="planet-block-border-text">
-                    <i-count-up
-                      class="font-weight-bold"
-                      :delay="1000"
-                      :end-val="planet.entry * 4"
-                      :options="{ separator: ',' }"
-                    />
-                    TRX
-                  </p>
+                  <div>
+                    <p class="mb-0">{{ $t("spinner.prize") }}</p>
+                    <p class="planet-block-border-text">
+                      <i-count-up
+                        class="font-weight-bold"
+                        :delay="1000"
+                        :end-val="planet.entry * 4"
+                        :options="{ separator: ',' }"
+                      />
+                      TRX
+                    </p>
+                  </div>
                 </div>
-                <div class="">
+                <div class="d-flex flex-sm-column">
                   <svg
+                    class="mr-2 mb-2"
                     width="20"
                     height="18"
                     viewBox="0 0 20 18"
@@ -193,12 +199,13 @@
                       </linearGradient>
                     </defs>
                   </svg>
-
-                  <p class="mb-0">{{ $t("spinner.user") }}</p>
-                  <p class="planet-block-border-text">
-                    <span class="font-weight-bold">{{ players.length }}</span
-                    >/5
-                  </p>
+                  <div>
+                    <p class="mb-0">{{ $t("spinner.user") }}</p>
+                    <p class="planet-block-border-text">
+                      <span class="font-weight-bold">{{ players.length }}</span
+                      >/5
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -369,5 +376,9 @@ export default {
         margin-bottom: -30px;
       }
     }
+  }
+
+  .card {
+    margin-top: 25%;
   }
 </style>
