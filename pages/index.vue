@@ -216,7 +216,7 @@ export default {
     }
     this.loadStats();
     this.scrollToHashElement(window.location.hash);
-    // this.$nuxt.$emit('openWheelPopup');
+    this.$nuxt.$emit('openWheelPopup');
   },
 
   methods: {

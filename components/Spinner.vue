@@ -11,7 +11,7 @@
 
               <div class="square-box">
                 <div v-for="n in 5" :key="n" class="user-number">
-                  {{ n }}
+                  {{ -(n - 6) }}
                 </div>
               </div>
 
