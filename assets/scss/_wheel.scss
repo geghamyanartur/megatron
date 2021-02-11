@@ -33,6 +33,7 @@
           position: absolute;
           color: white;
           font-size: 9px;
+          
           &:nth-child(1) {
             top: 16%;
             left: 23%;
@@ -40,9 +41,9 @@
           }
 
           &:nth-child(2) {
-            top: 12%;
+            top: 14%;
             right: 26%;
-            transform: rotate(35deg);
+            transform: rotate(29deg);
           }
 
           &:nth-child(3) {
