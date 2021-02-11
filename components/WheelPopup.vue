@@ -106,7 +106,7 @@ export default {
     bottom: -4px;
     border-radius: inherit;
     z-index: -1;
-    background:linear-gradient($warning-gradient);
+    background:linear-gradient($orange-gradient);
   }
 }
 
@@ -130,13 +130,12 @@ export default {
       margin-top: -50%;
       &::after {
     content: "";
-    display: block;
     position: absolute;
-    left: 6px;
     padding-bottom: 100%;
-    right: 6px;
-    top: 6px;
-    bottom: 6px;
+    left: -2px;
+    right: -2px;
+    top: -2px;
+    bottom: -2px;
     background:linear-gradient($orange-gradient);
     border-radius: inherit;
     z-index: -1;
@@ -144,6 +143,10 @@ export default {
   }
   &-img {
     position: relative;
+    left: -2px;
+    right: -2px;
+    top: -2px;
+    bottom: -2px;
   }
 }
 
