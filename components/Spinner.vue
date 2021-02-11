@@ -209,31 +209,31 @@
                 </div>
               </div>
 
-              <div class="d-sm-flex align-items-center text-center order-lg-2 order-3 mt-3">
+              <div class="d-lg-flex align-items-center text-center order-lg-2 order-3 mt-3">
                 <img
                   v-if="address"
                   :src="$identicon(address)"
-                  class="rounded-circle mr-3 d-inline-block"
+                  class="rounded-circle mr-lg-3 mb-2 d-inline-block"
                   style="width: 32px"
                 />
-                <p class="small m-0" :class="`text-gradient-${planet.generalClass}`">Waiting for other participant to join...</p>
-                <!-- <div
+                <!-- <p class="planet-block-border-text small m-0">Waiting for other participant to join...</p> -->
+                <div
                   v-if="!this.winner && this.players.length === 5"
                   class="pt-3 d-inline-block"
                 >
                   {{ $t("spinner.text") }}
-                </div> -->
-                <!-- <button
-                  class="btn btn-sm font-weight-bold shadow-none border-0"
+                </div>
+                <button
+                  class="btn btn-sm font-weight-bold shadow-none border-0 mr-lg-2"
                   :class="planet.btnClass"
                   type="submit"
                   v-else-if="!userNumber"
                   :disabled="this.players.length === 5"
                 >
                   <span class="px-3">{{ $t("spinner.enter") }}</span>
-                </button> -->
+                </button>
 
-                <!-- <div v-else class="d-inline-block">
+                <div v-else class="d-inline-block">
                   <small v-if="this.userNumber && !this.winner" class="">
                     {{ $t("spinner.waiting") }}
                   </small>
@@ -246,8 +246,8 @@
                   <small v-else class="text-danger mt-1">
                     {{ $t("spinner.sorry") }}
                   </small>
-                </div> -->
-                <div class="ml-auto mr-sm-0 mr-auto text-sm-left">
+                </div>
+                <div class="ml-auto mr-sm-0 mr-auto text-lg-left">
                   <button
                     class="border-0 my-3 text-left p-0 mb-0 small bg-transparent"
                     :class="`text-gradient-${planet.generalClass}-border`"
