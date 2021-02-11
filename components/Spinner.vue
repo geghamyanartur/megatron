@@ -359,24 +359,7 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-.shadow-danger {
-  .planet-block-border-text {
-    color: $danger;
-    opacity: 0.8;
-  }
-  path {
-    opacity: 0.8;
-  }
-}
-.card {
-  &-body {
-    @include media-breakpoint-up(lg) {
-      height: 310px;
-    }
-    @include media-breakpoint-up(xl) {
-      height: 273px;
-    }
-  }
+@import '@/assets/scss/_wheel.scss';
 
   .square {
     &-block {
@@ -385,85 +368,6 @@ export default {
         margin-top: -30px;
         margin-bottom: -30px;
       }
-      .user {
-        &-avatar {
-          border-radius: 50%;
-          width: 90%;
-          height: 90%;
-        }
-        &-number {
-          position: absolute;
-          color: white;
-          font-size: 10px;
-
-          &:nth-child(1) {
-            top: 15%;
-            right: 26%;
-            transform: rotate(45deg);
-          }
-          &:nth-child(2) {
-            top: 61%;
-            right: 11%;
-            transform: rotate(107deg);
-          }
-          &:nth-child(3) {
-            bottom: 7%;
-            right: 49%;
-            transform: rotate(180deg);
-          }
-          &:nth-child(4) {
-            top: 61%;
-            left: 11%;
-            transform: rotate(-111deg);
-          }
-          &:nth-child(5) {
-            top: 17%;
-            left: 23%;
-            transform: rotate(-41deg);
-          }
-        }
-      }
-      &.win {
-        &-1 {
-          & .square-box:not(:first-child) {
-            transform: rotate(324deg) !important;
-            animation-play-state: paused;
-          }
-        }
-        &-2 {
-          & .square-box:not(:first-child) {
-            transform: rotate(252deg) !important;
-            animation-play-state: paused;
-          }
-        }
-        &-3 {
-          & .square-box:not(:first-child) {
-            transform: rotate(180deg) !important;
-            animation-play-state: paused;
-          }
-        }
-        &-4 {
-          & .square-box:not(:first-child) {
-            transform: rotate(108deg) !important;
-            animation-play-state: paused;
-          }
-        }
-        &-5 {
-          & .square-box:not(:first-child) {
-            transform: rotate(40deg) !important;
-            animation-play-state: paused;
-          }
-        }
-      }
-    }
-    &-box {
-      transition: 1s;
-      border-radius: 50%;
     }
   }
-}
-
-.planet-block-border:after {
-  content: none;
-}
 </style>

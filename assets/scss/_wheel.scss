@@ -1,0 +1,116 @@
+.shadow-danger {
+  .planet-block-border-text {
+    color: $danger;
+    opacity: 0.8;
+  }
+
+  path {
+    opacity: 0.8;
+  }
+}
+
+.card {
+  &-body {
+    @include media-breakpoint-up(lg) {
+      height: 310px;
+    }
+
+    @include media-breakpoint-up(xl) {
+      height: 273px;
+    }
+  }
+
+  .square {
+    &-block {
+      .user {
+        &-avatar {
+          border-radius: 50%;
+          width: 90%;
+          height: 90%;
+        }
+
+        &-number {
+          position: absolute;
+          color: white;
+          font-size: 10px;
+
+          &:nth-child(1) {
+            top: 14%;
+            right: 25%;
+            transform: rotate(45deg);
+          }
+
+          &:nth-child(2) {
+            top: 61%;
+            right: 9%;
+            transform: rotate(98deg);
+          }
+
+          &:nth-child(3) {
+            bottom: 5%;
+            right: 49%;
+            transform: rotate(180deg);
+          }
+
+          &:nth-child(4) {
+            top: 61%;
+            left: 9%;
+            transform: rotate(-111deg);
+          }
+
+          &:nth-child(5) {
+            top: 16%;
+            left: 22%;
+            transform: rotate(-35deg);
+          }
+        }
+      }
+
+      &.win {
+        &-1 {
+          & .square-box:not(:first-child) {
+            transform: rotate(324deg) !important;
+            animation-play-state: paused;
+          }
+        }
+
+        &-2 {
+          & .square-box:not(:first-child) {
+            transform: rotate(252deg) !important;
+            animation-play-state: paused;
+          }
+        }
+
+        &-3 {
+          & .square-box:not(:first-child) {
+            transform: rotate(180deg) !important;
+            animation-play-state: paused;
+          }
+        }
+
+        &-4 {
+          & .square-box:not(:first-child) {
+            transform: rotate(108deg) !important;
+            animation-play-state: paused;
+          }
+        }
+
+        &-5 {
+          & .square-box:not(:first-child) {
+            transform: rotate(40deg) !important;
+            animation-play-state: paused;
+          }
+        }
+      }
+    }
+
+    &-box {
+      transition: 1s;
+      border-radius: 50%;
+    }
+  }
+}
+
+.planet-block-border:after {
+  content: none;
+}

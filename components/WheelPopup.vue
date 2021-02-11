@@ -24,8 +24,7 @@
 
                   <div class="square-box">
                     <div v-for="n in 5" :key="n" class="polygon">
-                      <p class="mb-2 user-address">
-                      </p>
+                      <p class="mb-2 user-address"></p>
                       <div class="user-avatar-content square-block">
                         <img class="user-avatar square-img" />
                       </div>
@@ -44,7 +43,10 @@
               <div class="text-center">
                 <button
                   class="btn btn-danger-second btn-unlock-wallet rounded font-weight-bold mt-5"
-                  @click="$nuxt.$emit('openWheelPopup'); $router.push('/wheel')"
+                  @click="
+                    $nuxt.$emit('openWheelPopup');
+                    $router.push('/wheel');
+                  "
                   type="button"
                 >
                   TRY NOW
@@ -76,6 +78,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@import '@/assets/scss/_wheel.scss';
+
 // Animation
 .show {
   display: block;
@@ -120,181 +124,15 @@ export default {
     top: 45px;
     padding: 0;
     margin-right: 0;
-
-    & svg {
-      height: 30px;
-      width: 24px;
-      @include media-breakpoint-up(md) {
-        width: 34px;
-      }
-    }
   }
 }
 .modal-body {
   padding-bottom: 50px;
 }
-.modal-title {
-  font-size: 16px;
-  @include media-breakpoint-up(md) {
-    font-size: 24px;
-  }
-}
-
-.text {
-  font-size: 13px;
-  line-height: 24px;
-  margin-bottom: 22px;
-
-  @include media-breakpoint-up(lg) {
-    font-size: 20px;
-    line-height: 36px;
-    margin-bottom: 41px;
-  }
-}
-
-.tron-link {
-  color: #ff9e2c;
-  font-weight: 700;
-
-  @include media-breakpoint-up(lg) {
-    font-weight: normal;
-  }
-}
-
-.btn-tron,
-.btn-klever {
-  text-transform: uppercase;
-  font-weight: 700;
-  font-size: 10px;
-  color: #fff;
-  border-radius: 8px;
-  border: none;
-  padding: 16px 0;
-  @include media-breakpoint-up(lg) {
-    font-size: 14px;
-    padding: 21px 0;
-  }
-}
-
-.btn-tron {
-  background: linear-gradient(
-    136.67deg,
-    rgba(218, 50, 56, 0.8) 8.34%,
-    rgba(237, 119, 16, 0.8) 95.26%
-  );
-  box-shadow: 0px 0px 15px #b61d39;
-}
-
-.btn-klever {
-  background: linear-gradient(134.21deg, #74b49b 7.79%, #5c8d89 92.57%);
-  box-shadow: 0px 0px 15px #5c8d89;
-}
-
-.planet-block-border:after {
-  content: none;
-}
-.shadow-danger {
-  .planet-block-border-text {
-    color: $danger;
-    opacity: 0.8;
-  }
-  path {
-    opacity: 0.8;
-  }
-}
-.card {
-  &-body {
-    @include media-breakpoint-up(lg) {
-      height: 310px;
-    }
-    @include media-breakpoint-up(xl) {
-      height: 273px;
-    }
-  }
-
   .square {
     &-block {
       margin-top: -50%;
-
-      .user {
-        &-avatar {
-          border-radius: 50%;
-          width: 90%;
-          height: 90%;
-        }
-        &-number {
-          position: absolute;
-          color: white;
-          font-size: 10px;
-
-          &:nth-child(1) {
-            top: 14%;
-            right: 25%;
-            transform: rotate(45deg);
-          }
-          &:nth-child(2) {
-            top: 61%;
-            right: 9%;
-            transform: rotate(98deg);
-          }
-          &:nth-child(3) {
-            bottom: 5%;
-            right: 49%;
-            transform: rotate(180deg);
-          }
-          &:nth-child(4) {
-            top: 61%;
-            left: 9%;
-            transform: rotate(-111deg);
-          }
-          &:nth-child(5) {
-            top: 16%;
-            left: 22%;
-            transform: rotate(-35deg);
-          }
-        }
-      }
-      &.win {
-        &-1 {
-          & .square-box:not(:first-child) {
-            transform: rotate(324deg) !important;
-            animation-play-state: paused;
-          }
-        }
-        &-2 {
-          & .square-box:not(:first-child) {
-            transform: rotate(252deg) !important;
-            animation-play-state: paused;
-          }
-        }
-        &-3 {
-          & .square-box:not(:first-child) {
-            transform: rotate(180deg) !important;
-            animation-play-state: paused;
-          }
-        }
-        &-4 {
-          & .square-box:not(:first-child) {
-            transform: rotate(108deg) !important;
-            animation-play-state: paused;
-          }
-        }
-        &-5 {
-          & .square-box:not(:first-child) {
-            transform: rotate(40deg) !important;
-            animation-play-state: paused;
-          }
-        }
-      }
-    }
-    &-box {
-      transition: 1s;
-      border-radius: 50%;
-    }
   }
 }
 
-.planet-block-border:after {
-  content: none;
-}
 </style>
