@@ -14,16 +14,20 @@
               </button>
               <div class="w-50 text-center mx-auto">
                 <div class="square-block rounded-circle">
-                    <img src="~/assets/images/wheel.svg" class="square-img">
+                  <img src="~/assets/images/wheel.svg" class="square-img" />
                 </div>
               </div>
-            </div> 
+            </div>
             <div class="modal-body">
               <div class="text-center">
                 <h3 class="text-center mx-auto text-uppercase w-75">
-                  <span class="text-gradient-orange font-weight-bold">Try your luck </span> 
+                  <span class="text-gradient-orange font-weight-bold"
+                    >Try your luck
+                  </span>
                   <span class="text-white">&</span>
-                  <span class="text-gradient-orange font-weight-bold">win 400% TRX instantly</span>
+                  <span class="text-gradient-orange font-weight-bold"
+                    >win 400% TRX instantly</span
+                  >
                 </h3>
               </div>
               <div class="text-center">
@@ -64,7 +68,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 .show {
   display: block;
   z-index: 9999;
@@ -106,7 +109,7 @@ export default {
     bottom: -4px;
     border-radius: inherit;
     z-index: -1;
-    background:linear-gradient($orange-gradient);
+    background: linear-gradient($orange-gradient);
   }
 }
 
@@ -125,21 +128,22 @@ export default {
 .modal-body {
   padding-bottom: 50px;
 }
-  .square {
-    &-block {
-      margin-top: -50%;
-      &::after {
-    content: "";
-    position: absolute;
-    padding-bottom: 100%;
-    left: -2px;
-    right: -2px;
-    top: -2px;
-    bottom: -2px;
-    background:linear-gradient($orange-gradient);
-    border-radius: inherit;
-    z-index: -1;
-      }
+.square {
+  &-block {
+    margin-top: -50%;
+    &::after {
+      content: "";
+      position: absolute;
+      padding-bottom: 100%;
+      left: -2px;
+      right: 1px;
+      top: -2px;
+      bottom: -2px;
+      background: linear-gradient($orange-gradient);
+      border-radius: inherit;
+      z-index: -1;
+      margin: 3%;
+    }
   }
   &-img {
     position: relative;
@@ -149,5 +153,4 @@ export default {
     bottom: -2px;
   }
 }
-
 </style>
