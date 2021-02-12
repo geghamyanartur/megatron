@@ -193,14 +193,16 @@
     <section class="wheel-section">
       <div class="container">
         <div class="row">
-          <div class="col-lg-10 m-auto px-lg-4">
-            <div class="card shadow-danger flex-lg-row align-items-center">
+          <div class="col-md-10 m-auto px-lg-4">
+            <div class="card shadow-danger flex-sm-row align-items-center">
+              <div class="col-5 col-md-4 col-lg-3 mr-auto pl-0 pr-lg-4 pr-3">
+                <img class="w-100" src="~assets/images/half-wheel.png"/>
+              </div>
               <div
-                class="card-body d-flex flex-xl-row flex-column justify-content-xl-start justify-content-center align-items-center"
+                class="card-body pl-lg-3 pl-sm-0 d-flex flex-lg-row flex-column justify-content-start align-items-center"
               >
-                <div class="col-3"></div>
                 <div
-                  class="text-xl-left text-center text-uppercase mr-xl-5 my-3"
+                  class="text-uppercase mr-xl-5 mr-sm-auto my-3"
                 >
                   <h2 class="">Try your luck &</h2>
                   <h2 class="text-gradient-orange font-weight-bold">
@@ -208,9 +210,9 @@
                   </h2>
                   <h2>instantly</h2>
                 </div>
-                <div class="ml-xl-2 mb-3 mt-xl-3">
+                <div class="ml-lg-2 mb-3 mt-lg-3 mr-sm-auto">
                   <button
-                    class="btn btn-danger-second text-nowrap px-5 rounded text-uppercase font-helvetica-book"
+                    class="btn btn-danger-second text-nowrap px-5 py-3 rounded text-uppercase"
                   >
                     try Now!
                   </button>
@@ -378,13 +380,6 @@ export default {
   margin-bottom: 100px;
   @include media-breakpoint-up(md) {
     margin-bottom: 260px;
-  }
-  .card {
-    @include media-breakpoint-up(md) {
-      background-image: url("~assets/images/half-wheel.png");
-      background-size: contain;
-      background-repeat: no-repeat;
-    }
   }
 }
 </style>
