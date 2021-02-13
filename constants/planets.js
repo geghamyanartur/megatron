@@ -18,6 +18,9 @@ export const PLANETS = [
     minInvest: 10,
     maxInvest: 25000,
     entry: 2000,
+    contract: "TNGUgGutcYHWiSb5NrM4cZuhwSVkZgE2Wm",
+    // entry: 1,
+    // contract: "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
   },
   {
     investAmount: 50000,
@@ -31,6 +34,7 @@ export const PLANETS = [
     minInvest: 50000,
     maxInvest: 250000,
     entry: 3000,
+    contract: "TMNfFDKzVLK8CDWv1daUqTb6bvYTw1rtE4",
   },
   {
     investAmount: 500000,
@@ -44,6 +48,7 @@ export const PLANETS = [
     minInvest: 500000,
     maxInvest: 1000000,
     entry: 5000,
+    contract: "TFNqcdKz1qxkP1iiixMwv2UwmgU1gignwf",
   },
   {
     investAmount: 1500000,
@@ -57,6 +62,7 @@ export const PLANETS = [
     minInvest: 1500000,
     maxInvest: 3000000,
     entry: 10000,
+    contract: "TJnjMCmCkVVX44F4fp5eihYeqitxNQ16WL",
   },
   {
     investAmount: 5000000,
@@ -70,5 +76,6 @@ export const PLANETS = [
     minInvest: 5000000,
     maxInvest: null,
     entry: 25000,
+    contract: "TS6DPiuCvYFM8FJWAUrC1MC1NpEnM9TR6o",
   },
 ];

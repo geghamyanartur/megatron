@@ -40,7 +40,9 @@
               <h5 class="planet-block-title">
                 {{ planet.title }} {{ $t("spinner.wheel") }}
               </h5>
-              <div class="flex-sm-row flex-column planet-block-group justify-content-between">
+              <div
+                class="flex-sm-row flex-column planet-block-group justify-content-between"
+              >
                 <div class="d-flex flex-sm-column mr-2">
                   <svg
                     class="mr-2 mb-2"
@@ -83,7 +85,7 @@
                   </div>
                 </div>
                 <div class="d-flex flex-sm-column mr-2">
-                  <svg 
+                  <svg
                     class="mr-2 mb-2"
                     width="20"
                     height="20"
@@ -209,17 +211,18 @@
                 </div>
               </div>
 
-              <div class="d-lg-flex align-items-center text-center order-lg-2 order-3 mt-3">
+              <div
+                class="d-lg-flex align-items-center text-center order-lg-2 order-3 mt-3"
+              >
                 <img
                   v-if="address"
                   :src="$identicon(address)"
                   class="rounded-circle mr-lg-3 mb-2 d-inline-block"
                   style="width: 32px"
                 />
-                <!-- <p class="planet-block-border-text small m-0">Waiting for other participant to join...</p> -->
                 <div
                   v-if="!this.winner && this.players.length === 5"
-                  class="pt-3 d-inline-block"
+                  class="d-inline-block"
                 >
                   {{ $t("spinner.text") }}
                 </div>
@@ -227,7 +230,7 @@
                   class="btn btn-sm font-weight-bold shadow-none border-0 mr-lg-2"
                   :class="planet.btnClass"
                   type="submit"
-                  v-else-if="!userNumber"
+                  v-else-if="!userNumber || userNumber"
                   :disabled="this.players.length === 5"
                 >
                   <span class="px-3">{{ $t("spinner.enter") }}</span>
@@ -248,14 +251,14 @@
                   </small>
                 </div>
                 <div class="ml-auto mr-sm-0 mr-auto text-lg-left">
-                  <button
+                  <!-- <button
                     class="border-0 my-3 text-left p-0 mb-0 small bg-transparent"
                     :class="`text-gradient-${planet.generalClass}-border`"
                     @click="$nuxt.$emit('openHistoryPopup', true, index)"
                     type="button"
                   >
                     HISTORY
-                  </button> 
+                  </button> -->
                 </div>
               </div>
             </div>
@@ -302,7 +305,7 @@ export default {
     },
     wheelClass() {
       if (this.winner) {
-        return `win-${this.winner}`;
+        return `win-${-(this.winner - 6)}`;
       }
       return this.players.length === 5 ? "active" : null;
     },
@@ -326,6 +329,10 @@ export default {
         .then((r) => Number(r));
     },
     async loadGame() {
+      console.log("Loading game", this.index);
+      if (this.gameTimeout) {
+        clearTimeout(this.gameTimeout);
+      }
       try {
         const game = await this.$contracts
           .drum(this.index)
@@ -344,23 +351,21 @@ export default {
           .filter(
             (address) => address !== "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb"
           );
-        this.winner =
+        const winner =
           this.players.indexOf(this.$tronWeb().address.fromHex(game.winner)) +
           1;
-        if (this.winner) {
-          setTimeout(async () => {
-            this.winner = 0;
-            await this.loadGameId();
-            await this.loadGame();
-          }, 10000);
-        } else {
-          setTimeout(() => {
-            this.loadGame();
-          }, 5000);
+        await sleep(5000);
+        if (winner) {
+          await sleep(20000);
+          this.winner = winner;
+          await sleep(10000);
+          this.winner = 0;
+          await this.loadGameId();
         }
       } catch (err) {
         console.error(err);
       }
+      this.loadGame();
     },
 
     dailyProfit(percent, investAmount) {
@@ -370,23 +375,23 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-@import '@/assets/scss/_wheel.scss';
+@import "@/assets/scss/_wheel.scss";
 
-  .square {
-    &-block {
-      margin-top: -25%;
-      @include media-breakpoint-up(lg) {
-        margin-top: -30px;
-        margin-bottom: -30px;
-      }
-    }
-  }
-
-  .card {
-    margin-top: 30%;
-
+.square {
+  &-block {
+    margin-top: -25%;
     @include media-breakpoint-up(lg) {
-      margin-top: 10%;
+      margin-top: -30px;
+      margin-bottom: -30px;
     }
   }
+}
+
+.card {
+  margin-top: 30%;
+
+  @include media-breakpoint-up(lg) {
+    margin-top: 10%;
+  }
+}
 </style>

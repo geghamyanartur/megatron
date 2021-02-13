@@ -211,11 +211,12 @@
                   <h2>instantly</h2>
                 </div>
                 <div class="ml-lg-2 mb-3 mt-lg-3 mr-sm-auto">
-                  <button
+                  <nuxt-link
                     class="btn btn-danger-second text-nowrap px-5 py-3 rounded text-uppercase"
+                    to="/wheel"
                   >
                     try Now!
-                  </button>
+                  </nuxt-link>
                 </div>
               </div>
             </div>

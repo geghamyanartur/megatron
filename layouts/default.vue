@@ -38,11 +38,11 @@
 
     <wheel-popup v-model="isWheel" :open="openWheelPopup" />
 
-    <!-- <history-popup
+    <history-popup
       v-model="isOpenHistoryPopup"
       :index="indexOfHistoryPopup"
       :open="openHistoryPopup"
-    /> -->
+    />
   </div>
 </template>
 

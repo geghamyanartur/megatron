@@ -4,6 +4,7 @@ import Megatron from "~/build/contracts/Megatron.json";
 import MegatronOld from "~/build/contracts/MegatronOld.json";
 import TokenPool from "~/build/contracts/TokenPool.json";
 import Drum from "~/build/contracts/Drum.json";
+import {PLANETS} from "~/constants/planets";
 
 
 export default (ctx, inject) => {
@@ -46,14 +47,7 @@ export default (ctx, inject) => {
   contracts.drum = (id) => {
     return tronWeb().contract(
       Drum.entrys,
-      [
-        // "TY7Txkh4jRkGXebqkfFDJjziGuthPzBvde",
-        "TNGUgGutcYHWiSb5NrM4cZuhwSVkZgE2Wm",
-        "TMNfFDKzVLK8CDWv1daUqTb6bvYTw1rtE4",
-        "TFNqcdKz1qxkP1iiixMwv2UwmgU1gignwf",
-        "TJnjMCmCkVVX44F4fp5eihYeqitxNQ16WL",
-        "TS6DPiuCvYFM8FJWAUrC1MC1NpEnM9TR6o",
-      ][id]
+      PLANETS[id].contract
     );
   };
 
