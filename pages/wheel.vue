@@ -13,6 +13,13 @@
         <div class="container">
           <div class="row">
             <div class="col-lg-12 col-md-9 m-auto">
+              <button
+                class="btn btn-sm btn-warning d-none"
+                @click="$nuxt.$emit('openWinPopup', true, 8000)"
+                type="button"
+              >
+                Win
+              </button>
               <spinner
                 v-for="(planet, index) in PLANETS"
                 :key="index"

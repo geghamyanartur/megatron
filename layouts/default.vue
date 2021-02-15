@@ -43,6 +43,13 @@
       :index="indexOfHistoryPopup"
       :open="openHistoryPopup"
     />
+
+    <win-popup 
+      v-model="isWinOpened"
+      :prize="prizeOfWinPopup"
+      :open="openWinPopup" 
+    />
+
   </div>
 </template>
 
@@ -59,8 +66,12 @@ export default {
       isWaiting: false,
       isWheel: false,
       upgrading: false,
+
       isOpenHistoryPopup: false,
       indexOfHistoryPopup: null,
+
+      isWinOpened: false,
+      prizeOfWinPopup: null,
     };
   },
   mixins: [player],
@@ -116,6 +127,10 @@ export default {
       this.indexOfHistoryPopup = index;
       this.isOpenHistoryPopup = isOpened;
     })
+    this.$nuxt.$on('openWinPopup', (isOpened, prize) => {
+      this.prizeOfWinPopup = prize;
+      this.isWinOpened = isOpened;
+    })
   },
 
   beforeDestroy() {
@@ -126,6 +141,7 @@ export default {
     this.$nuxt.$off("openWaitingPopup");
     this.$nuxt.$off("openWheelPopup");
     this.$nuxt.$off("openHistoryPopup");
+    this.$nuxt.$off("openWinPopup");
   },
 
   methods: {
