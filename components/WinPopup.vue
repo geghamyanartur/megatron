@@ -15,7 +15,7 @@
             </div>
             <div class="modal-body d-flex align-items-center flex-column justify-content-center">
                 <div class="square-block w-50 rounded-circle">
-                  <div class="square-img bg-dark rounded-circle text-center text-white d-flex align-items-center justify-content-center flex-column">
+                  <div class="square-img bg-dark rounded-circle text-center d-flex align-items-center justify-content-center flex-column">
                     <h3 class="text-uppercase">
                       you
                     </h3>
@@ -26,7 +26,10 @@
               </div>
               <div class="prize-block mt-n4">
                 <div class="bg-dark p-3 prize text-nowrap">
-                  {{ prize }} TRX
+                  <span class="h3 font-weight-bold">
+                    {{ prize }}
+                  </span>
+                  TRX
                 </div>
               </div>
             </div>
@@ -66,6 +69,7 @@ export default {
 
 .modal-dialog {
   z-index: 9999;
+  color: white;
 }
 
 .backdrop-show {
@@ -93,7 +97,7 @@ export default {
   background-image: url('~assets/images/confetti.png');
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: 400% center;
+  background-position: 400% -35px;
   @include media-breakpoint-up(sm) {
     max-width: 512px;
     min-height: 512px;
@@ -133,16 +137,13 @@ export default {
     right: -5px;
     top: -5px;
     bottom: -5px;
-    border: 5px dotted;
+    border: 5px dotted wheat;
 
   }
   &-block {
     padding: 7px;
     z-index: 2;
     background: linear-gradient($orange-gradient);
-    @include media-breakpoint-up(sm) {
-      width: 30%;
-    }
   }
 }
 </style>
