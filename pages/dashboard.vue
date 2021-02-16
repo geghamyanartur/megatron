@@ -301,6 +301,9 @@ export default {
   created() {
     this.$nuxt.$emit("displayAlert");
   },
+  beforeDestroy() {
+    this.$nuxt.$emit("displayAlert", false);
+  },
   methods: {
     async claim(id) {
       this.$contracts.megatron().withdrawByPlan(id).send({

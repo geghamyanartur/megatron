@@ -1,16 +1,16 @@
 <template>
   <transition name="fade">
-    <div v-if="value" class="alert-content col-sm-8 col-md-5 col-lg-4 ml-auto">
+    <div v-if="value" class="alert-content">
       <div class="card shadow-info rounded">
         <div class="card-body">
           <div class="d-flex">
-            <div class="col-2 pl-0">
+            <div>
               <div
                 class="square-block btn-danger-second rounded-circle shadow-none mr-3 my-0"
               >
                 <img
                   src="~assets/images/exclamation-mark.svg"
-                  class="square-img p-1"
+                  class="square-img p-sm-2 p-1"
                 />
               </div>
             </div>
@@ -23,7 +23,7 @@
           <div class="text-right">
             <button
               @click="$emit('input', false)"
-              class="btn btn-outline-danger text-uppercase smaller copy-btn font-weight-bold w-25"
+              class="btn btn-outline-danger text-uppercase smaller copy-btn font-weight-bold"
             >
               <span class="btn-outline-danger-text px-4 py-2"> ok </span>
             </button>
@@ -50,12 +50,20 @@ export default {
   &-img {
     object-fit: contain;
   }
+  &-block {
+    width: 32px;
+  }
 }
 .alert {
   &-content {
     position: fixed;
     right: 30px;
     bottom: 45px;
+    left: 30px;
+    margin-left:auto;
+    @include media-breakpoint-up(sm) {
+      width: 420px;
+    }
   }
 }
 .fade-enter-active,
