@@ -54,7 +54,6 @@ export default {
       required: true,
     },
     prize: {
-      type: Number,
       required: true,
     },
   },

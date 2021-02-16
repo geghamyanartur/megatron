@@ -157,6 +157,9 @@ export default {
     openHistoryPopup() {
       this.isOpenHistoryPopup = true;
     },
+    openWinPopup() {
+      this.isWinOpened = true;
+    },
     async upgrade() {
       this.upgrading = true;
       await this.$contracts.megatron().migrate(this.address).send({
