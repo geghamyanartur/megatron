@@ -84,23 +84,25 @@ export default {
 .fade-leave-to {
   opacity: 0;
 }
-.modal-body {
-}
+
 .modal-content {
   box-shadow: none;
   background: transparent;
   max-width: 343px;
   min-height: 300px;
   margin: 0 auto;
-
-  background-image: url('~assets/images/confetti.png');
+  background-image: url('~assets/images/coins.png'), url('~assets/images/confetti.png');
   background-repeat: no-repeat;
-  background-size: cover;
-  background-position: 400% -35px;
+  background-size: 100%;
+  background-position: center 35%, -25px -35px;
+
   @include media-breakpoint-up(sm) {
     max-width: 512px;
     min-height: 512px;
+    background-size: auto, cover;
+    background-position: center 35%, 400% -35px;
   }
+
   .square{
     &-img {
       border: 2px solid $orange;
