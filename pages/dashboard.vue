@@ -59,7 +59,6 @@
             </template>
           </alert-ui>
         </div>
-
         <div class="row">
           <div class="col-lg-6">
             <statistics
@@ -206,7 +205,7 @@
                       <th scope="col">{{ $t("dashboard.investment") }}</th>
                       <th scope="col">{{ $t("dashboard.withdrawn") }}</th>
                       <th scope="col" class="text-left" colspan="2">
-                        {{ $t("dashboard.income") }} 
+                        {{ $t("dashboard.income") }}
                       </th>
                     </tr>
                   </thead>
@@ -299,7 +298,9 @@ export default {
       });
     },
   },
-
+  created() {
+    this.$nuxt.$emit("displayAlert");
+  },
   methods: {
     async claim(id) {
       this.$contracts.megatron().withdrawByPlan(id).send({

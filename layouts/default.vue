@@ -44,10 +44,15 @@
       :open="openHistoryPopup"
     />
 
-    <win-popup 
+    <win-popup
       v-model="isWinOpened"
       :prize="prizeOfWinPopup"
-      :open="openWinPopup" 
+      :open="openWinPopup"
+    />
+
+    <alert-message
+      v-model="isAlertDisplayed"
+      :open="displayAlert"
     />
 
   </div>
@@ -72,6 +77,8 @@ export default {
 
       isWinOpened: false,
       prizeOfWinPopup: null,
+
+      isAlertDisplayed: false,
     };
   },
   mixins: [player],
@@ -131,6 +138,9 @@ export default {
       this.prizeOfWinPopup = prize;
       this.isWinOpened = isOpened;
     })
+    this.$nuxt.$on('displayAlert', () => {
+      this.isAlertDisplayed = !this.isAlertDisplayed ;
+    })
   },
 
   beforeDestroy() {
@@ -142,6 +152,7 @@ export default {
     this.$nuxt.$off("openWheelPopup");
     this.$nuxt.$off("openHistoryPopup");
     this.$nuxt.$off("openWinPopup");
+    this.$nuxt.$off("displayAlert");
   },
 
   methods: {
@@ -159,6 +170,9 @@ export default {
     },
     openWinPopup() {
       this.isWinOpened = true;
+    },
+    displayAlert() {
+      this.isAlertDisplayed = true;
     },
     async upgrade() {
       this.upgrading = true;
