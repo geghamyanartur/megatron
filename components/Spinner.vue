@@ -1,5 +1,9 @@
 <template>
-  <form v-inview:animate="'animate__fadeInUp'" @submit.prevent="$emit('enter')">
+  <form 
+    v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+    class="animate__animated animated"
+    @submit.prevent="$emit('enter')"
+  >
     <div class="card" :class="planet.shadow">
       <div class="card-body">
         <div class="row justify-content-end">

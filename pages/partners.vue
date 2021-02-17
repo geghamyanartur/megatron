@@ -4,7 +4,12 @@
       <div class="col-lg-11 p-0 m-auto">
         <div class="row">
           <div class="col-lg-6">
-            <statistics icon="add-user" :title="$t('partners.title_ref')">
+            <statistics
+              class="animate__animated animated"
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              icon="add-user"
+              :title="$t('partners.title_ref')"
+            >
               <div class="text-center p-4 small">
                 <u v-if="player">
                   {{ player.referrer }}
@@ -21,13 +26,20 @@
             </statistics>
 
             <statistics
-              v-if="address"
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="animate__animated animated"
               icon="ticket"
               :title="$t('partners.title_link')"
             >
               <copy-link/>
             </statistics>
-            <statistics icon="users" :title="$t('partners.title_partners')">
+
+            <statistics
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="animate__animated animated"
+              icon="users"
+              :title="$t('partners.title_partners')"
+            >
               <div class="table-responsive">
                 <table class="table p-2">
                   <tbody v-if="!refs.length" class="text-center">
@@ -78,10 +90,14 @@
             </statistics>
           </div>
           <div
-            v-inview:animate="'animate__fadeInUp'"
-            class="col-lg-6 animate__animated"
+            class="col-lg-6"
           >
-            <statistics icon="users" :title="$t('partners.title_team')">
+            <statistics 
+              class="animate__animated animated"
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              icon="users" 
+              :title="$t('partners.title_team')"
+            >
               <div class="table-responsive">
                 <table class="table table-statistics text-align-center mb-0">
                   <thead>

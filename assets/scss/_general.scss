@@ -124,3 +124,9 @@ section {
     margin-top: 0;
   }
 }
+
+.animated {
+  opacity: 0;
+  display: block;
+  transform: translate3d(0, 100px, 0);
+}

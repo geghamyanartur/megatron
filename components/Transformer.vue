@@ -3,8 +3,8 @@
     <div class="container">
       <div class="row">
         <div
-          v-inview:animate="'animate__fadeInUp'"
-          class="col-lg-7 mb-4 animate__animated"
+          v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+          class="col-lg-7 mb-4 animate__animated animated"
         >
           <statistics
             icon="bookmark"
@@ -80,8 +80,8 @@
         </div>
 
         <div
-          v-inview:animate="'animate__fadeInUp'"
-          class="col-lg-7 animate__animated"
+          v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+          class="col-lg-7 animate__animated animated"
         >
           <statistics
             class="transformer-card"
@@ -175,8 +175,8 @@
         </div>
 
         <div
-          v-inview:animate="'animate__fadeInUp'"
-          class="col-12 animate__animated"
+          v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+          class="col-12 animate__animated animated"
         >
           <div class="card mt-sm-5 mt-4">
             <div class="card-body">

@@ -1,5 +1,8 @@
 <template>
-  <section v-inview:animate="'animate__fadeInUp'" class="faq animate__animated">
+  <section 
+    v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+    class="faq animate__animated animated"
+  >
     <div class="container">
       <div class="row">
         <div class="col-lg-6">

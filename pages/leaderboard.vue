@@ -59,10 +59,10 @@
               </div>
             </div>
             <div
-              v-inview:animate="'animate__fadeInUp'"
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
               v-for="(planet, index) of planets"
               :key="index"
-              class="mb-5 bg-dark animate__animated"
+              class="mb-5 bg-dark animate__animated animated"
             >
               <div class="d-xl-flex">
                 <div

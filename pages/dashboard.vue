@@ -62,6 +62,8 @@
         <div class="row">
           <div class="col-lg-6">
             <statistics
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="animate__animated animated"
               icon="messenger"
               :title="$t('dashboard.title_statistics')"
             >
@@ -133,7 +135,12 @@
             </statistics>
           </div>
           <div class="col-lg-6">
-            <statistics icon="messenger" :title="$t('dashboard.title_reffer')">
+            <statistics
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="animate__animated animated"
+              icon="messenger"
+              :title="$t('dashboard.title_reffer')"
+            >
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
                   <tbody>
@@ -193,6 +200,8 @@
           </div>
           <div class="col-12">
             <statistics
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="animate__animated animated"
               icon="download"
               :title="$t('dashboard.title_investment')"
             >

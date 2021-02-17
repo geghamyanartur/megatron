@@ -137,8 +137,8 @@
       <div class="container">
         <div class="row">
           <div
-            v-inview:animate="'animate__fadeInUp'"
-            class="col-md-10 col-md-8 col-xl-7 m-auto animate__animated"
+            v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+            class="col-md-10 col-md-8 col-xl-7 m-auto animate__animated animated"
           >
             <div class="circled-tron">
               <div class="card px-md-3">
@@ -190,7 +190,10 @@
 
     <transformer @claim-all="claimAll" />
 
-    <section class="wheel-section">
+    <section 
+      v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+      class="wheel-section animate__animated animated"
+    >
       <div class="container">
         <div class="row">
           <div class="col-md-10 m-auto px-lg-4">
@@ -226,13 +229,16 @@
     </section>
 
     <faq-section id="faq" />
+
   </section>
 </template>
 <script>
 import player from "~/mixins/player";
 import stats from "~/mixins/stats";
+
 export default {
   mixins: [player, stats],
+
   data() {
     return {
       isAllVisible: false,

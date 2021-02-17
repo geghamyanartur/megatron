@@ -5,7 +5,8 @@
         <div class="row">
           <div class="col-lg-6">
             <statistics
-              class="mr-lg-1"
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="mr-lg-1 animate__animated animated"
               icon="messenger"
               :title="$t('dashboard.title_statistics')"
             >
@@ -80,7 +81,8 @@
             </statistics>
 
             <statistics
-              class="mr-lg-1"
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="mr-lg-1 animate__animated animated"
               icon="messenger"
               :title="$t('dashboard.title_reffer')"
             >
@@ -144,7 +146,8 @@
             </statistics>
 
             <statistics
-              class="mr-lg-1"
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="mr-lg-1 animate__animated animated"
               icon="users"
               :title="$t('partners.title_partners')"
             >
@@ -186,7 +189,11 @@
             </statistics>
           </div>
           <div class="col-lg-6">
-            <statistics class="ml-lg-1" :title="$t('partners.investments')">
+            <statistics
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="mr-lg-1 animate__animated animated"
+              :title="$t('partners.investments')"
+            >
               <div class="table-responsive">
                 <table class="table table-statistics mb-0">
                   <tbody>
@@ -211,7 +218,8 @@
               </div>
             </statistics>
             <statistics
-              class="ml-lg-1"
+              v-intersect="{ true: ['animate__fadeInUp'], disposeWhen: true }"
+              class="mr-lg-1 animate__animated animated"
               :title="$t('partners.last_withdrawals')"
             >
               <div class="table-responsive">
