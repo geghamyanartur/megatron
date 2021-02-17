@@ -50,7 +50,13 @@
                   <tr v-for="n in 5" :key="n">
                     <td class="font-weight-normal pl-3">0000000{{ n }}</td>
                     <td class="text-nowrap">02/12/2020</td>
-                    <td v-for="n in 5" :key="n">0xfa3b...A8K9</td>
+                    <td v-for="m in 5" :key="m">
+                      <span
+                        :class="n == m ? `text-gradient-${planet.generalClass}-border` : ''"
+                      >
+                        0xfa3b...A8K9
+                      </span>
+                    </td>
                   </tr>
                 </table>
               </div>
@@ -216,6 +222,7 @@ export default {
   border: 0;
 }
 .table {
+  color: $text-muted;
   tr {
     &:first-child {
       background: #232435;

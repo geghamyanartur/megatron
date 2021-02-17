@@ -129,7 +129,7 @@ body {
       &-bottom,
       &-right,
       &-left {
-        border-color: #adb6cc66 !important;
+        border-color: #4a505e !important;
       }
     }
   }
@@ -352,7 +352,7 @@ input {
       }
 
       &-border {
-        border-bottom: 1px solid $primary !important;
+        border-bottom: 1px solid #d2e3fe !important;
       }
     }
 
@@ -434,6 +434,7 @@ input {
       &-border {
         border-radius: 0 !important;
         text-decoration: none !important;
+        line-height: 100%;
       }
     }
   }
@@ -580,7 +581,7 @@ input {
 
     .planet-block-title,
     .planet-block-percent {
-      background-color: #fb2546;
+      background-color: $danger;
     }
 
     .planet-block-border-text {
