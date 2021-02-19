@@ -386,7 +386,12 @@ export default {
 }
 
 .top-block-border {
-  min-width: 290px;
+  @include media-breakpoint-up(sm) {
+    min-width: 290px;
+  }
+  &.third {
+    min-width: 290px;
+  }
 }
 
 .wheel-section {

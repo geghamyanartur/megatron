@@ -18,11 +18,15 @@
                     <div
                       class="top-block-border second-footer text-gradient-orange w-100"
                     >
-                      <span class="time-item">{{
-                        $t("header.time.hour")
-                      }}</span>
-                      <span class="time-item">{{ $t("header.time.min") }}</span>
-                      <span class="time-item">{{ $t("header.time.sec") }}</span>
+                      <span class="time-item">
+                       {{ $t("header.time.hour") }}
+                      </span>
+                      <span class="time-item">
+                        {{ $t("header.time.min") }}
+                      </span>
+                      <span class="time-item">
+                        {{ $t("header.time.sec") }}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -79,7 +83,9 @@
                   <p class="planet-block-title">{{ planet.title }}</p>
                 </div>
                 <div class="w-100 border border-left-xl-0">
-                  <h5 class="title m-0 p-3 border-bottom">{{ $t("leaderboard.sponsors") }}</h5>
+                  <h5 class="title m-0 p-3 border-bottom">
+                    {{ $t("leaderboard.sponsors") }}
+                  </h5>
                   <div class="table-responsive">
                     <table class="table table-statistics mb-0">
                       <tr v-for="l in topSponsors[index]" :key="l.id">
@@ -108,7 +114,9 @@
                   </div>
                 </div>
                 <div class="w-100 border border-left-xl-0">
-                  <h5 class="title m-0 p-3 border-bottom">{{ $t("leaderboard.investors") }}</h5>
+                  <h5 class="title m-0 p-3 border-bottom">
+                    {{ $t("leaderboard.investors") }}
+                  </h5>
                   <div class="table-responsive">
                     <table class="table table-statistics mb-0">
                       <tr v-for="l in topInvestors[index]" :key="l.id">
@@ -228,9 +236,12 @@ export default {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 115px;
-    width: 300px;
+    height: 105px;
+    width: 280px;
     margin: auto;
+    @include media-breakpoint-up(sm) {
+      height: 115px;
+    }
     &.second-body,
     &.second-footer {
       margin: 0;
@@ -239,17 +250,12 @@ export default {
       width: 100%;
     }
     & .total-invest {
-      width: 260px;
+      width: auto;
       display: inline-block;
-      // @include media-breakpoint-up(sm) {
-      //   width: 400px;
-      // }
     }
     &.second {
       margin-bottom: 50px;
-      width: 300px;
       @include media-breakpoint-up(md) {
-        // min-width: 335px;
         margin-bottom: 112px;
       }
       &:before {
@@ -260,7 +266,8 @@ export default {
         top: auto;
         width: 113px;
         height: 140px;
-        background-image: radial-gradient(
+        background-image:
+          radial-gradient(
             30px circle at 15px 15px,
             #adb6cc 13%,
             black 17%,
@@ -291,14 +298,17 @@ export default {
         transform: skew(-15deg);
         bottom: 50%;
         top: auto;
-        background-image: radial-gradient(
+        background-image: 
+          radial-gradient(
             13px circle at calc(100% - 7px) 7px,
             rgba(165, 64, 17) 40%,
             transparent 50.2%
           ),
           linear-gradient(to right, #a54011 72%, rgba(255, 255, 255, 0) -8%),
           linear-gradient(#a54011 56%, rgba(231, 230, 230, 0) -8%);
-        background-position: bottom right, 100% calc(100% - 11px),
+        background-position: 
+          bottom right, 
+          100% calc(100% - 11px),
           calc(100% - 7px);
         @include media-breakpoint-up(xxl) {
           content: "";
