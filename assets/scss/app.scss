@@ -62,22 +62,19 @@ body {
 
 ::-webkit-scrollbar {
   width: 7px;
-}
+  height: 7px;
 
-::-webkit-scrollbar-track {
-  background: #f1f1f13d;
-  border-radius: 5px;
-}
+  &-thumb,
+  &-track {
+    background: #f1f1f13d;
+    border-radius: 5px;
+  }
 
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: #ffffff3d;
-  border-radius: 5px;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: #ffffff7c;
+  &-thumb {
+    &:hover {
+      background: #ffffff7c;
+    }
+  }
 }
 
 .small {

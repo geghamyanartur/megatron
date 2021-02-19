@@ -44,7 +44,7 @@
             </li> -->
             <li class="nav-item">
               <nuxt-link
-                class="nav-link navbar-text"
+                class="nav-link navbar-text text-nowrap"
                 to="/wheel"
                 @click.native="handleNavBar"
               >
