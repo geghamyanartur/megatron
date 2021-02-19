@@ -138,8 +138,8 @@ export default {
       this.prizeOfWinPopup = prize;
       this.isWinOpened = isOpened;
     })
-    this.$nuxt.$on('displayAlert', () => {
-      this.isAlertDisplayed = !this.isAlertDisplayed ;
+    this.$nuxt.$on('displayAlert', (isOpened) => {
+      this.isAlertDisplayed = isOpened ;
     })
   },
 

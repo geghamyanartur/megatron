@@ -25,7 +25,7 @@
               @click="$emit('input', false)"
               class="btn btn-outline-danger text-uppercase smaller copy-btn font-weight-bold"
             >
-              <span class="btn-outline-danger-text px-4 py-2"> ok </span>
+              <span class="btn-outline-danger-text px-4 py-2 text-nowrap"> ok </span>
             </button>
           </div>
         </div>

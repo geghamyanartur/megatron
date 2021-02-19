@@ -308,7 +308,7 @@ export default {
     },
   },
   created() {
-    this.$nuxt.$emit("displayAlert");
+    this.$nuxt.$emit("displayAlert", true);
   },
   beforeDestroy() {
     this.$nuxt.$emit("displayAlert", false);
