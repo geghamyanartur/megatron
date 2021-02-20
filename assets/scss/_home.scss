@@ -59,14 +59,8 @@
     font-family: "Mont Demo";
     display: flex;
     flex-direction: column;
-    @include media-breakpoint-up(lg) {
-    }
-    // &:first-child {
-    //   @media (min-width: 992px) {
-    //     margin-bottom: 335px;
-    //   }
-    // }
   }
+
   &-border {
     padding: 20px 27px;
     display: inline-block;
@@ -80,8 +74,8 @@
     @include media-breakpoint-up(lg) {
       font-size: 36px;
     }
+
     &:after {
-      // @media (min-width: 576px) {
       position: absolute;
       content: "";
       top: -12px;
@@ -90,8 +84,8 @@
       height: 20px;
       border-top: 1px solid $orange;
       border-left: 1px solid $orange;
-      // }
     }
+
     &:before {
       @include media-breakpoint-up(lg) {
         position: absolute;
@@ -99,6 +93,7 @@
         top: 100%;
       }
     }
+
     & .total-invest {
       width: 235px;
       margin: auto;
@@ -109,6 +104,7 @@
         width: 260px;
       }
     }
+
     & .line {
       position: absolute;
       bottom: 35px;
@@ -117,6 +113,7 @@
       z-index: 1;
       border-top: 1px solid #adb6cc;
     }
+
     &.first {
       &:before {
         right: -20px;
@@ -137,6 +134,7 @@
         background-repeat: no-repeat, repeat-x, repeat-y;
       }
     }
+
     &.second {
       padding: 0px;
       text-decoration: none;
@@ -167,9 +165,7 @@
         }
         &:after,
         &:before {
-          // @media (min-width: 992px) {
           content: none;
-          // }
         }
 
         &-title {
@@ -184,10 +180,10 @@
       &-footer {
         text-align-last: justify;
         font-size: 14px;
-        // line-height: 159.1%;
-        color: #8f1b36;
+        color: $orange;
         position: relative;
       }
+
       &:after {
         top: auto;
         bottom: -12px;
@@ -195,6 +191,7 @@
         left: auto;
         transform: rotate(180deg);
       }
+
       &:before {
         left: -132px;
         width: 342px;
@@ -218,12 +215,14 @@
         }
       }
     }
+
     &.first,
     &.second {
       @include media-breakpoint-up(lg) {
         margin-bottom: 385px;
       }
     }
+    
     &.third {
       &:before {
         left: 100%;
@@ -246,6 +245,7 @@
         background-repeat: no-repeat, repeat-x, repeat-y;
       }
     }
+
     &.fourth {
       &:before {
         right: 102%;
@@ -279,14 +279,12 @@
       margin-bottom: 16px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
+      font-family: "Mont Demo";
       font-weight: 700;
       @include media-breakpoint-up(lg) {
         font-size: 18px;
         line-height: 23px;
-        letter-spacing: 0.12em;
         margin-bottom: 26px;
-        font-family: "Mont Demo";
-        text-transform: uppercase;
       }
     }
   }
@@ -301,7 +299,6 @@
     @include media-breakpoint-up(lg) {
       line-height: 26px;
       letter-spacing: 0.6px;
-      color: rgba(173, 182, 204, 0.7);
       margin: 20px 0 50px;
     }
   }
@@ -314,11 +311,11 @@
     @include media-breakpoint-up(lg) {
       font-weight: 900;
       font-size: 42px;
-      color: #9ca4ba;
       margin-bottom: 20px;
     }
   }
 }
+
 .planet-block {
   background: none;
   @include media-breakpoint-up(lg) {
@@ -335,7 +332,6 @@
     margin-bottom: 9px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    // background-color: #E6FAFF;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -355,7 +351,6 @@
     font-size: 36px;
     line-height: 44px;
     letter-spacing: 0.02em;
-    // background-color: #E6FAFF;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -384,6 +379,7 @@
       }
     }
   }
+
   &-group {
     display: flex;
     justify-content: space-around;
@@ -399,11 +395,15 @@
   padding-top: 100px;
   margin-bottom: 80px;
   position: relative;
-  background-image: url("~assets/images/my-hero.png"),
-    url("~assets/images/smoke-2.png"), url("~assets/images/frame.png");
+  background-image:
+    url("~assets/images/my-hero.png"),
+    url("~assets/images/smoke-2.png"),
+    url("~assets/images/frame.png");
+
   background-size: 300px 100%, 520px, 300px;
   background-position: -35px 100%, left bottom, calc(100% - 35px) 74%;
   background-repeat: no-repeat, no-repeat, no-repeat;
+
   @include media-breakpoint-up(lg) {
     padding-top: 320px;
     background-size: 352px, 1052px, 504px;
@@ -417,7 +417,8 @@
     right: 315px;
     width: 30%;
     height: 100px;
-    background-image: radial-gradient(
+    background-image:
+      radial-gradient(
         12px circle at calc(100% - 6px) 94px,
         #a54011d9 40%,
         transparent 50.2%
@@ -445,12 +446,13 @@
       letter-spacing: 0.02em;
       text-transform: uppercase;
       margin-bottom: 45px;
-      background: linear-gradient(
-        185.92deg,
-        #e6faff 15.02%,
-        #d2e3fe 44.22%,
-        #aab1fd 98.3%
-      );
+      background:
+        linear-gradient(
+          185.92deg,
+          #e6faff 15.02%,
+          #d2e3fe 44.22%,
+          #aab1fd 98.3%
+        );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -462,12 +464,11 @@
     display: flex;
     justify-content: space-between;
     font-family: "Montserrat";
-    color: #adb6cc;
+    color: $body-color;
     @include media-breakpoint-up(lg) {
       display: flex;
       justify-content: space-between;
       font-size: 18px;
-      color: #adb6cc;
       line-height: 30px;
       font-family: "Montserrat";
     }
@@ -496,17 +497,17 @@
   }
 }
 .transformer {
-  // padding: 0 0 455px;
   margin-bottom: 80px;
-  background-image: url("~assets/images/net-horizontal.png"),
-    url("~assets/images/smoke-1.png"), url("~assets/images/second-hero.png");
+  background-image:
+    url("~assets/images/net-horizontal.png"),
+    url("~assets/images/smoke-1.png"),
+    url("~assets/images/second-hero.png");
 
   background-size: auto;
   background-position: right 62%, right top, right top;
   background-repeat: no-repeat, no-repeat, no-repeat;
 
   @include media-breakpoint-up(sm) {
-    // padding: 0px 0 320px;
     margin-bottom: 180px;
   }
 
@@ -529,7 +530,8 @@
           right: 72%;
           width: 254px;
           height: 100px;
-          background-image: radial-gradient(
+          background-image:
+            radial-gradient(
               12px circle at 8px 15px,
               $orange 40%,
               transparent 50.2%
@@ -546,25 +548,6 @@
   }
 }
 
-.faq {
-  // margin-top: -150px;
-  font-family: "Montserrat";
-
-  &-title {
-    font-size: 24px;
-    line-height: 39px;
-    font-family: "Montserrat";
-    font-weight: bold;
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 35px;
-      font-size: 32px;
-      line-height: 39px;
-      font-family: "Montserrat";
-      font-weight: bold;
-    }
-  }
-}
-
 .input-group {
   @include media-breakpoint-down(md) {
     display: flex;
@@ -577,6 +560,7 @@
     }
   }
 }
+
 .dashboard-alert {
   &-text {
     font-size: 12px;

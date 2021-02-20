@@ -208,7 +208,7 @@
                 <img class="w-100" src="~assets/images/half-wheel.png"/>
               </div>
               <div
-                class="card-body pl-lg-3 pl-sm-0 d-flex flex-lg-row flex-column justify-content-start align-items-center"
+                class="card-body pl-lg-3 pl-sm-0 d-flex pr-4 flex-lg-row flex-column justify-content-start align-items-center"
               >
                 <div
                   class="text-uppercase mr-xl-5 mr-sm-auto my-3"

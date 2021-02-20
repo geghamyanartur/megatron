@@ -19,12 +19,25 @@ $border-color: #16192B;
 
 $table-border-color: #464A5A;
 $orange-gradient: 136.67deg, #da3239 8.34%, #ed7810 95.26%;
+$orange-gradient-hover: 136.67deg, #ed7810 8.34%, #da3239 95.26%;
+
 $warning-gradient: 179.8deg, #f8a323 23.54%, #e27034 104.97%;
+$warning-gradient-hover: 179.8deg, #e27034 23.54%, #f8a323 104.97%;
+
 $primary-gradient: 185.92deg, #e6faff 15.02%, #d2e3fe 44.22%, #aab1fd 98.3%;
+$primary-gradient-hover: 185.92deg,#aab1fd 15.02%,#d2e3fe 44.22%,#e6faff 98.3%;
+
 $secondary-gradient: #e6faff 15.02%, #d2e3fe 44%, #aab1fd 98%;
+$secondary-gradient-hover: #e6faff 15.02%, #d2e3fe 44%, #aab1fd 98%;
+
 $slate-gradient: 180deg, #5e4499 0%, #9b99ff 48.44%, rgba(63, 70, 104, 0.96) 100%;
+$slate-gradient-hover: 180deg,rgba(63, 70, 104, 0.96) 0%,#9b99ff 48.44%,#5e4499 100%;
+
 $danger-gradient: 136.67deg, rgb(251, 37, 69) 8.34%, #601a31 95.26%;
+$danger-gradient-hover: 136.67deg, #601a31 8.34%,  rgb(251, 37, 69) 95.26%;
+
 $info-gradient: 180deg, #1b417b 8.97%, #2e3e8c 60.29%, #111716 110.55%;
+$info-gradient-hover: 180deg,#111716 8.97%,#2e3e8c 60.29%,#1b417b 110.55%;
 
 $warning-block-color: #5e5468;
 $primary-block-color: #354564;

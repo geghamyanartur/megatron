@@ -85,4 +85,18 @@ export default {
   max-height: 0;
   opacity: 0;
 }
+
+.faq {
+  &-title {
+    font-size: 24px;
+    line-height: 39px;
+    font-weight: bold;
+    @include media-breakpoint-up(lg) {
+      margin-bottom: 35px;
+      font-size: 32px;
+      line-height: 39px;
+      font-weight: bold;
+    }
+  }
+}
 </style>

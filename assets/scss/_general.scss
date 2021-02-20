@@ -60,13 +60,6 @@
   }
 }
 
-.search-block {
-  position: absolute;
-  top: 14px;
-  left: 8px;
-  margin: auto;
-}
-
 .main {
   min-height: calc(100vh - 380px);
   @media (min-width: 992px) {
@@ -129,4 +122,24 @@ section {
   opacity: 0;
   display: block;
   transform: translate3d(0, 100px, 0);
+}
+
+.small {
+  font-size: 12px !important;
+  font-family: "Montserrat";
+  
+  @include media-breakpoint-up(sm) {
+    font-size: 14px !important;
+    font-family: "Montserrat";
+  }
+
+  &er {
+    font-size: 10px !important;
+    font-family: "Montserrat";
+
+    @include media-breakpoint-up(sm) {
+      font-size: 12px !important;
+      font-family: "Montserrat";
+    }
+  }
 }
